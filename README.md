@@ -1,149 +1,209 @@
 # GLP-1 adverse event reports: a multi-agent pipeline (openFDA FAERS)
 
+**Summary report.** The full deep dive is in [MASTER_REPORT.md](MASTER_REPORT.md).
+
 **Question:** How do reported adverse events compare across semaglutide, tirzepatide and liraglutide (2021-2025), and do the patterns differ by sex or age group?
 
-The pipeline has a supervisor and four agents (gather, process, analyze, validate). It writes 3 validated findings, a report, an audit log and one HTML dashboard that opens offline.
+**Answer:** Tirzepatide has the most reports (121,401). The serious share runs from 16.85% (tirzepatide) to 67.61% (liraglutide). For all three drugs, reports for ages 65+ are marked serious less often than reports for ages 18-44. All 3 findings are CONFIRMED by separate API queries. These are signals in reports. They are not risk rates, and they do not show cause.
 
-> **Important data finding.** The field in the brief, `patient.drug.openfda.generic_name`, returns **0 reports for tirzepatide**. The `openfda` block is empty on MOUNJARO and ZEPBOUND drug entries. The same field also misses most WEGOVY reports, because openFDA stores semaglutide as `"ORAL SEMAGLUTIDE"` and does not annotate Wegovy entries. This pipeline matches a drug on **generic name OR active substance OR brand name**. See `notes/api-probe.md` for the probe, with the exact query URL for each number.
+> **Important data finding.** The field in the brief, `patient.drug.openfda.generic_name`, returns **0 reports for tirzepatide** and misses most Wegovy reports. The pipeline matches a drug on **generic name OR active substance OR brand name**. See [MASTER_REPORT.md section 2](MASTER_REPORT.md#2-data-acquisition-api-probe-rate-limits-and-offline-strategy).
 
-## How to run
+Data: openFDA Drug Adverse Event API, receive dates 2021-01-01 to 2025-12-31, data date 2026-10-28. FAERS counts reports, not patients.
+
+---
+
+## 1. Architecture
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/01_architecture.png" alt="Multi-agent architecture" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li>A plain-Python <b>supervisor</b> runs 4 agents in a fixed order: Gather, Process, Analyze, Validate.</li>
+<li><b>Code decides every number</b> and the final guardrail. The optional LLM only rewrites words.</li>
+<li>Typed hand-offs (pydantic) and an append-only <code>audit.jsonl</code> (108 events).</li>
+<li>Details: <a href="MASTER_REPORT.md#3-multi-agent-architecture-and-deterministic-vs-llm-boundaries">section 3</a>, <a href="build-decisions/README.md">build-decisions/</a>.</li>
+</ul>
+
+</td>
+</tr></table>
+
+## 2. Totals and outcomes
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/02_totals_outcomes.png" alt="Report totals and outcome shares" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li>Reports: semaglutide <b>72,291</b>, tirzepatide <b>121,401</b>, liraglutide <b>10,710</b>.</li>
+<li>Serious: 52.65% / 16.85% / 67.61%.</li>
+<li>Hospitalization: 21.14% / 6.17% / 30.64%. Death: 1.8% / 0.55% / 4.44%.</li>
+<li>Shares of reports, not risks. Source: <code>runs/final/tables/totals.csv</code>.</li>
+</ul>
+
+</td>
+</tr></table>
+
+## 3. Quarterly trend
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/03_quarterly_trend.png" alt="Quarterly report volume" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li>Semaglutide jumps to <b>15,528</b> reports in 2025 Q3 (Q2: 3,826; Q4: 4,294).</li>
+<li>Tirzepatide grows each year, to 17,812 in 2025 Q3.</li>
+<li>The data shows the size of the spike, not the reason.</li>
+<li>Source: <code>runs/final/tables/by_quarter.csv</code>.</li>
+</ul>
+
+</td>
+</tr></table>
+
+## 4. F1: dosing errors in tirzepatide reports
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/04_top_reactions_dosing.png" alt="Top reactions per drug" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li>"Incorrect dose administered" is <b>21.39%</b> of tirzepatide reports (25,969 of 121,401).</li>
+<li>Other drugs: nausea is rank 1 (14.55% semaglutide, 11.07% liraglutide).</li>
+<li>Status: CONFIRMED. A dosing-error report does not show cause.</li>
+<li>Next step: review by pen type, dose step and reporter type.</li>
+</ul>
+
+</td>
+</tr></table>
+
+## 5. F2: serious share and reporter mix
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/05_reporter_seriousness.png" alt="Reporter mix and serious share" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li>Serious share: liraglutide <b>67.61%</b>, tirzepatide <b>16.85%</b>. Gap: <b>50.76 points</b>.</li>
+<li>Consumers send 92.73% of tirzepatide reports and 56.93% of liraglutide reports.</li>
+<li>Reporter mix may explain part of the gap.</li>
+<li>Status: CONFIRMED (diff 0.00%).</li>
+</ul>
+
+</td>
+</tr></table>
+
+## 6. F3: age and sex patterns
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/06_sex_age_patterns.png" alt="Serious share by age band and sex" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li>Semaglutide: 65+ is <b>58.27%</b> serious, 18-44 is <b>69.50%</b> (-11.23 points).</li>
+<li>Same direction: tirzepatide -2.76, liraglutide -4.6 points.</li>
+<li>Male reports are serious more often than female reports for all three drugs.</li>
+<li>Status: CONFIRMED (diff 0.05% and 0.03%).</li>
+</ul>
+
+</td>
+</tr></table>
+
+## 7. Data quality and drug matching
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/07_data_quality_missingness.png" alt="Missing fields and drug matching" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li><code>patientagegroup</code> is missing in up to 77.34% of reports, so age bands use <code>patientonsetage</code> (unit 801, years).</li>
+<li><code>openfda.generic_name</code> finds 0 tirzepatide reports. The wider match finds 121,401.</li>
+<li>Sex is missing in 6.36% to 18.2% of reports.</li>
+<li>Source: <code>runs/final/tables/missing_fields.csv</code>, <a href="notes/api-probe.md">notes/api-probe.md</a>.</li>
+</ul>
+
+</td>
+</tr></table>
+
+## 8. Evaluations
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/08_evals_guardrails.png" alt="Evaluation summary" width="100%"/></td>
+<td width="44%" valign="top">
+
+<ul>
+<li>14 of 14 tests pass. 6 of 6 offline golden-replay assertions pass (0 live calls).</li>
+<li>Guardrail on 20 adversarial cases: precision <b>1.00</b>, recall <b>0.75</b>, F1 <b>0.8571</b>. Three known misses are listed.</li>
+<li>LLM number post-check and fallback: 9 of 9 cases pass.</li>
+<li>Details: <a href="evals/report.md">evals/report.md</a>.</li>
+</ul>
+
+</td>
+</tr></table>
+
+---
+
+## Ask the data (Q&A bot)
+
+[dashboard.html](dashboard.html) has an "Ask the data" box with 10 quick questions.
+
+- The bot is rule-based. It uses no model, no key and no network.
+- Every answer lists its sources: the file, the table, or the openFDA validation query.
+- If the data cannot answer (advice, cause, incidence or risk rates, prices, other drugs, years outside 2021-2025), it shows the closest verified facts. Then it says: "Sorry, the information asked is out of scope for this dataset."
+- Code: `src/glp1/qa.py`, `qa_engine.js`, `qa_ui.js`.
+
+## Quickstart
 
 Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/). No API key is needed.
 
 ```bash
-uv sync                                  # make the project venv (.venv)
-uv run python -m glp1.run                # live run: calls openFDA, caches every response
-uv run python -m glp1.run --offline      # replay the cache: 0 API calls, same numbers
-uv run pytest -q                         # unit tests and eval tests (no network)
-uv run python -m glp1.evals              # 3 agent evals; rewrites the files in evals/
-open dashboard.html                      # latest dashboard (also in runs/<run_id>/)
+uv sync                                          # make the project venv (.venv)
+uv run python -m glp1.run                        # live run: calls openFDA, caches every response
+uv run python -m glp1.run --offline              # replay the cache: 0 API calls, same numbers
+uv run pytest -q                                 # unit tests and eval tests (no network)
+uv run python -m glp1.evals                      # 3 agent evals; rewrites the files in evals/
+uv run python -m glp1.rerender                   # re-render dashboards from runs/final, no API call
+uv run --extra report python -m glp1.figures     # re-render the 7 chart PNGs in assets/images/
+open dashboard.html                              # dashboard with the Q&A bot
 ```
 
-**Data:** see [data/README.md](data/README.md) for the source, the cache files, the table columns and the missing-field rates. A fresh clone can run `uv run python -m glp1.run --offline` with no network. It uses the small committed cache `data/cache_counts/` (about 1 MB) and gives the same 3 findings, but skips the large record sample.
-
-Options: `--sample-limit N` sets the record sample size per drug per year (max 999). `--cache-dir PATH` lets you point the run at a folder of cached JSON (for example, files that were given to you).
-
-Outputs per run, in `runs/<run_id>/`:
-- `audit.jsonl`: every agent start and end, and every API call (URL, sha256, status, live or cache)
-- `findings.json`: the 3 findings with evidence and validation detail
-- `report.md`: the final report
-- `dashboard.html`: the executive dashboard
-- `tables/*.csv|parquet`: clean tables (totals, by_quarter, by_sex, by_age, reactions, reactions_by_sex, reporter, missing_fields, sample_quality, sample_reports)
-
-The raw cache is in `data/raw/<sha256>.json.gz`, plus `data/raw/manifest.jsonl` (url, params, status, time, sha256). `data/raw` is not committed because it is large (about 90 MB). `data/cache_counts/` (about 1 MB) is committed. The final run's outputs and clean tables are committed in `runs/final/`.
+Diagram `01_architecture.png` comes from `assets/diagrams/01_architecture.mmd` (Mermaid CLI).
 
 ### Optional LLM wording step
 
 By default every summary comes from a template that code fills with the computed numbers. To let an LLM rewrite the wording, set an OpenAI-compatible endpoint:
 
 ```bash
-# any OpenAI-compatible provider: Hugging Face router, local Ollama, others
 export LLM_BASE_URL=https://router.huggingface.co/v1     # default
 export LLM_MODEL=meta-llama/Llama-3.3-70B-Instruct       # default
 export LLM_API_KEY=...                                   # or HF_TOKEN; put it in .env, never in git
-# local, no key: LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:3b-instruct LLM_API_KEY=ollama
 ```
 
-The LLM never makes a number. After a rewrite, code checks that the text has no new numbers and that it passes the guardrail. If a check fails, or the call fails (no credits, timeout), the template is kept and the reason is logged. `LLM_DISABLE=1` turns the step off. An optional second-opinion model (`LLM_GUARD_MODEL`, default `openai/gpt-oss-safeguard-20b`) gives an advisory PASS/FAIL. The code rules always make the final decision.
+The LLM never makes a number. Code checks the rewrite for new numbers and guardrail hits. If a check fails, the template stays and the reason is logged. `LLM_DISABLE=1` turns the step off. The code rules always make the final decision.
 
-## Results (final run `runs/final/`, data date 2026-10-28)
+## Where to look
 
-**Headline:** From 2021 to 2025, tirzepatide has the most FAERS reports (121,401). The share marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), and reports for ages 65+ are marked serious less often than for 18-44 for all three drugs. These are reporting signals to review, not risk rates.
-
-| id | finding | key number | status |
-|---|---|---|---|
-| F1 | 'incorrect dose administered' appears in 21.39% of tirzepatide reports (25,969 of 121,401); other drugs: not in the top 25 terms for the other two drugs. | 21.39 % of reports | CONFIRMED |
-| F2 | The share of reports marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), a gap of 50.76 points. | 50.76 percentage points | CONFIRMED |
-| F3 | For semaglutide, 58.27% of reports for ages 65+ are marked serious vs 69.5% for ages 18-44 (-11.23 points). Gaps for all drugs: semaglutide -11.23, tirzepatide -2.76, liraglutide -4.6. | -11.23 percentage points (65+ minus 18-44) | CONFIRMED |
-
-In the final run, `meta-llama/Llama-3.3-70B-Instruct` (Hugging Face router) wrote the summaries, and `openai/gpt-oss-safeguard-20b` gave the advisory second opinion (all PASS). The code rules made the final decision. Model names, latency and token counts are in `runs/final/audit.jsonl` (`llm_step` events). An `--offline` run with no key gives the same numbers and statuses, with template summaries.
-
-![dashboard](docs/dashboard.png)
-
-## Architecture
-
-```mermaid
-flowchart TB
-  SUP["SUPERVISOR (plain Python)<br/>glp1/run.py<br/>runs agents in order, writes audit log"]
-  API[("openFDA API<br/>api.fda.gov/drug/event.json")]
-  CACHE[("data/raw/*.json.gz<br/>+ manifest.jsonl")]
-  G["GATHER agent (code)<br/>count queries + record sample<br/>throttle 4 req/s, retry 429/5xx, limit 999"]
-  P["PROCESS agent (code)<br/>normalize brand to generic, clean sex/age,<br/>drop incomplete, dedupe safetyreportid,<br/>missing-field counts"]
-  A["ANALYZE agent<br/>code: computes 3 findings<br/>template or optional LLM: wording only"]
-  V["VALIDATE agent<br/>code: re-derives each number with separate queries<br/>code: guardrail rules (final)<br/>optional LLM: advisory second opinion"]
-  OUT[("runs/run_id/<br/>tables/, findings.json, report.md,<br/>dashboard.html, audit.jsonl")]
-  LLM[["LLM (optional, OpenAI-compatible)<br/>HF router / Ollama"]]
-
-  SUP --> G --> P --> A --> V --> OUT
-  G -- "HTTP GET (count + search)" --> API
-  G <--> CACHE
-  V -- "HTTP GET (direct search totals)" --> API
-  V <--> CACHE
-  G -- "GatherOutput: counts + sample sha list" --> P
-  P -- "ProcessOutput: tables + missing fields" --> A
-  A -- "AnalyzeOutput: 3 findings + headline" --> V
-  A -.-> LLM
-  V -.-> LLM
-  P -- "CSV + parquet" --> OUT
-  SUP -- "audit.jsonl (every step + API call)" --> OUT
-```
-
-Solid lines are plain code. Dotted lines are the optional LLM calls. All data passed between agents uses typed pydantic models (`glp1/models.py`).
-
-## Design decisions
-
-1. **Drug matching.** A report matches a drug if any drug entry matches the generic name, the active substance (`patient.drug.activesubstance.activesubstancename`), or a brand: semaglutide OZEMPIC/WEGOVY/RYBELSUS, tirzepatide MOUNJARO/ZEPBOUND, liraglutide VICTOZA/SAXENDA. The insulin degludec + liraglutide combination product stays in the liraglutide group, and the process agent tags it. Date window: `receivedate:[20210101 TO 20251231]`.
-2. **Tables come from the count endpoint.** The full sets are large (about 72k semaglutide and 121k tirzepatide reports). A full raw pull takes about 206 calls and about 6 GB. Count queries give exact totals in about 60 calls. Splits by sex and age band are search filters plus `count=serious`.
-3. **Record sample for record-level work.** For each drug and year, the pipeline pulls one page (up to 999 reports, 15 calls) for data-quality work: brand-to-generic normalization, a per-entry suspect-drug check, sex and age cleaning, dedupe, and missing-field counts. It is the first page the API returns, not a random sample. We extrapolate nothing from it.
-4. **Age bands** come from `patientonsetage` with unit 801 (years): <18, 18-44, 45-64, 65+. The `patientagegroup` field is missing in about 77% of semaglutide reports, so we do not use it.
-5. **Dedupe.** openFDA serves only the latest version of each report, so we dedupe on `safetyreportid` and keep the highest version. `duplicate=1` means "earlier versions exist", so we do not drop on it.
-6. **Validation is independent.** Each number is re-derived with direct `search ... &limit=1` totals (numerator and denominator), which is a different query shape from the count tables. CONFIRMED if every part is within 2% relative. ADJUSTED if a part differs (the API value is used and the change is explained). REJECTED if the guardrail finds causation words, treatment advice or care steering by sex or age. A unit test plants a bad finding and checks that it is REJECTED.
-7. **Reproducibility.** Each response is stored gzipped by the sha256 of its URL. `--offline` replays the same calls from the cache with zero API calls. The audit log marks each call as `live` or `cache`.
-8. **API limits.** No key: max `limit=999` (`limit=1000` returns HTTP 403), skip max 25,000, 240 requests per minute, 1,000 per day. The client sleeps to stay at 4 requests per second or less and retries 429 and 5xx responses with exponential backoff. A 404 "No matches found" counts as zero.
-9. **Rule-based by default.** The run is the same every time and needs no key. The LLM step is optional and cannot change numbers or decisions.
-
-## What this data can't tell us
-
-- Rates or risk: FAERS has no exposure data, so we show shares of reports, not incidence.
-- Causation: a report does not show that the drug caused the event.
-- Fair drug-to-drug comparison: reporter mix (consumer vs health professional), marketing time, media attention and manufacturer programs all differ.
-- The full picture by sex and age: these fields are often missing.
-
-## Agent evals
-
-Three checks run with no network and no API key: an adversarial guardrail set (precision, recall, F1), a mocked-LLM numeric post-check and fallback test, and an end-to-end `--offline` golden replay. Run them with `uv run python -m glp1.evals`.
-
-- Summary and metrics: [evals/report.md](evals/report.md) (data in `evals/results.json`)
-- Agent action log: [evals/agent_actions_audit.jsonl](evals/agent_actions_audit.jsonl). It has the golden replay run's audit events plus each eval check action and verdict.
-
-The guardrail eval lists the phrasings the code rules still miss as known gaps. The golden replay runs in a temp folder. It does not change `runs/final/` or `dashboard.html`.
-
-## Ask the data (Q&A bot)
-
-The dashboard has an "Ask the data" box with 10 quick questions. The Canvas page has the same bot.
-
-- The bot is rule-based. It uses no model, no key and no network, so it works offline.
-- It answers only from verified files of the final run: `runs/final/tables/*.csv`, `findings.json`, `audit.jsonl` and `evals/results.json`.
-- Every answer lists its sources: the file or table, and the openFDA validation query URL where it applies.
-- If the data cannot answer (treatment advice, cause, incidence or risk rates, prices, other drugs, years outside 2021-2025, unrelated topics), the bot shows the closest verified facts with sources. Then it says: "Sorry, the information asked is out of scope for this dataset."
-- Code: `src/glp1/qa.py` (facts), `src/glp1/qa_engine.js` (engine), `src/glp1/qa_ui.js` (page widget).
-- Re-render both dashboards from `runs/final/` with no API call: `uv run python -m glp1.rerender`
-
-## Build decisions and README history
-
-- **Build decisions:** [build-decisions/README.md](build-decisions/README.md). It has the high-level architecture decisions, the agent-by-agent and function-by-function breakdowns, flow diagrams, action maps, and the V1 scope and future roadmap.
-- **README history:** [readme-history/README.md](readme-history/README.md). It keeps the earlier versions of this README. The latest README is this file at the repo root.
+| what | where |
+|---|---|
+| Full report with all images and details | [MASTER_REPORT.md](MASTER_REPORT.md) |
+| Dashboard (open offline) | [dashboard.html](dashboard.html) |
+| Final run outputs, tables, audit log | [runs/final/](runs/final/) |
+| Evals and agent action log | [evals/](evals/) |
+| Build decisions, diagrams, roadmap | [build-decisions/](build-decisions/README.md) |
+| Data source, cache files, table columns | [data/README.md](data/README.md) |
+| API probe with exact URLs | [notes/api-probe.md](notes/api-probe.md) |
+| Earlier README versions | [readme-history/](readme-history/README.md) |
 
 ## Layout
 
 ```
-src/glp1/  config.py  api.py  audit.py  models.py  guardrail.py  llm.py  evals.py  dashboard.py  run.py
-src/glp1/  qa.py  qa_engine.js  qa_ui.js  rerender.py  (Q&A bot and re-render)
-src/glp1/agents/  gather.py  process.py  analyze.py  validate.py
-tests/     test_pipeline.py  test_evals.py
-evals/     results.json  report.md  agent_actions_audit.jsonl (saved eval output)
-notes/     api-probe.md (API probe with exact URLs)
-build-decisions/  decision docs, diagrams and action maps
-readme-history/  earlier versions of this README
-runs/final/  committed outputs of the final run
+src/glp1/  config.py api.py audit.py models.py guardrail.py llm.py evals.py dashboard.py run.py
+src/glp1/  qa.py qa_engine.js qa_ui.js rerender.py figures.py
+src/glp1/agents/  gather.py process.py analyze.py validate.py
+tests/     test_pipeline.py test_evals.py
+assets/    images/ (8 report PNGs), diagrams/ (Mermaid source)
+evals/     results.json report.md agent_actions_audit.jsonl
+runs/final/  tables/ findings.json report.md audit.jsonl dashboard.html
+notes/  build-decisions/  readme-history/  data/
 ```
+
+Disclaimer (openFDA): do not rely on openFDA to make decisions about medical care. The data is not validated.

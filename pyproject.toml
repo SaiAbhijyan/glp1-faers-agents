@@ -15,6 +15,9 @@ dependencies = [
 
 [project.optional-dependencies]
 llm = ["openai>=1.30"]
+report = [
+    "matplotlib>=3.11.2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]

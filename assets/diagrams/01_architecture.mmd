@@ -1,0 +1,32 @@
+%%{init: {"theme":"base","flowchart":{"wrappingWidth":330,"nodeSpacing":40,"rankSpacing":55,"curve":"basis"},"themeVariables":{"fontFamily":"DejaVu Sans, Arial","fontSize":"16px","primaryColor":"#eff6ff","primaryBorderColor":"#2563eb","lineColor":"#475569"}}}%%
+flowchart TB
+  SUP["SUPERVISOR (plain Python, glp1/run.py): runs the four agents in order, writes audit.jsonl"]
+  subgraph CODE["Deterministic code: final authority on every number and every claim"]
+    direction LR
+    G["1. GATHER<br/>openFDA count and search queries<br/>4 req/s, retry on 429/5xx, limit 999<br/>SHA-256 response cache"]
+    P["2. PROCESS<br/>brand to generic name<br/>clean sex and age, dedupe<br/>missing-field counts"]
+    A["3. ANALYZE<br/>computes findings F1, F2, F3<br/>template summaries"]
+    V["4. VALIDATE<br/>re-derives each number with<br/>separate API queries, 2% tolerance<br/>regex guardrail (final)"]
+  end
+  API[("openFDA API<br/>api.fda.gov/drug/event.json")]
+  CACHE[("Cache: data/raw, data/cache_counts<br/>manifest.jsonl, --offline replay")]
+  LLM{{"Optional LLM (Hugging Face router)<br/>wording only, advisory second opinion<br/>numbers post-checked, falls back to template"}}
+  OUT[("runs/final/<br/>tables/*.csv, findings.json,<br/>report.md, dashboard.html, audit.jsonl")]
+  QA["Q&A bot (rule-based)<br/>cited answers, out-of-scope refusal"]
+
+  SUP --> G
+  G --> P --> A --> V
+  G <--> API
+  V <--> API
+  G <--> CACHE
+  V --> OUT
+  A -.-> LLM
+  V -.-> LLM
+  OUT --> QA
+
+  classDef code fill:#eff6ff,stroke:#2563eb,color:#0f172a;
+  classDef llm fill:#fef3c7,stroke:#d97706,color:#0f172a;
+  classDef store fill:#f1f5f9,stroke:#64748b,color:#0f172a;
+  class G,P,A,V,SUP,QA code;
+  class LLM llm;
+  class API,CACHE,OUT store;
