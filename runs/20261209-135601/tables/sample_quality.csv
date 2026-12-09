@@ -1,0 +1,4 @@
+drug,fetched,dropped_incomplete,dropped_duplicate_id,kept,suspect_on_matched_pct,combo_product_reports,top_brands_reported
+semaglutide,4995,0,0,4995,84.82,0,"{""OZEMPIC"": 3150, ""RYBELSUS"": 1055, ""WEGOVY"": 440, ""SEMAGLUTIDE"": 286}"
+tirzepatide,4034,0,0,4034,95.56,0,"{""MOUNJARO"": 3369, ""ZEPBOUND"": 596, ""TIRZEPATIDE"": 51, ""MOUNJARO|ZEPBOUND"": 7}"
+liraglutide,4995,0,0,4995,75.02,274,"{""VICTOZA"": 2563, ""SAXENDA"": 1702, ""LIRAGLUTIDE"": 406, ""XULTOPHY 100/3.6"": 252}"

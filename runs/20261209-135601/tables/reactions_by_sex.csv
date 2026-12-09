@@ -1,0 +1,61 @@
+drug,sex,reaction,reports,pct_of_sex_reports
+semaglutide,male,NAUSEA,2497,11.51
+semaglutide,male,DIARRHOEA,2009,9.26
+semaglutide,male,VOMITING,1790,8.25
+semaglutide,male,OFF LABEL USE,1659,7.64
+semaglutide,male,DECREASED APPETITE,1450,6.68
+semaglutide,male,WEIGHT DECREASED,1362,6.28
+semaglutide,male,CONSTIPATION,1224,5.64
+semaglutide,male,BLOOD GLUCOSE INCREASED,879,4.05
+semaglutide,male,FATIGUE,841,3.88
+semaglutide,male,DIZZINESS,811,3.74
+semaglutide,female,NAUSEA,7261,16.39
+semaglutide,female,VOMITING,4737,10.69
+semaglutide,female,OFF LABEL USE,4494,10.14
+semaglutide,female,DIARRHOEA,3663,8.27
+semaglutide,female,CONSTIPATION,2971,6.71
+semaglutide,female,DECREASED APPETITE,2806,6.33
+semaglutide,female,HEADACHE,2193,4.95
+semaglutide,female,WEIGHT DECREASED,2130,4.81
+semaglutide,female,FATIGUE,2117,4.78
+semaglutide,female,PRODUCT USE IN UNAPPROVED INDICATION,2109,4.76
+tirzepatide,male,INCORRECT DOSE ADMINISTERED,5435,22.38
+tirzepatide,male,INJECTION SITE PAIN,2262,9.31
+tirzepatide,male,EXTRA DOSE ADMINISTERED,1961,8.07
+tirzepatide,male,NAUSEA,1890,7.78
+tirzepatide,male,DIARRHOEA,1718,7.07
+tirzepatide,male,OFF LABEL USE,1303,5.36
+tirzepatide,male,INJECTION SITE HAEMORRHAGE,1075,4.43
+tirzepatide,male,VOMITING,1039,4.28
+tirzepatide,male,ACCIDENTAL UNDERDOSE,909,3.74
+tirzepatide,male,CONSTIPATION,875,3.6
+tirzepatide,female,INCORRECT DOSE ADMINISTERED,17928,23.93
+tirzepatide,female,INJECTION SITE PAIN,9097,12.14
+tirzepatide,female,NAUSEA,8183,10.92
+tirzepatide,female,OFF LABEL USE,5974,7.97
+tirzepatide,female,EXTRA DOSE ADMINISTERED,5309,7.09
+tirzepatide,female,DIARRHOEA,3882,5.18
+tirzepatide,female,VOMITING,3728,4.98
+tirzepatide,female,INJECTION SITE HAEMORRHAGE,3294,4.4
+tirzepatide,female,INJECTION SITE ERYTHEMA,3201,4.27
+tirzepatide,female,ACCIDENTAL UNDERDOSE,3117,4.16
+liraglutide,male,NAUSEA,258,8.02
+liraglutide,male,VOMITING,208,6.46
+liraglutide,male,DIARRHOEA,207,6.43
+liraglutide,male,CONDITION AGGRAVATED,175,5.44
+liraglutide,male,DYSPNOEA,175,5.44
+liraglutide,male,BLOOD GLUCOSE INCREASED,164,5.1
+liraglutide,male,ANXIETY,151,4.69
+liraglutide,male,OFF LABEL USE,148,4.6
+liraglutide,male,ASTHMA,127,3.95
+liraglutide,male,PAIN IN EXTREMITY,126,3.92
+liraglutide,female,NAUSEA,885,13.0
+liraglutide,female,VOMITING,593,8.71
+liraglutide,female,DIARRHOEA,491,7.21
+liraglutide,female,OFF LABEL USE,401,5.89
+liraglutide,female,BLOOD GLUCOSE INCREASED,315,4.63
+liraglutide,female,CONSTIPATION,314,4.61
+liraglutide,female,FATIGUE,287,4.22
+liraglutide,female,DRUG INEFFECTIVE,285,4.19
+liraglutide,female,HEADACHE,279,4.1
+liraglutide,female,DECREASED APPETITE,273,4.01

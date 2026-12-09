@@ -33,7 +33,8 @@ def main(argv: list[str] | None = None) -> Path:
     run_dir = ROOT / "runs" / run_id
     audit = Audit(run_dir / "audit.jsonl")
     audit.log("run_start", agent="supervisor", run_id=run_id, offline=args.offline,
-              llm="enabled" if llm.enabled() else "disabled")
+              llm="enabled" if llm.enabled() else "disabled", llm_base_url=llm.BASE_URL,
+              llm_model=llm.MODEL, llm_guard_model=llm.GUARD_MODEL)
     print(f"run {run_id} | offline={args.offline} | llm: {'enabled' if llm.enabled() else 'disabled'}")
     api = OpenFDA(Path(args.cache_dir), audit, offline=args.offline)
 
@@ -49,7 +50,7 @@ def main(argv: list[str] | None = None) -> Path:
     g = step("gather", GatherAgent(api, args.sample_limit).run)
     p = step("process", ProcessAgent(Path(args.cache_dir), run_dir, audit).run, g)
     a = step("analyze", AnalyzeAgent(audit).run, p)
-    v = step("validate", ValidateAgent(api).run, a)
+    v = step("validate", ValidateAgent(api, audit).run, a)
     for f in v.findings:
         audit.log("finding", agent="validate", id=f.id, status=f.status, value=f.value, note=f.validation["note"])
 

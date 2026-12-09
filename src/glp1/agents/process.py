@@ -150,7 +150,7 @@ class ProcessAgent:
             for f in miss:
                 missing_rows.append({"source": "record sample", "drug": drug, "field": f,
                                      "missing": miss[f], "of": len(recs), "pct": pct(miss[f], len(recs))})
-            self.audit.log("process_sample", agent=AGENT, drug=drug, **{k: v for k, v in q.items()
+            self.audit.log("process_sample", agent=AGENT, **{k: v for k, v in q.items()
                                                                          if k != "top_brands_reported"})
         t["missing_fields"] = missing_rows
         t["sample_quality"] = [{**q, "top_brands_reported": json.dumps(q.get("top_brands_reported", {}))}

@@ -1,0 +1,7 @@
+drug,sex,reports,serious,serious_pct
+semaglutide,male,21701,12535,57.76
+semaglutide,female,44307,22459,50.69
+tirzepatide,male,24290,4906,20.2
+tirzepatide,female,74918,12627,16.85
+liraglutide,male,3218,2424,75.33
+liraglutide,female,6807,4344,63.82

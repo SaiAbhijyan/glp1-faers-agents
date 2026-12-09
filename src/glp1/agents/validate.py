@@ -42,8 +42,9 @@ def apply_value_rule(rule: str, parts: dict[str, float]) -> float:
 
 
 class ValidateAgent:
-    def __init__(self, api: OpenFDA | None):
+    def __init__(self, api: OpenFDA | None, audit=None):
         self.api = api
+        self.audit = audit
 
     def check_finding(self, f: Finding) -> Finding:
         text = " ".join([f.claim, f.summary, f.next_step])
@@ -71,8 +72,12 @@ class ValidateAgent:
             note = f"Re-derived value differs by more than {TOLERANCE:.0%}; value changed from {old} to {f.value} (API value used)."
         elif f.status == "REJECTED":
             note = "Rejected by guardrail rules: " + "; ".join(f"{h['category']} ('{h['match']}')" for h in hits)
-        f.validation = {"checks": checks, "guardrail_hits": hits, "note": note,
-                        "llm_second_opinion": llm.second_opinion(text), "tolerance": TOLERANCE}
+        opinion = llm.second_opinion(text)
+        if self.audit:
+            self.audit.log("llm_step", agent=AGENT, step="guardrail_second_opinion", finding=f.id,
+                           enabled=opinion is not None, opinion=opinion, **llm.LAST)
+        f.validation = {"checks": checks, "guardrail_hits": hits, "note": note, "llm_second_opinion": opinion,
+                        "llm_meta": dict(llm.LAST), "tolerance": TOLERANCE}
         return f
 
     def run(self, a: AnalyzeOutput) -> ValidateOutput:

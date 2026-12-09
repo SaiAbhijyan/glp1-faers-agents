@@ -1,0 +1,16 @@
+drug,reporter,reports,pct
+semaglutide,consumer,47591,65.83
+semaglutide,physician,12090,16.72
+semaglutide,other health professional,8411,11.63
+semaglutide,pharmacist,3297,4.56
+semaglutide,lawyer,682,0.94
+tirzepatide,consumer,112576,92.73
+tirzepatide,other health professional,3956,3.26
+tirzepatide,physician,3012,2.48
+tirzepatide,pharmacist,1258,1.04
+tirzepatide,lawyer,513,0.42
+liraglutide,consumer,6097,56.93
+liraglutide,physician,2038,19.03
+liraglutide,other health professional,1610,15.03
+liraglutide,pharmacist,714,6.67
+liraglutide,lawyer,179,1.67

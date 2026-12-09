@@ -28,7 +28,7 @@ class AnalyzeAgent:
         facts = f"{f.claim} | numbers: {f.parts}"
         text, src = llm.rewrite_summary(f.summary, facts)
         f.summary, f.summary_source = text, src
-        self.audit.log("llm_step", agent=AGENT, finding=f.id, source=src)
+        self.audit.log("llm_step", agent=AGENT, step="summary_rewrite", finding=f.id, source=src, **llm.LAST)
         return f
 
     def run(self, p: ProcessOutput) -> AnalyzeOutput:
