@@ -12,3 +12,4 @@ notes/raw/
 # only the final run is committed
 runs/*
 !runs/final/
+public-preview/

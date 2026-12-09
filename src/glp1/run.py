@@ -18,6 +18,7 @@ from .agents.validate import ValidateAgent
 from .api import OpenFDA
 from .audit import Audit
 from .dashboard import render_dashboard, render_report
+from .qa import build_facts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -69,9 +70,10 @@ def main(argv: list[str] | None = None) -> Path:
         {"run_id": run_id, "data_date": api.data_date, "headline": a.headline,
          "findings": [f.model_dump() for f in v.findings], "limits": v.limits}, indent=2))
     (run_dir / "report.md").write_text(render_report(missing=p.missing_fields, quality=p.sample_quality, **common))
-    (run_dir / "dashboard.html").write_text(render_dashboard(**common))
+    qa_facts = build_facts(ROOT, run_dir)
+    (run_dir / "dashboard.html").write_text(render_dashboard(**common, qa_facts=qa_facts))
     if not args.no_root_dashboard:
-        (ROOT / "dashboard.html").write_text(render_dashboard(**common, prefix=f"runs/{run_id}/"))
+        (ROOT / "dashboard.html").write_text(render_dashboard(**common, prefix=f"runs/{run_id}/", qa_facts=qa_facts))
     audit.log("run_end", agent="supervisor", **audit.counts)
     print(f"done: {run_dir}")
     for f in v.findings:

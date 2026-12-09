@@ -118,6 +118,17 @@ Three checks run with no network and no API key: an adversarial guardrail set (p
 
 The guardrail eval lists the phrasings the code rules still miss as known gaps. The golden replay runs in a temp folder. It does not change `runs/final/` or `dashboard.html`.
 
+## Ask the data (Q&A bot)
+
+The dashboard has an "Ask the data" box with 10 quick questions. The Canvas page has the same bot.
+
+- The bot is rule-based. It uses no model, no key and no network, so it works offline.
+- It answers only from verified files of the final run: `runs/final/tables/*.csv`, `findings.json`, `audit.jsonl` and `evals/results.json`.
+- Every answer lists its sources: the file or table, and the openFDA validation query URL where it applies.
+- If the data cannot answer (treatment advice, cause, incidence or risk rates, prices, other drugs, years outside 2021-2025, unrelated topics), the bot shows the closest verified facts with sources. Then it says: "Sorry, the information asked is out of scope for this dataset."
+- Code: `src/glp1/qa.py` (facts), `src/glp1/qa_engine.js` (engine), `src/glp1/qa_ui.js` (page widget).
+- Re-render both dashboards from `runs/final/` with no API call: `uv run python -m glp1.rerender`
+
 ## Build decisions and README history
 
 - **Build decisions:** [build-decisions/README.md](build-decisions/README.md). It has the high-level architecture decisions, the agent-by-agent and function-by-function breakdowns, flow diagrams, action maps, and the V1 scope and future roadmap.
@@ -127,6 +138,7 @@ The guardrail eval lists the phrasings the code rules still miss as known gaps. 
 
 ```
 src/glp1/  config.py  api.py  audit.py  models.py  guardrail.py  llm.py  evals.py  dashboard.py  run.py
+src/glp1/  qa.py  qa_engine.js  qa_ui.js  rerender.py  (Q&A bot and re-render)
 src/glp1/agents/  gather.py  process.py  analyze.py  validate.py
 tests/     test_pipeline.py  test_evals.py
 evals/     results.json  report.md  agent_actions_audit.jsonl (saved eval output)

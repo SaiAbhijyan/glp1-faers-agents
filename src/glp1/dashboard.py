@@ -9,6 +9,7 @@ import plotly.io as pio
 from jinja2 import Template
 
 from .models import Finding
+from .qa import qa_html
 
 COLORS = {"semaglutide": "#2563eb", "tirzepatide": "#db2777", "liraglutide": "#059669"}
 STATUS = {"CONFIRMED": "#059669", "ADJUSTED": "#d97706", "REJECTED": "#dc2626", "PENDING": "#6b7280"}
@@ -50,6 +51,7 @@ a{color:#2563eb}
 </div>
 {% endfor %}
 </div>
+{{ qa_block }}
 <div class="charts">
 <div class="chart">{{ chart1 }}</div>
 <div class="chart">{{ chart2 }}</div>
@@ -92,13 +94,14 @@ def charts(tables: dict) -> tuple[str, str, str]:
 
 
 def render_dashboard(*, headline, findings: list[Finding], tables, limits, data_date, run_id,
-                     api_live, api_cache, prefix: str = "") -> str:
+                     api_live, api_cache, prefix: str = "", qa_facts: dict | None = None) -> str:
     c1, c2, c3 = charts(tables)
     tot = pd.DataFrame(tables["totals"])
     sex = pd.DataFrame(tables["by_sex"]).pivot(index="drug", columns="sex", values="serious_pct")
     sex.columns = [f"serious % ({c})" for c in sex.columns]
     tot = tot.set_index("drug").join(sex).reset_index()
-    return TPL.render(headline=headline, findings=findings, status_color=STATUS, chart1=c1, chart2=c2,
+    qa_block = qa_html(qa_facts) if qa_facts else ""
+    return TPL.render(qa_block=qa_block, headline=headline, findings=findings, status_color=STATUS, chart1=c1, chart2=c2,
                       chart3=c3, totals_html=tot.to_html(index=False, border=0), limits=limits,
                       data_date=data_date, run_id=run_id, api_live=api_live, api_cache=api_cache,
                       audit_href=prefix + "audit.jsonl", report_href=prefix + "report.md",
