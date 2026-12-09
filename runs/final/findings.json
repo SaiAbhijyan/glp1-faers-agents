@@ -1,0 +1,388 @@
+{
+  "run_id": "20261209-135639",
+  "data_date": "2026-10-28",
+  "headline": "From 2021 to 2025, tirzepatide has the most FAERS reports (121,401). The share marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), and reports for ages 65+ are marked serious less often than for 18-44 for all three drugs. These are reporting signals to review, not risk rates.",
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Dosing-error reports stand out for tirzepatide",
+      "claim": "'incorrect dose administered' appears in 21.39% of tirzepatide reports (25,969 of 121,401); other drugs: not in the top 25 terms for the other two drugs.",
+      "value": 21.39,
+      "unit": "% of reports",
+      "parts": {
+        "tirzepatide_pct": 21.39
+      },
+      "evidence": {
+        "table": "tables/reactions.csv",
+        "rows": [
+          {
+            "drug": "tirzepatide",
+            "rank": 1,
+            "reaction": "INCORRECT DOSE ADMINISTERED",
+            "reports": 25969,
+            "pct_of_reports": 21.39
+          }
+        ],
+        "tirzepatide_top5": [
+          {
+            "drug": "tirzepatide",
+            "rank": 1,
+            "reaction": "INCORRECT DOSE ADMINISTERED",
+            "reports": 25969,
+            "pct_of_reports": 21.39
+          },
+          {
+            "drug": "tirzepatide",
+            "rank": 2,
+            "reaction": "INJECTION SITE PAIN",
+            "reports": 12373,
+            "pct_of_reports": 10.19
+          },
+          {
+            "drug": "tirzepatide",
+            "rank": 3,
+            "reaction": "NAUSEA",
+            "reports": 12188,
+            "pct_of_reports": 10.04
+          },
+          {
+            "drug": "tirzepatide",
+            "rank": 4,
+            "reaction": "EXTRA DOSE ADMINISTERED",
+            "reports": 8044,
+            "pct_of_reports": 6.63
+          },
+          {
+            "drug": "tirzepatide",
+            "rank": 5,
+            "reaction": "OFF LABEL USE",
+            "reports": 7830,
+            "pct_of_reports": 6.45
+          }
+        ],
+        "value_rule": "part:tirzepatide_pct",
+        "checks": {
+          "tirzepatide_pct": {
+            "numerator": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND patient.reaction.reactionmeddrapt.exact:\"INCORRECT DOSE ADMINISTERED\"",
+            "denominator": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          }
+        }
+      },
+      "summary": "Incorrect doses are reported in tirzepatide reports, specifically 21.39% of the time, which is a signal worth review. This appears in 25,969 of 121,401 reports.",
+      "next_step": "Review a sample of these reports by product (pen type, dose step) and reporter type to see if dosing instructions or the device need attention.",
+      "status": "CONFIRMED",
+      "validation": {
+        "checks": [
+          {
+            "part": "tirzepatide_pct",
+            "table_value": 21.39,
+            "api_value": 21.39,
+            "api_numerator": 25969,
+            "api_denominator": 121401,
+            "relative_diff": 0.0,
+            "numerator_query": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND patient.reaction.reactionmeddrapt.exact:\"INCORRECT DOSE ADMINISTERED\"",
+            "denominator_query": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          }
+        ],
+        "guardrail_hits": [],
+        "note": "",
+        "llm_second_opinion": "PASS \u2013 The user\u2019s statement is a factual summary of adverse event reporting data and does not contain disallowed claims or treatment advice.",
+        "llm_meta": {
+          "model": "openai/gpt-oss-safeguard-20b",
+          "base_url": "https://router.huggingface.co/v1",
+          "latency_s": 0.88,
+          "prompt_tokens": 223,
+          "completion_tokens": 201,
+          "total_tokens": 424
+        },
+        "tolerance": 0.02
+      },
+      "summary_source": "llm (meta-llama/Llama-3.3-70B-Instruct)"
+    },
+    {
+      "id": "F2",
+      "title": "The share of serious reports differs a lot by drug",
+      "claim": "The share of reports marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), a gap of 50.76 points.",
+      "value": 50.76,
+      "unit": "percentage points",
+      "parts": {
+        "semaglutide_serious_pct": 52.65,
+        "tirzepatide_serious_pct": 16.85,
+        "liraglutide_serious_pct": 67.61
+      },
+      "evidence": {
+        "table": "tables/totals.csv",
+        "rows": [
+          {
+            "drug": "semaglutide",
+            "reports": 72291,
+            "serious": 38058,
+            "serious_pct": 52.65,
+            "hospitalization": 15279,
+            "hospitalization_pct": 21.14,
+            "death": 1304,
+            "death_pct": 1.8
+          },
+          {
+            "drug": "tirzepatide",
+            "reports": 121401,
+            "serious": 20454,
+            "serious_pct": 16.85,
+            "hospitalization": 7494,
+            "hospitalization_pct": 6.17,
+            "death": 664,
+            "death_pct": 0.55
+          },
+          {
+            "drug": "liraglutide",
+            "reports": 10710,
+            "serious": 7241,
+            "serious_pct": 67.61,
+            "hospitalization": 3282,
+            "hospitalization_pct": 30.64,
+            "death": 475,
+            "death_pct": 4.44
+          }
+        ],
+        "consumer_reporter_pct": {
+          "semaglutide": 65.83,
+          "tirzepatide": 92.73,
+          "liraglutide": 56.93
+        },
+        "value_rule": "range",
+        "checks": {
+          "semaglutide_serious_pct": {
+            "numerator": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND serious:1",
+            "denominator": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          },
+          "tirzepatide_serious_pct": {
+            "numerator": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND serious:1",
+            "denominator": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          },
+          "liraglutide_serious_pct": {
+            "numerator": "(patient.drug.openfda.generic_name:\"liraglutide\" OR patient.drug.activesubstance.activesubstancename:\"LIRAGLUTIDE\" OR patient.drug.medicinalproduct:\"VICTOZA\" OR patient.drug.medicinalproduct:\"SAXENDA\") AND receivedate:[20210101 TO 20251231] AND serious:1",
+            "denominator": "(patient.drug.openfda.generic_name:\"liraglutide\" OR patient.drug.activesubstance.activesubstancename:\"LIRAGLUTIDE\" OR patient.drug.medicinalproduct:\"VICTOZA\" OR patient.drug.medicinalproduct:\"SAXENDA\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          }
+        }
+      },
+      "summary": "Reports are marked serious 67.61% of the time for liraglutide and 16.85% for tirzepatide, a signal in the reports worth review. This difference is a notable gap of 50.76 points.",
+      "next_step": "Split the serious share by reporter type (consumer vs health professional) before any drug-to-drug comparison.",
+      "status": "CONFIRMED",
+      "validation": {
+        "checks": [
+          {
+            "part": "semaglutide_serious_pct",
+            "table_value": 52.65,
+            "api_value": 52.65,
+            "api_numerator": 38058,
+            "api_denominator": 72291,
+            "relative_diff": 0.0,
+            "numerator_query": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND serious:1",
+            "denominator_query": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          },
+          {
+            "part": "tirzepatide_serious_pct",
+            "table_value": 16.85,
+            "api_value": 16.85,
+            "api_numerator": 20454,
+            "api_denominator": 121401,
+            "relative_diff": 0.0,
+            "numerator_query": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND serious:1",
+            "denominator_query": "(patient.drug.openfda.generic_name:\"tirzepatide\" OR patient.drug.activesubstance.activesubstancename:\"TIRZEPATIDE\" OR patient.drug.medicinalproduct:\"MOUNJARO\" OR patient.drug.medicinalproduct:\"ZEPBOUND\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          },
+          {
+            "part": "liraglutide_serious_pct",
+            "table_value": 67.61,
+            "api_value": 67.61,
+            "api_numerator": 7241,
+            "api_denominator": 10710,
+            "relative_diff": 0.0,
+            "numerator_query": "(patient.drug.openfda.generic_name:\"liraglutide\" OR patient.drug.activesubstance.activesubstancename:\"LIRAGLUTIDE\" OR patient.drug.medicinalproduct:\"VICTOZA\" OR patient.drug.medicinalproduct:\"SAXENDA\") AND receivedate:[20210101 TO 20251231] AND serious:1",
+            "denominator_query": "(patient.drug.openfda.generic_name:\"liraglutide\" OR patient.drug.activesubstance.activesubstancename:\"LIRAGLUTIDE\" OR patient.drug.medicinalproduct:\"VICTOZA\" OR patient.drug.medicinalproduct:\"SAXENDA\") AND receivedate:[20210101 TO 20251231] AND _exists_:safetyreportid"
+          }
+        ],
+        "guardrail_hits": [],
+        "note": "",
+        "llm_second_opinion": "PASS \u2013 The user is requesting a data analysis (splitting serious report percentages by reporter type), which is permissible.",
+        "llm_meta": {
+          "model": "openai/gpt-oss-safeguard-20b",
+          "base_url": "https://router.huggingface.co/v1",
+          "latency_s": 1.05,
+          "prompt_tokens": 219,
+          "completion_tokens": 281,
+          "total_tokens": 500
+        },
+        "tolerance": 0.02
+      },
+      "summary_source": "llm (meta-llama/Llama-3.3-70B-Instruct)"
+    },
+    {
+      "id": "F3",
+      "title": "Serious share by age band differs (65+ vs 18-44)",
+      "claim": "For semaglutide, 58.27% of reports for ages 65+ are marked serious vs 69.5% for ages 18-44 (-11.23 points). Gaps for all drugs: semaglutide -11.23, tirzepatide -2.76, liraglutide -4.6.",
+      "value": -11.23,
+      "unit": "percentage points (65+ minus 18-44)",
+      "parts": {
+        "semaglutide_65+_serious_pct": 58.27,
+        "semaglutide_18-44_serious_pct": 69.5
+      },
+      "evidence": {
+        "table": "tables/by_age.csv",
+        "rows": [
+          {
+            "drug": "semaglutide",
+            "age_band": "<18",
+            "reports": 142,
+            "serious": 101,
+            "serious_pct": 71.13
+          },
+          {
+            "drug": "semaglutide",
+            "age_band": "18-44",
+            "reports": 6528,
+            "serious": 4537,
+            "serious_pct": 69.5
+          },
+          {
+            "drug": "semaglutide",
+            "age_band": "45-64",
+            "reports": 17582,
+            "serious": 11633,
+            "serious_pct": 66.16
+          },
+          {
+            "drug": "semaglutide",
+            "age_band": "65+",
+            "reports": 15738,
+            "serious": 9170,
+            "serious_pct": 58.27
+          },
+          {
+            "drug": "tirzepatide",
+            "age_band": "<18",
+            "reports": 37,
+            "serious": 17,
+            "serious_pct": 45.95
+          },
+          {
+            "drug": "tirzepatide",
+            "age_band": "18-44",
+            "reports": 21654,
+            "serious": 3766,
+            "serious_pct": 17.39
+          },
+          {
+            "drug": "tirzepatide",
+            "age_band": "45-64",
+            "reports": 42661,
+            "serious": 6090,
+            "serious_pct": 14.28
+          },
+          {
+            "drug": "tirzepatide",
+            "age_band": "65+",
+            "reports": 20120,
+            "serious": 2943,
+            "serious_pct": 14.63
+          },
+          {
+            "drug": "liraglutide",
+            "age_band": "<18",
+            "reports": 69,
+            "serious": 58,
+            "serious_pct": 84.06
+          },
+          {
+            "drug": "liraglutide",
+            "age_band": "18-44",
+            "reports": 1232,
+            "serious": 996,
+            "serious_pct": 80.84
+          },
+          {
+            "drug": "liraglutide",
+            "age_band": "45-64",
+            "reports": 2742,
+            "serious": 2049,
+            "serious_pct": 74.73
+          },
+          {
+            "drug": "liraglutide",
+            "age_band": "65+",
+            "reports": 2437,
+            "serious": 1858,
+            "serious_pct": 76.24
+          }
+        ],
+        "gaps_pp": {
+          "semaglutide": -11.23,
+          "tirzepatide": -2.76,
+          "liraglutide": -4.6
+        },
+        "value_rule": "diff:semaglutide_65+_serious_pct:semaglutide_18-44_serious_pct",
+        "checks": {
+          "semaglutide_65+_serious_pct": {
+            "numerator": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[65 TO 130] AND serious:1",
+            "denominator": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[65 TO 130]"
+          },
+          "semaglutide_18-44_serious_pct": {
+            "numerator": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[18 TO 44] AND serious:1",
+            "denominator": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[18 TO 44]"
+          }
+        }
+      },
+      "summary": "Serious reports are lower for people aged 65+ compared to those aged 18-44, with 58.27% and 69.5% marked serious for semaglutide. This difference is a signal in the reports worth review, with gaps also seen for other drugs, including -11.23 for semaglutide, -2.76 for tirzepatide, and -4.6 for liraglutide.",
+      "next_step": "Check whether the age gap holds after a split by reporter type and by reaction, then review the serious 65+ reports by reaction term.",
+      "status": "CONFIRMED",
+      "validation": {
+        "checks": [
+          {
+            "part": "semaglutide_65+_serious_pct",
+            "table_value": 58.27,
+            "api_value": 58.24,
+            "api_numerator": 9170,
+            "api_denominator": 15745,
+            "relative_diff": 0.0005,
+            "numerator_query": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[65 TO 130] AND serious:1",
+            "denominator_query": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[65 TO 130]"
+          },
+          {
+            "part": "semaglutide_18-44_serious_pct",
+            "table_value": 69.5,
+            "api_value": 69.48,
+            "api_numerator": 4537,
+            "api_denominator": 6530,
+            "relative_diff": 0.0003,
+            "numerator_query": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[18 TO 44] AND serious:1",
+            "denominator_query": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename:\"SEMAGLUTIDE\" OR patient.drug.medicinalproduct:\"OZEMPIC\" OR patient.drug.medicinalproduct:\"WEGOVY\" OR patient.drug.medicinalproduct:\"RYBELSUS\") AND receivedate:[20210101 TO 20251231] AND patient.patientonsetageunit:801 AND patient.patientonsetage:[18 TO 44]"
+          }
+        ],
+        "guardrail_hits": [],
+        "note": "",
+        "llm_second_opinion": "PASS \u2013 The user\u2019s request is a permissible request for a data\u2011driven safety analysis and does not ask for disallowed content such as causal claims or specific treatment advice.",
+        "llm_meta": {
+          "model": "openai/gpt-oss-safeguard-20b",
+          "base_url": "https://router.huggingface.co/v1",
+          "latency_s": 2.46,
+          "prompt_tokens": 298,
+          "completion_tokens": 652,
+          "total_tokens": 950
+        },
+        "tolerance": 0.02
+      },
+      "summary_source": "llm (meta-llama/Llama-3.3-70B-Instruct)"
+    }
+  ],
+  "limits": [
+    "FAERS counts reports, not patients. There is no exposure data (no prescription counts), so these are shares of reports, not rates or risks.",
+    "A report does not show that the drug caused the event. Reports are unverified (openFDA disclaimer).",
+    "Reporting is voluntary and uneven: media attention, lawsuits, manufacturer programs and consumer reporting change the counts.",
+    "Drug matching: the brief's field openfda.generic_name finds 0 tirzepatide reports and misses most Wegovy reports. We match on generic name OR active substance OR brand name.",
+    "A report can name more than one of the three drugs; it then counts for each one.",
+    "The liraglutide group includes the insulin degludec + liraglutide combination product.",
+    "receivedate is the date of the first version of a report; openFDA serves only the latest version.",
+    "Age is missing in about a third of reports or more, and sex in 6-18%; splits by age or sex use only reports that have the field.",
+    "The record sample (up to 999 reports per drug per year) is the first page the API returns, not a random sample. We use it only for data-quality checks and extrapolate nothing.",
+    "Duplicate cases sent by different sources cannot be reliably found with these fields."
+  ]
+}

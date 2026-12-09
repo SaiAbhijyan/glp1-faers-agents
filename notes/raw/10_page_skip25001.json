@@ -1,6 +1,0 @@
-{
-  "error": {
-    "code": "BAD_REQUEST",
-    "message": "Skip value must 25000 or less."
-  }
-}

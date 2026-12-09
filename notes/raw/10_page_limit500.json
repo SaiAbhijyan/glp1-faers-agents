@@ -1,6 +1,0 @@
-{
-  "error": {
-    "code": "BAD_REQUEST",
-    "message": "Sorting allowed by non-analyzed fields only: safetyreportid"
-  }
-}

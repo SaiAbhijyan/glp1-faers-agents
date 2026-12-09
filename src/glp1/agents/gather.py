@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import hashlib
 
-from ..api import OpenFDA
+from ..api import OfflineMiss, OpenFDA
 from ..config import AGE_BANDS, DRUGS, PAGE_LIMIT, SEX_CODES, YEARS, age_filter, base_search, drug_query
 from ..models import GatherOutput
 
@@ -50,7 +50,11 @@ class GatherAgent:
             for y in YEARS:
                 params = {"search": f"{drug_query(drug)} AND receivedate:[{y}0101 TO {y}1231]",
                           "limit": self.sample_limit}
-                api.get(params, f"record sample {drug} {y}", AGENT)
+                try:
+                    api.get(params, f"record sample {drug} {y}", AGENT)
+                except OfflineMiss:  # small committed cache has counts only
+                    api.audit.log("sample_skipped", agent=AGENT, drug=drug, year=y, reason="not in offline cache")
+                    continue
                 samples[drug].append(hashlib.sha256(api.url_for(params).encode()).hexdigest())
         return GatherOutput(counts=c, sample_files=samples, data_date=api.data_date,
                             api_live=api.audit.counts["api_live"], api_cache=api.audit.counts["api_cache"])

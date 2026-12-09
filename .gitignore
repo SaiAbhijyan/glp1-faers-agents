@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# large raw cache (about 90 MB); a small counts-only cache is in data/cache_counts/
+data/raw/
+data/raw_dev/
+# probe raw responses (about 94 MB); notes/api-probe.md keeps every URL and number
+notes/raw/
+# only the final run is committed
+runs/*
+!runs/final/

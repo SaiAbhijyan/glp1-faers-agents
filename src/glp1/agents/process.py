@@ -99,7 +99,10 @@ class ProcessAgent:
         self.cache_dir, self.out_dir, self.audit = cache_dir, out_dir, audit
 
     def _load(self, sha: str) -> list[dict]:
-        rec = json.loads(gzip.decompress((self.cache_dir / f"{sha}.json.gz").read_bytes()))
+        path = self.cache_dir / f"{sha}.json.gz"
+        if not path.exists():
+            return []
+        rec = json.loads(gzip.decompress(path.read_bytes()))
         return rec["body"].get("results", []) if rec["status"] == 200 else []
 
     def run(self, g: GatherOutput) -> ProcessOutput:

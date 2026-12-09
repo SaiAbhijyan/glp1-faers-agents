@@ -18,6 +18,8 @@ uv run pytest -q                         # unit tests (no network)
 open dashboard.html                      # latest dashboard (also in runs/<run_id>/)
 ```
 
+**Data:** see [data/README.md](data/README.md) for the source, the cache files, the table columns and the missing-field rates. A fresh clone can run `uv run python -m glp1.run --offline` with no network. It uses the small committed cache `data/cache_counts/` (about 1 MB) and gives the same 3 findings, but skips the large record sample.
+
 Options: `--sample-limit N` sets the record sample size per drug per year (max 999). `--cache-dir PATH` lets you point the run at a folder of cached JSON (for example, files that were given to you).
 
 Outputs per run, in `runs/<run_id>/`:
@@ -27,7 +29,7 @@ Outputs per run, in `runs/<run_id>/`:
 - `dashboard.html`: the executive dashboard
 - `tables/*.csv|parquet`: clean tables (totals, by_quarter, by_sex, by_age, reactions, reactions_by_sex, reporter, missing_fields, sample_quality, sample_reports)
 
-The raw cache is in `data/raw/<sha256>.json.gz`, plus `data/raw/manifest.jsonl` (url, params, status, time, sha256). `data/raw` is not committed because it is large. The final run's outputs are committed in `runs/final/`.
+The raw cache is in `data/raw/<sha256>.json.gz`, plus `data/raw/manifest.jsonl` (url, params, status, time, sha256). `data/raw` is not committed because it is large (about 90 MB). `data/cache_counts/` (about 1 MB) is committed. The final run's outputs and clean tables are committed in `runs/final/`.
 
 ### Optional LLM wording step
 
@@ -42,6 +44,20 @@ export LLM_API_KEY=...                                   # or HF_TOKEN; put it i
 ```
 
 The LLM never makes a number. After a rewrite, code checks that the text has no new numbers and that it passes the guardrail. If a check fails, or the call fails (no credits, timeout), the template is kept and the reason is logged. `LLM_DISABLE=1` turns the step off. An optional second-opinion model (`LLM_GUARD_MODEL`, default `openai/gpt-oss-safeguard-20b`) gives an advisory PASS/FAIL. The code rules always make the final decision.
+
+## Results (final run `runs/final/`, data date 2026-10-28)
+
+**Headline:** From 2021 to 2025, tirzepatide has the most FAERS reports (121,401). The share marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), and reports for ages 65+ are marked serious less often than for 18-44 for all three drugs. These are reporting signals to review, not risk rates.
+
+| id | finding | key number | status |
+|---|---|---|---|
+| F1 | 'incorrect dose administered' appears in 21.39% of tirzepatide reports (25,969 of 121,401); other drugs: not in the top 25 terms for the other two drugs. | 21.39 % of reports | CONFIRMED |
+| F2 | The share of reports marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), a gap of 50.76 points. | 50.76 percentage points | CONFIRMED |
+| F3 | For semaglutide, 58.27% of reports for ages 65+ are marked serious vs 69.5% for ages 18-44 (-11.23 points). Gaps for all drugs: semaglutide -11.23, tirzepatide -2.76, liraglutide -4.6. | -11.23 percentage points (65+ minus 18-44) | CONFIRMED |
+
+In the final run, `meta-llama/Llama-3.3-70B-Instruct` (Hugging Face router) wrote the summaries, and `openai/gpt-oss-safeguard-20b` gave the advisory second opinion (all PASS). The code rules made the final decision. Model names, latency and token counts are in `runs/final/audit.jsonl` (`llm_step` events). An `--offline` run with no key gives the same numbers and statuses, with template summaries.
+
+![dashboard](docs/dashboard.png)
 
 ## Architecture
 

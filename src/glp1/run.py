@@ -26,8 +26,13 @@ def main(argv: list[str] | None = None) -> Path:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--offline", action="store_true", help="replay cached responses only (0 API calls)")
     ap.add_argument("--sample-limit", type=int, default=999, help="records per drug per year (max 999)")
-    ap.add_argument("--cache-dir", default=str(ROOT / "data" / "raw"))
+    ap.add_argument("--cache-dir", default=None,
+                    help="cache folder (default data/raw; with --offline and no data/raw, data/cache_counts)")
     args = ap.parse_args(argv)
+    if args.cache_dir is None:
+        raw = ROOT / "data" / "raw"
+        small = ROOT / "data" / "cache_counts"
+        args.cache_dir = str(small if args.offline and not (raw / "manifest.jsonl").exists() else raw)
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + ("-offline" if args.offline else "")
     run_dir = ROOT / "runs" / run_id
@@ -35,7 +40,7 @@ def main(argv: list[str] | None = None) -> Path:
     audit.log("run_start", agent="supervisor", run_id=run_id, offline=args.offline,
               llm="enabled" if llm.enabled() else "disabled", llm_base_url=llm.BASE_URL,
               llm_model=llm.MODEL, llm_guard_model=llm.GUARD_MODEL)
-    print(f"run {run_id} | offline={args.offline} | llm: {'enabled' if llm.enabled() else 'disabled'}")
+    print(f"run {run_id} | offline={args.offline} | cache={args.cache_dir} | llm: {'enabled' if llm.enabled() else 'disabled'}")
     api = OpenFDA(Path(args.cache_dir), audit, offline=args.offline)
 
     def step(name, fn, *a):
