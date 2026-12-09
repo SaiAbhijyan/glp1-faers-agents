@@ -66,7 +66,7 @@ a{color:#2563eb}
 <b>Data source:</b> openFDA Drug Adverse Event API (FAERS), <a href="https://api.fda.gov/drug/event.json">api.fda.gov/drug/event.json</a>.
 <b>Data date (API meta last_updated):</b> {{ data_date }}. <b>Run:</b> {{ run_id }}.
 <b>API calls this run:</b> {{ api_live }} live, {{ api_cache }} from cache.
-<br><a href="{{ audit_href }}">Audit log (audit.jsonl)</a> &middot; <a href="{{ report_href }}">Full report (report.md)</a> &middot; <a href="{{ findings_href }}">findings.json</a>
+<br><a href="{{ chat_href }}"><b>Open standalone Q&amp;A chat &rarr;</b></a><br><a href="{{ audit_href }}">Audit log (audit.jsonl)</a> &middot; <a href="{{ report_href }}">Full report (report.md)</a> &middot; <a href="{{ findings_href }}">findings.json</a>
 <br>openFDA disclaimer: do not rely on openFDA to make decisions about medical care; the data is unvalidated.
 </div></div></body></html>""")
 
@@ -94,7 +94,7 @@ def charts(tables: dict) -> tuple[str, str, str]:
 
 
 def render_dashboard(*, headline, findings: list[Finding], tables, limits, data_date, run_id,
-                     api_live, api_cache, prefix: str = "", qa_facts: dict | None = None) -> str:
+                     api_live, api_cache, prefix: str = "", qa_facts: dict | None = None, chat_prefix: str = "") -> str:
     c1, c2, c3 = charts(tables)
     tot = pd.DataFrame(tables["totals"])
     sex = pd.DataFrame(tables["by_sex"]).pivot(index="drug", columns="sex", values="serious_pct")
@@ -105,7 +105,7 @@ def render_dashboard(*, headline, findings: list[Finding], tables, limits, data_
                       chart3=c3, totals_html=tot.to_html(index=False, border=0), limits=limits,
                       data_date=data_date, run_id=run_id, api_live=api_live, api_cache=api_cache,
                       audit_href=prefix + "audit.jsonl", report_href=prefix + "report.md",
-                      findings_href=prefix + "findings.json")
+                      findings_href=prefix + "findings.json", chat_href=chat_prefix + "chat.html")
 
 
 def render_report(*, headline, findings: list[Finding], tables, missing, quality, limits, data_date,

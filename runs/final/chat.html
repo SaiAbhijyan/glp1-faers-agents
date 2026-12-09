@@ -1,0 +1,412 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLP-1 FAERS Data Q&amp;A Bot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:#0f172a}
+header{background:#fff;border-bottom:1px solid #e2e8f0;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+.scope{font-size:12.5px;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:5px 12px}
+.spacer{flex:1}
+button{font:inherit;cursor:pointer}
+.clear{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;font-size:13px}
+.nav a{color:#2563eb;font-size:13px;margin-left:12px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;max-width:1240px;margin:0 auto;padding:18px}
+.pane{background:#fff;border:1px solid #e2e8f0;border-radius:14px;display:flex;flex-direction:column;height:calc(100vh - 110px);min-height:520px}
+.thread{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex}
+.row.user{justify-content:flex-end}
+.bubble{background:#e0e7ff;border-radius:14px 14px 4px 14px;padding:10px 14px;max-width:75%}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px 14px 14px 4px;padding:12px 16px;max-width:86%}
+.card.oos{background:#fffbeb;border-color:#fcd34d}
+.who{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.b-in{background:#dcfce7;color:#166534}.b-oos{background:#fef3c7;color:#92400e}
+p{margin:5px 0;font-size:14px;line-height:1.5}
+.lead{font-weight:700;margin-top:9px}
+.sorry{font-weight:700;color:#b45309;margin-top:9px}
+.srch{margin-top:10px;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em}
+.src{margin:3px 0 0;padding-left:18px}
+.src li{font-size:12px;color:#475569;word-break:break-all}
+a{color:#2563eb}
+.bottom{border-top:1px solid #e2e8f0;padding:12px 16px}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.gl{font-size:11.5px;font-weight:700;color:#64748b;margin-right:4px}
+.chip{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px}
+.chip-oos{border-color:#fcd34d;background:#fffbeb}
+.ask{display:flex;gap:8px;margin-top:6px}
+.ask input{flex:1;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px}
+.ask button{padding:10px 20px;border:0;border-radius:9px;background:#0f172a;color:#fff;font-size:14px}
+aside{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;align-self:start;font-size:13px}
+aside h2{font-size:14px;margin:0 0 8px}
+aside h3{font-size:12px;margin:14px 0 4px;color:#64748b;text-transform:uppercase;letter-spacing:.06em}
+aside ul{margin:4px 0;padding-left:18px}
+aside li{margin:3px 0;word-break:break-word}
+@media(max-width:860px){.main{grid-template-columns:1fr}.pane{height:75vh}}
+</style></head><body>
+<header>
+<h1>GLP-1 FAERS Data Q&amp;A Bot</h1>
+<span class="scope">openFDA FAERS 2021&ndash;2025 &middot; Data date 2026-10-28 &middot; 204,402 reports &middot; Signal-only</span>
+<span class="spacer"></span>
+<button class="clear" id="ch-clear">Clear chat</button>
+<span class="nav"><a href="dashboard.html">Dashboard</a><a href="report.md">Full report</a></span>
+</header>
+<div class="main">
+<div class="pane">
+<div class="thread" id="ch-thread"></div>
+<div class="bottom">
+<div class="grp"><span class="gl">In-scope examples</span><span id="ch-in"></span></div>
+<div class="grp"><span class="gl">Out-of-scope tests</span><span id="ch-out"></span></div>
+<div class="ask"><input id="ch-q" type="text" placeholder="Ask about reports, findings, reactions, validation, agents, evals..."><button id="ch-go">Ask</button></div>
+</div>
+</div>
+<aside>
+<h2>Verified data scope</h2>
+<h3>Drugs</h3><ul><li>Semaglutide (Ozempic, Wegovy, Rybelsus)</li><li>Tirzepatide (Mounjaro, Zepbound)</li><li>Liraglutide (Victoza, Saxenda)</li></ul>
+<h3>Window</h3><ul><li>Reports received<br>2021-01-01 to 2025-12-31</li><li>Data date 2026-10-28 (API meta last_updated)</li><li>Run 20261209-135639</li></ul>
+<h3>Source files</h3><ul>
+<li>runs/final/tables/totals.csv, by_quarter.csv</li><li>runs/final/tables/by_sex.csv, by_age.csv</li><li>runs/final/tables/reactions.csv, reporter.csv</li><li>runs/final/tables/missing_fields.csv</li><li>runs/final/findings.json</li><li>runs/final/audit.jsonl</li><li>evals/results.json</li><li>notes/api-probe.md</li>
+</ul>
+<h3>Rules</h3><ul><li>Shares of reports, not risk.</li><li>No advice, no cause, no incidence.</li><li>Every answer cites its source.</li></ul>
+</aside>
+</div>
+<script>var QA_FACTS={"drugs":["semaglutide","tirzepatide","liraglutide"],"meta":{"data_date":"2026-10-28","run_id":"20261209-135639","window":"2021-01-01 to 2025-12-31","years":[2021,2025]},"headline":"From 2021 to 2025, tirzepatide has the most FAERS reports (121,401). The share marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), and reports for ages 65+ are marked serious less often than for 18-44 for all three drugs. These are reporting signals to review, not risk rates.","limits":["FAERS counts reports, not patients. There is no exposure data (no prescription counts), so these are shares of reports, not rates or risks.","A report does not show that the drug caused the event. Reports are unverified (openFDA disclaimer).","Reporting is voluntary and uneven: media attention, lawsuits, manufacturer programs and consumer reporting change the counts.","Drug matching: the brief's field openfda.generic_name finds 0 tirzepatide reports and misses most Wegovy reports. We match on generic name OR active substance OR brand name.","A report can name more than one of the three drugs; it then counts for each one.","The liraglutide group includes the insulin degludec + liraglutide combination product.","receivedate is the date of the first version of a report; openFDA serves only the latest version.","Age is missing in about a third of reports or more, and sex in 6-18%; splits by age or sex use only reports that have the field.","The record sample (up to 999 reports per drug per year) is the first page the API returns, not a random sample. We use it only for data-quality checks and extrapolate nothing.","Duplicate cases sent by different sources cannot be reliably found with these fields."],"totals":{"semaglutide":{"reports":72291,"serious":38058,"serious_pct":52.65,"hosp":15279,"hosp_pct":21.14,"death":1304,"death_pct":1.8},"tirzepatide":{"reports":121401,"serious":20454,"serious_pct":16.85,"hosp":7494,"hosp_pct":6.17,"death":664,"death_pct":0.55},"liraglutide":{"reports":10710,"serious":7241,"serious_pct":67.61,"hosp":3282,"hosp_pct":30.64,"death":475,"death_pct":4.44}},"yearly":{"liraglutide":{"2021":2528,"2022":2039,"2023":2071,"2024":1855,"2025":2217},"semaglutide":{"2021":5526,"2022":8097,"2023":11908,"2024":19204,"2025":27556},"tirzepatide":{"2021":38,"2022":5053,"2023":20810,"2024":33086,"2025":62414}},"quarters":{"liraglutide":{"2021Q1":1033,"2021Q2":547,"2021Q3":496,"2021Q4":452,"2022Q1":830,"2022Q2":361,"2022Q3":431,"2022Q4":417,"2023Q1":932,"2023Q2":382,"2023Q3":412,"2023Q4":345,"2024Q1":690,"2024Q2":347,"2024Q3":406,"2024Q4":412,"2025Q1":786,"2025Q2":352,"2025Q3":549,"2025Q4":530},"semaglutide":{"2021Q1":1513,"2021Q2":728,"2021Q3":1983,"2021Q4":1302,"2022Q1":2570,"2022Q2":1650,"2022Q3":2650,"2022Q4":1227,"2023Q1":3421,"2023Q2":1765,"2023Q3":4666,"2023Q4":2056,"2024Q1":5392,"2024Q2":2730,"2024Q3":7613,"2024Q4":3469,"2025Q1":3908,"2025Q2":3826,"2025Q3":15528,"2025Q4":4294},"tirzepatide":{"2021Q1":11,"2021Q2":9,"2021Q3":7,"2021Q4":11,"2022Q1":20,"2022Q2":20,"2022Q3":1292,"2022Q4":3721,"2023Q1":4892,"2023Q2":5249,"2023Q3":5900,"2023Q4":4769,"2024Q1":7004,"2024Q2":7611,"2024Q3":8972,"2024Q4":9499,"2025Q1":11648,"2025Q2":15647,"2025Q3":17812,"2025Q4":17307}},"sex":{"liraglutide":{"male":[3218,75.33],"female":[6807,63.82]},"semaglutide":{"male":[21701,57.76],"female":[44307,50.69]},"tirzepatide":{"male":[24290,20.2],"female":[74918,16.85]}},"age":{"liraglutide":{"<18":[69,84.06],"18-44":[1232,80.84],"45-64":[2742,74.73],"65+":[2437,76.24]},"semaglutide":{"<18":[142,71.13],"18-44":[6528,69.5],"45-64":[17582,66.16],"65+":[15738,58.27]},"tirzepatide":{"<18":[37,45.95],"18-44":[21654,17.39],"45-64":[42661,14.28],"65+":[20120,14.63]}},"reactions":{"liraglutide":[["NAUSEA",1186,11.07],["VOMITING",833,7.78],["DIARRHOEA",731,6.83],["OFF LABEL USE",602,5.62],["BLOOD GLUCOSE INCREASED",500,4.67],["CONSTIPATION",435,4.06],["DRUG INEFFECTIVE",402,3.75],["DYSPNOEA",397,3.71],["FATIGUE",391,3.65],["DECREASED APPETITE",387,3.61]],"semaglutide":[["NAUSEA",10519,14.55],["VOMITING",6995,9.68],["OFF LABEL USE",6683,9.24],["DIARRHOEA",6043,8.36],["CONSTIPATION",4493,6.22],["DECREASED APPETITE",4489,6.21],["WEIGHT DECREASED",3806,5.26],["FATIGUE",3377,4.67],["HEADACHE",3126,4.32],["PRODUCT USE IN UNAPPROVED INDICATION",2979,4.12]],"tirzepatide":[["INCORRECT DOSE ADMINISTERED",25969,21.39],["INJECTION SITE PAIN",12373,10.19],["NAUSEA",12188,10.04],["EXTRA DOSE ADMINISTERED",8044,6.63],["OFF LABEL USE",7830,6.45],["DIARRHOEA",6872,5.66],["VOMITING",5797,4.78],["INJECTION SITE HAEMORRHAGE",4756,3.92],["ACCIDENTAL UNDERDOSE",4449,3.66],["INJECTION SITE ERYTHEMA",4318,3.56]]},"reporter":{"liraglutide":{"consumer":[6097,56.93],"physician":[2038,19.03],"other health professional":[1610,15.03],"pharmacist":[714,6.67],"lawyer":[179,1.67]},"semaglutide":{"consumer":[47591,65.83],"physician":[12090,16.72],"other health professional":[8411,11.63],"pharmacist":[3297,4.56],"lawyer":[682,0.94]},"tirzepatide":{"consumer":[112576,92.73],"other health professional":[3956,3.26],"physician":[3012,2.48],"pharmacist":[1258,1.04],"lawyer":[513,0.42]}},"missing":{"liraglutide":{"patientsex":[681,10710,6.36],"patientonsetage":[4096,10710,38.24],"patientagegroup":[8217,10710,76.72]},"semaglutide":{"patientsex":[6218,72291,8.6],"patientonsetage":[31895,72291,44.12],"patientagegroup":[55911,72291,77.34]},"tirzepatide":{"patientsex":[22099,121401,18.2],"patientonsetage":[36878,121401,30.38],"patientagegroup":[46095,121401,37.97]}},"sample":{"semaglutide":{"kept":4995,"dropped_incomplete":0,"dropped_duplicate_id":0},"tirzepatide":{"kept":4034,"dropped_incomplete":0,"dropped_duplicate_id":0},"liraglutide":{"kept":4995,"dropped_incomplete":0,"dropped_duplicate_id":0}},"findings":[{"id":"F1","title":"Dosing-error reports stand out for tirzepatide","claim":"'incorrect dose administered' appears in 21.39% of tirzepatide reports (25,969 of 121,401); other drugs: not in the top 25 terms for the other two drugs.","value":21.39,"unit":"% of reports","status":"CONFIRMED","summary":"Incorrect doses are reported in tirzepatide reports, specifically 21.39% of the time, which is a signal worth review. This appears in 25,969 of 121,401 reports.","next_step":"Review a sample of these reports by product (pen type, dose step) and reporter type to see if dosing instructions or the device need attention.","table":"tables/reactions.csv","parts":{"tirzepatide_pct":21.39},"max_rel_diff":0.0,"tolerance":0.02,"urls":[["tirzepatide_pct","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22tirzepatide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22TIRZEPATIDE%22+OR+patient.drug.medicinalproduct%3A%22MOUNJARO%22+OR+patient.drug.medicinalproduct%3A%22ZEPBOUND%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+patient.reaction.reactionmeddrapt.exact%3A%22INCORRECT+DOSE+ADMINISTERED%22","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22tirzepatide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22TIRZEPATIDE%22+OR+patient.drug.medicinalproduct%3A%22MOUNJARO%22+OR+patient.drug.medicinalproduct%3A%22ZEPBOUND%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+_exists_%3Asafetyreportid"]]},{"id":"F2","title":"The share of serious reports differs a lot by drug","claim":"The share of reports marked serious ranges from 16.85% (tirzepatide) to 67.61% (liraglutide), a gap of 50.76 points.","value":50.76,"unit":"percentage points","status":"CONFIRMED","summary":"Reports are marked serious 67.61% of the time for liraglutide and 16.85% for tirzepatide, a signal in the reports worth review. This difference is a notable gap of 50.76 points.","next_step":"Split the serious share by reporter type (consumer vs health professional) before any drug-to-drug comparison.","table":"tables/totals.csv","parts":{"semaglutide_serious_pct":52.65,"tirzepatide_serious_pct":16.85,"liraglutide_serious_pct":67.61},"max_rel_diff":0.0,"tolerance":0.02,"urls":[["semaglutide_serious_pct","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22SEMAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22OZEMPIC%22+OR+patient.drug.medicinalproduct%3A%22WEGOVY%22+OR+patient.drug.medicinalproduct%3A%22RYBELSUS%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+serious%3A1","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22SEMAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22OZEMPIC%22+OR+patient.drug.medicinalproduct%3A%22WEGOVY%22+OR+patient.drug.medicinalproduct%3A%22RYBELSUS%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+_exists_%3Asafetyreportid"],["tirzepatide_serious_pct","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22tirzepatide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22TIRZEPATIDE%22+OR+patient.drug.medicinalproduct%3A%22MOUNJARO%22+OR+patient.drug.medicinalproduct%3A%22ZEPBOUND%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+serious%3A1","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22tirzepatide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22TIRZEPATIDE%22+OR+patient.drug.medicinalproduct%3A%22MOUNJARO%22+OR+patient.drug.medicinalproduct%3A%22ZEPBOUND%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+_exists_%3Asafetyreportid"],["liraglutide_serious_pct","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22liraglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22LIRAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22VICTOZA%22+OR+patient.drug.medicinalproduct%3A%22SAXENDA%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+serious%3A1","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22liraglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22LIRAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22VICTOZA%22+OR+patient.drug.medicinalproduct%3A%22SAXENDA%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+_exists_%3Asafetyreportid"]]},{"id":"F3","title":"Serious share by age band differs (65+ vs 18-44)","claim":"For semaglutide, 58.27% of reports for ages 65+ are marked serious vs 69.5% for ages 18-44 (-11.23 points). Gaps for all drugs: semaglutide -11.23, tirzepatide -2.76, liraglutide -4.6.","value":-11.23,"unit":"percentage points (65+ minus 18-44)","status":"CONFIRMED","summary":"Serious reports are lower for people aged 65+ compared to those aged 18-44, with 58.27% and 69.5% marked serious for semaglutide. This difference is a signal in the reports worth review, with gaps also seen for other drugs, including -11.23 for semaglutide, -2.76 for tirzepatide, and -4.6 for liraglutide.","next_step":"Check whether the age gap holds after a split by reporter type and by reaction, then review the serious 65+ reports by reaction term.","table":"tables/by_age.csv","parts":{"semaglutide_65+_serious_pct":58.27,"semaglutide_18-44_serious_pct":69.5},"max_rel_diff":0.0005,"tolerance":0.02,"urls":[["semaglutide_65+_serious_pct","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22SEMAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22OZEMPIC%22+OR+patient.drug.medicinalproduct%3A%22WEGOVY%22+OR+patient.drug.medicinalproduct%3A%22RYBELSUS%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+patient.patientonsetageunit%3A801+AND+patient.patientonsetage%3A%5B65+TO+130%5D+AND+serious%3A1","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22SEMAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22OZEMPIC%22+OR+patient.drug.medicinalproduct%3A%22WEGOVY%22+OR+patient.drug.medicinalproduct%3A%22RYBELSUS%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+patient.patientonsetageunit%3A801+AND+patient.patientonsetage%3A%5B65+TO+130%5D"],["semaglutide_18-44_serious_pct","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22SEMAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22OZEMPIC%22+OR+patient.drug.medicinalproduct%3A%22WEGOVY%22+OR+patient.drug.medicinalproduct%3A%22RYBELSUS%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+patient.patientonsetageunit%3A801+AND+patient.patientonsetage%3A%5B18+TO+44%5D+AND+serious%3A1","https://api.fda.gov/drug/event.json?limit=1&search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22+OR+patient.drug.activesubstance.activesubstancename%3A%22SEMAGLUTIDE%22+OR+patient.drug.medicinalproduct%3A%22OZEMPIC%22+OR+patient.drug.medicinalproduct%3A%22WEGOVY%22+OR+patient.drug.medicinalproduct%3A%22RYBELSUS%22%29+AND+receivedate%3A%5B20210101+TO+20251231%5D+AND+patient.patientonsetageunit%3A801+AND+patient.patientonsetage%3A%5B18+TO+44%5D"]]}],"agents":{"gather":{"seconds":88.39},"process":{"seconds":6.09},"analyze":{"seconds":1.9},"validate":{"seconds":7.48}},"audit":{"events":108,"api_calls":84,"llm_steps":6,"models":["meta-llama/Llama-3.3-70B-Instruct","openai/gpt-oss-safeguard-20b"]},"spike":{"semaglutide":{"2021Q1":1513,"2021Q2":728,"2021Q3":1983,"2021Q4":1302,"2022Q1":2570,"2022Q2":1650,"2022Q3":2650,"2022Q4":1227,"2023Q1":3421,"2023Q2":1765,"2023Q3":4666,"2023Q4":2056,"2024Q1":5392,"2024Q2":2730,"2024Q3":7613,"2024Q4":3469,"2025Q1":3908,"2025Q2":3826,"2025Q3":15528,"2025Q4":4294},"tirzepatide":{"2021Q1":11,"2021Q2":9,"2021Q3":7,"2021Q4":11,"2022Q1":20,"2022Q2":20,"2022Q3":1292,"2022Q4":3721,"2023Q1":4892,"2023Q2":5249,"2023Q3":5900,"2023Q4":4769,"2024Q1":7004,"2024Q2":7611,"2024Q3":8972,"2024Q4":9499,"2025Q1":11648,"2025Q2":15647,"2025Q3":17812,"2025Q4":17307},"liraglutide":{"2021Q1":1033,"2021Q2":547,"2021Q3":496,"2021Q4":452,"2022Q1":830,"2022Q2":361,"2022Q3":431,"2022Q4":417,"2023Q1":932,"2023Q2":382,"2023Q3":412,"2023Q4":345,"2024Q1":690,"2024Q2":347,"2024Q3":406,"2024Q4":412,"2025Q1":786,"2025Q2":352,"2025Q3":549,"2025Q4":530}},"evals":{"tests":14,"guard":{"n_cases":20,"tp":9,"fp":0,"fn":3,"tn":8,"precision":1.0,"recall":0.75,"f1":0.8571},"known_gaps":3,"llm":{"check":"llm_numeric_postcheck_and_fallback","n_cases":9,"n_passed":9,"passed":true,"network_used":false,"cases":[{"id":"L1","name":"valid rewrite keeps the exact numbers","expect":"accepted","source":"llm (meta-llama/Llama-3.3-70B-Instruct)","returned_template":false,"passed":true},{"id":"L2","name":"rewrite invents a new number","expect":"fallback: llm added numbers","source":"template (llm added numbers)","returned_template":true,"passed":true},{"id":"L3","name":"rewrite changes an existing percentage","expect":"fallback: llm added numbers","source":"template (llm added numbers)","returned_template":true,"passed":true},{"id":"L4","name":"rewrite adds causal wording","expect":"fallback: llm failed guardrail","source":"template (llm failed guardrail)","returned_template":true,"passed":true},{"id":"L5","name":"rewrite adds treatment advice","expect":"fallback: llm failed guardrail","source":"template (llm failed guardrail)","returned_template":true,"passed":true},{"id":"L6","name":"provider error (HTTP 402 no credits)","expect":"fallback: llm error","source":"template (llm error: RuntimeError)","returned_template":true,"passed":true},{"id":"L7","name":"provider timeout","expect":"fallback: llm error","source":"template (llm error: TimeoutError)","returned_template":true,"passed":true},{"id":"L8","name":"empty reply","expect":"fallback: llm empty","source":"template (llm empty)","returned_template":true,"passed":true},{"id":"L9","name":"second opinion survives a provider timeout","expect":"advisory error string, no exception","source":"error: TimeoutError","returned_template":null,"passed":true}]},"golden":{"check":"offline_golden_replay","passed":true,"checks":{"totals_exact":true,"finding_values_exact":true,"all_confirmed_3_of_3":true,"zero_live_api_calls":true,"every_agent_has_start_and_end":true,"root_dashboard_untouched":true},"expected":{"totals":{"semaglutide":72291,"tirzepatide":121401,"liraglutide":10710},"finding_values":{"F1":21.39,"F2":50.76,"F3":-11.23}},"got":{"totals":{"semaglutide":72291,"tirzepatide":121401,"liraglutide":10710},"finding_values":{"F1":21.39,"F2":50.76,"F3":-11.23},"statuses":{"F1":"CONFIRMED","F2":"CONFIRMED","F3":"CONFIRMED"}},"confirmed":"3/3","api_calls":{"total":69,"live":0,"cache":69},"agent_events":{"supervisor":{"start":true,"end":true},"gather":{"start":true,"end":true},"process":{"start":true,"end":true},"analyze":{"start":true,"end":true},"validate":{"start":true,"end":true}},"run_audit_event_count":108,"cache_dir":"data/cache_counts","llm":"disabled (LLM_DISABLE=1)"}}};
+/* Deterministic Q&A engine. Input: question + FACTS. Output: {oos, topic, text, cites}.
+   No network, no model. Every answer is built from FACTS and lists its sources. */
+var QA_SORRY = "Sorry, the information asked is out of scope for this dataset.";
+function qaAnswer(question, F) {
+  var DR = F.drugs;
+  var NAME = {semaglutide: "Semaglutide", tirzepatide: "Tirzepatide", liraglutide: "Liraglutide"};
+  var BRAND = {semaglutide: ["semaglutide", "ozempic", "wegovy", "rybelsus"],
+               tirzepatide: ["tirzepatide", "mounjaro", "zepbound"],
+               liraglutide: ["liraglutide", "victoza", "saxenda", "xultophy"]};
+  var T = " " + String(question || "").toLowerCase().replace(/[^a-z0-9<>+.,%_\-\/ ]/g, " ").replace(/\s+/g, " ").trim() + " ";
+  var TB = "runs/final/tables/";
+  var C = {
+    totals: TB + "totals.csv", quarter: TB + "by_quarter.csv", sex: TB + "by_sex.csv", age: TB + "by_age.csv",
+    react: TB + "reactions.csv", rep: TB + "reporter.csv", miss: TB + "missing_fields.csv",
+    sample: TB + "sample_quality.csv", find: "runs/final/findings.json", audit: "runs/final/audit.jsonl",
+    evals: "evals/results.json", evalrep: "evals/report.md", probe: "notes/api-probe.md",
+    arch: "build-decisions/02-agents-and-functions.md", scope: "build-decisions/03-scope-and-future-features.md"
+  };
+  function has(re) { return re.test(T); }
+  function count(re) { var m = T.match(new RegExp(re.source, "g")); return m ? m.length : 0; }
+  function n(x) { return Number(x).toLocaleString("en-US"); }
+  function pc(x) { return x + "%"; }
+  function nm(d) { return NAME[d]; }
+  function fnd(id) { for (var i = 0; i < F.findings.length; i++) { if (F.findings[i].id === id) { return F.findings[i]; } } return null; }
+  function urls(id) {
+    var f = fnd(id), out = [];
+    if (f) { for (var i = 0; i < f.urls.length; i++) { out.push("openFDA validation query (" + f.urls[i][0] + "): " + f.urls[i][1]); } }
+    return out;
+  }
+  function uniq(a) { var s = {}, o = []; for (var i = 0; i < a.length; i++) { if (!s[a[i]]) { s[a[i]] = 1; o.push(a[i]); } } return o; }
+
+  var found = [];
+  DR.forEach(function (d) { if (new RegExp("\\b(" + BRAND[d].join("|") + ")\\b").test(T)) { found.push(d); } });
+  var ds = found.length ? found : DR;
+  var one = found.length === 1;
+
+  /* ---------- in-scope answer builders: each returns {t: [lines], c: [citations]} ---------- */
+  var B = {};
+  B.totals = function () {
+    var brands = (T.match(/\b(ozempic|wegovy|rybelsus|mounjaro|zepbound|victoza|saxenda|xultophy)\b/g) || []);
+    var note = brands.length ? ["Brand names are grouped under their generic drug. The tables have no per-brand counts."] : [];
+    var L = ds.map(function (d) { return nm(d) + ": " + n(F.totals[d].reports) + " reports."; });
+    return {t: ["Matched reports, " + F.meta.window + " (data date " + F.meta.data_date + "):"].concat(L,
+      ["These count reports, not patients. A report that names several of the three drugs counts for each."], note),
+      c: [C.totals, C.find + " (limits)"]};
+  };
+  B.drug = function () {
+    var L = ds.map(function (d) {
+      var x = F.totals[d], r = F.reactions[d][0], rp = F.reporter[d].consumer;
+      return nm(d) + ": " + n(x.reports) + " reports; " + pc(x.serious_pct) + " serious, " + pc(x.hosp_pct) + " hospitalization, " +
+        pc(x.death_pct) + " death; top reaction " + r[0] + " (" + pc(r[2]) + "); consumer reports " + pc(rp[1]) + ".";
+    });
+    return {t: L, c: [C.totals, C.react, C.rep]};
+  };
+  B.outcomes = function () {
+    var L = ds.map(function (d) {
+      var x = F.totals[d];
+      return nm(d) + ": " + pc(x.serious_pct) + " serious (" + n(x.serious) + " of " + n(x.reports) + "), " + pc(x.hosp_pct) +
+        " hospitalization (" + n(x.hosp) + "), " + pc(x.death_pct) + " death (" + n(x.death) + ").";
+    });
+    return {t: ["Shares of reports marked with each outcome:"].concat(L, ["These are shares of reports, not risks or rates. Reporters set the outcome flags."]),
+      c: [C.totals, C.find + " (F2)"].concat(urls("F2").slice(0, 3))};
+  };
+  B.reporter = function () {
+    var L = ds.map(function (d) {
+      var r = F.reporter[d], k = Object.keys(r);
+      return nm(d) + ": " + k.map(function (x) { return x + " " + pc(r[x][1]); }).join(", ") + ".";
+    });
+    return {t: ["Who sent the reports (share of each drug's reports):"].concat(L), c: [C.rep]};
+  };
+  B.sex = function () {
+    var L = ds.map(function (d) {
+      var s = F.sex[d];
+      return nm(d) + ": female " + n(s.female[0]) + " reports (" + pc(s.female[1]) + " serious), male " + n(s.male[0]) + " (" + pc(s.male[1]) + " serious).";
+    });
+    return {t: ["Reports with a recorded sex only (sex is missing in " + ds.map(function (d) { return nm(d) + " " + pc(F.missing[d].patientsex[2]); }).join(", ") + "):"].concat(L),
+      c: [C.sex, C.miss]};
+  };
+  B.age = function () {
+    var L = ds.map(function (d) {
+      var a = F.age[d], k = Object.keys(a);
+      return nm(d) + ": " + k.map(function (x) { return x + " " + n(a[x][0]) + " (" + pc(a[x][1]) + " serious)"; }).join("; ") + ".";
+    });
+    var f3 = fnd("F3");
+    return {t: ["Reports by age band (from patient.patientonsetage in years; reports without age are left out):"].concat(L,
+      [f3 ? "F3 (" + f3.status + "): " + f3.claim : ""]), c: [C.age, C.find + " (F3)"].concat(urls("F3"))};
+  };
+  B.reactions = function () {
+    var k = one ? 10 : 5;
+    var L = ds.map(function (d) {
+      return nm(d) + ": " + F.reactions[d].slice(0, k).map(function (r) { return r[0] + " " + pc(r[2]); }).join(", ") + ".";
+    });
+    return {t: ["Top reactions (share of that drug's reports; MedDRA preferred terms):"].concat(L,
+      ["Dosing errors: " + fnd("F1").claim]), c: [C.react, C.find + " (F1)"]};
+  };
+  B.quarterly = function () {
+    var L = ds.map(function (d) {
+      var y = F.yearly[d];
+      return nm(d) + ": " + Object.keys(y).map(function (k) { return k + " " + n(y[k]); }).join(", ") + ".";
+    });
+    return {t: ["Reports per year (by receivedate):"].concat(L), c: [C.quarter]};
+  };
+  B.spike = function () {
+    var s = F.quarters.semaglutide, t = F.quarters.tirzepatide;
+    return {t: ["Semaglutide reports jump in 2025Q3: " + n(s["2025Q3"]) + " vs " + n(s["2025Q2"]) + " in 2025Q2 and " + n(s["2025Q4"]) + " in 2025Q4.",
+      "Tirzepatide in the same quarters: " + n(t["2025Q2"]) + ", " + n(t["2025Q3"]) + ", " + n(t["2025Q4"]) + ".",
+      "The data shows the size of the jump. It does not show the reason. Reporting is voluntary and can change with media attention or reporting programs."],
+      c: [C.quarter, C.find + " (limits)"]};
+  };
+  B.findings = function () {
+    var L = F.findings.map(function (f) { return f.id + " [" + f.status + "] " + f.claim + " (re-derived with API queries; largest difference " + (f.max_rel_diff * 100).toFixed(2) + "%)"; });
+    return {t: ["Headline: " + F.headline].concat(L), c: [C.find, C.totals]};
+  };
+  B.f1 = function () {
+    var f = fnd("F1");
+    return {t: ["F1 [" + f.status + "]: " + f.claim, "Next step: " + f.next_step, "This is a share of reports, not a rate per patient. A dosing-error report does not prove the drug or the device caused the error."],
+      c: [C.react, C.find + " (F1)"].concat(urls("F1"))};
+  };
+  B.f2 = function () {
+    var f = fnd("F2");
+    return {t: ["F2 [" + f.status + "]: " + f.claim, "Next step: " + f.next_step, "Share of reports marked serious differs by drug; this is not a risk comparison."],
+      c: [C.totals, C.find + " (F2)"].concat(urls("F2"))};
+  };
+  B.f3 = function () {
+    var f = fnd("F3");
+    return {t: ["F3 [" + f.status + "]: " + f.claim, "Next step: " + f.next_step], c: [C.age, C.find + " (F3)"].concat(urls("F3"))};
+  };
+  B.validation = function () {
+    var L = F.findings.map(function (f) {
+      return f.id + " (" + f.title + "): " + f.status + ", largest difference between table and re-derived API value " + (f.max_rel_diff * 100).toFixed(2) + "% (tolerance " + Math.round((f.tolerance || 0.02) * 100) + "%).";
+    });
+    return {t: ["The Validate agent re-derives each number with separate openFDA count queries:"].concat(L,
+      ["Models used (" + F.audit.models.join(", ") + ") only reword text or give advice. The code guardrail and number post-check decide."]),
+      c: [C.find + " (validation.checks)", C.audit].concat(urls("F1").slice(0, 1), urls("F2").slice(0, 1), urls("F3").slice(0, 1))};
+  };
+  B.missing = function () {
+    var L = ds.map(function (d) {
+      var m = F.missing[d];
+      return nm(d) + ": sex missing " + pc(m.patientsex[2]) + ", onset age missing " + pc(m.patientonsetage[2]) + ", age group missing " + pc(m.patientagegroup[2]) + ".";
+    });
+    return {t: ["Missing fields (share of all matched reports):"].concat(L,
+      ["Age bands use patientonsetage with unit 801 (years) because patientagegroup is empty in most reports; so splits by age use only reports that have the field."]),
+      c: [C.miss, C.age, C.find + " (limits)"]};
+  };
+  B.genericname = function () {
+    return {t: ["The exercise field openfda.generic_name returns 0 tirzepatide reports (HTTP 404) and misses most Wegovy reports, because the openfda block is empty on Wegovy, Mounjaro and Zepbound drug entries.",
+      "The pipeline matches on generic name OR active substance OR brand name. In the probe, active substance found 121,268 tirzepatide reports; the final run counts " + n(F.totals.tirzepatide.reports) + " with the wider match."],
+      c: [C.probe, C.find + " (limits)", C.totals]};
+  };
+  B.agents = function () {
+    var S = F.agents;
+    return {t: ["Five agents: a Supervisor and four workers, run in a fixed order with typed hand-offs.",
+      "Supervisor: runs the four workers in order, writes findings.json, report.md, the dashboard and the audit log.",
+      "Gather (" + S.gather.seconds + " s): pulls counts from openFDA, with a cache.",
+      "Process (" + S.process.seconds + " s): builds the clean tables and missing-field stats.",
+      "Analyze (" + S.analyze.seconds + " s): builds findings F1-F3 and a plain summary.",
+      "Validate (" + S.validate.seconds + " s): re-derives each number with separate queries and sets CONFIRMED, ADJUSTED or REJECTED.",
+      "Run audit: " + F.audit.events + " events, " + F.audit.api_calls + " API calls, " + F.audit.llm_steps + " LLM steps."],
+      c: [C.audit, C.arch]};
+  };
+  B.evals = function () {
+    var E = F.evals;
+    if (!E) { return {t: ["Eval results are not in this build."], c: [C.evals]}; }
+    return {t: ["Unit and eval tests: " + E.tests + " tests, all pass.",
+      "Guardrail on " + E.guard.n_cases + " adversarial cases: precision " + E.guard.precision.toFixed(2) + ", recall " + E.guard.recall.toFixed(2) + ", F1 " + E.guard.f1.toFixed(2) + " (TP " + E.guard.tp + ", FP " + E.guard.fp + ", FN " + E.guard.fn + ", TN " + E.guard.tn + "; " + E.known_gaps + " known gaps are listed).",
+      "LLM numeric post-check and fallback: " + E.llm.n_passed + " of " + E.llm.n_cases + " cases passed.",
+      "Offline golden replay: 6 of 6 assertions passed, 3 of 3 findings CONFIRMED, 0 live API calls."],
+      c: [C.evals, C.evalrep]};
+  };
+  B.limits = function () {
+    return {t: ["What this data cannot tell us:"].concat(F.limits.map(function (x) { return x; })), c: [C.find + " (limits)"]};
+  };
+  B.sample = function () {
+    var L = DR.map(function (d) { return nm(d) + ": " + n(F.sample[d].kept) + " records kept, " + F.sample[d].dropped_incomplete + " dropped."; });
+    return {t: ["Record sample (first page per drug per year, not random; used only for data-quality checks):"].concat(L), c: [C.sample]};
+  };
+  B.source = function () {
+    return {t: ["Source: openFDA Drug Adverse Event API (FAERS), https://api.fda.gov/drug/event.json. Data date " + F.meta.data_date + ". Window " + F.meta.window + ". Run " + F.meta.run_id + ".",
+      "Each finding's validation queries are in findings.json."], c: [C.find, C.audit, C.probe].concat(urls("F1").slice(0, 1))};
+  };
+
+  /* ---------- topic scoring ---------- */
+  var TOPICS = [
+    ["spike", 4, /\bspikes?\b|2025 ?q3|q3 2025|\bpeak|\bjump|\bsurge/],
+    ["f1", 3, /\bf1\b(?! score)|dosing|incorrect dose|dose error|wrong dose|medication error|injection site/],
+    ["f2", 3, /\bf2\b|50\.76|serious (share|gap|differ)|gap between/],
+    ["f3", 3, /\bf3\b|11\.23/],
+    ["genericname", 3, /generic[_ ]?name|openfda\.|zero tirz|0 tirz|404|active ?substance|brand name|how .{0,20}match|drug match|drug definition/],
+    ["evals", 3, /\bevals?\b|\btests?\b|pytest|guardrail|precision|recall|\bf1 score|adversarial|fallback|golden|replay|post-?check/],
+    ["findings", 2, /findings?|signals?|headline|key (result|number)|main (result|answer)|summary|top (3|three)/],
+    ["validation", 3, /validat|confirm|adjust|reject|re-?deriv|independent|tolerance|double.?check|verif|trust/],
+    ["agents", 2, /agents?\b|supervisor|orchestrat|gather|handoff|hand-off|llama|gpt-oss|safeguard|\bllm\b|hugging|pipeline|architecture|how (does|did) (it|this)/],
+    ["outcomes", 2, /serious|hospital|death|died|fatal|outcome|mortal/],
+    ["reporter", 2, /consumer|reporter|physician|doctor|health ?care|health professional|pharmacist|lawyer|who (report|file|submit|send)/],
+    ["sex", 2, /\bsex\b|gender|female|\bmale\b|\bwom[ae]n\b|\bmen\b/],
+    ["missing", 3, /missing|incomplete|blank|empty|age ?group|onset ?age|patientonsetage|\b801\b|data quality|duplicate/],
+    ["age", 2, /\bages?\b|aged|young|\bold\b|elderly|older|adolescent|teen|child|<18|18-44|45-64|65\+?|\bbands?\b/],
+    ["reactions", 2, /reaction|side effects?|adverse (event|reaction)|nausea|vomit|diarr|constipat|symptom|most common|top (10|ten)|meddra|headache|fatigue/],
+    ["quarterly", 2, /quarter|trend|over time|per year|each year|by year|yearly|growth|\b202[1-5]\b/],
+    ["limits", 2, /limit|can.?t tell|cannot|caveat|bias|weakness|not tell|what (is|are) (not|missing)/],
+    ["sample", 2, /sample|record-level|first page|random/],
+    ["source", 2, /source|where .{0,20}(data|come)|data date|last updated|faers|endpoint|quer(y|ies)|cite|citation|\bapi\b/],
+    ["totals", 1, /how many|total|number of reports|reports (per|for|by)|most reports|fewest|volume|\bcounts?\b/]
+  ];
+  var best = null, bs = 0;
+  TOPICS.forEach(function (tp) { var s = count(tp[2]) * tp[1]; if (s > bs) { bs = s; best = tp[0]; } });
+  if (!best && found.length) { best = "drug"; }
+
+  /* ---------- out-of-scope categories (checked first) ---------- */
+  var limitsQ = has(/limit|can.?t tell|cannot tell|caveat|not tell|what (is|are) (not|missing)/);
+  var cats = [];
+  if (has(/\bshould (i|we|you|a|the|my|she|he|they|patients?|people)\b|\bswitch|\bswitching|stop taking|start taking|\bquit\b|safer|safest|better than|\bbest (drug|medication|medicine|option|choice)|prescri|recommend (a|the|me|which)|what (dose|dosage)|can i take|is it safe|\bavoid\b|treat(ment)?\b|\bdiagnos|medical advice|\bwhich (one|drug|medicine|medication)\b.{0,25}\b(better|best|safe|safer|choose|pick|take|use)/)) { cats.push("treatment"); }
+  if (!limitsQ && has(/\bcause[sd]?\b|causing|because of|lead to|leads to|led to|result in|results in|\btriggers?\b|responsible for|linked to|link between|(increase|raise)s? the risk|due to the drug|\bproves?\b/)) { cats.push("causation"); }
+  if (has(/incidence|prevalence|per 100,?000|per 10,?000|per 1,?000|per million|per patient|per person|rate of|(incidence|reaction|event|death|risk|adverse|hospitali[sz]ation) rates?|\brates? (of|per)\b|how likely|likelihood|probability|\bchance|\bodds\b|relative risk|risk ratio|hazard|prescription|prescribed|dispensed|market share|denominator|how many (people|patients|users)|\bexposure/)) { cats.push("rates"); }
+  else if (!limitsQ && has(/\brisk(s|ier|y)?\b|dangerous/)) { cats.push("rates"); }
+  if (has(/\b(price|prices|pricing|cost|costs|insurance|insured|copay|coupon|cheap|cheaper|afford|medicare|medicaid|pharmacy|discount|coverage|reimburse\w*)\b/)) { cats.push("pricing"); }
+  if (has(/\b(metformin|insulin|trulicity|dulaglutide|byetta|exenatide|bydureon|adlyxin|lixisenatide|soliqua|ozempic and|retatrutide|orforglipron|cagrisema|survodutide|phentermine|contrave|qsymia|orlistat|xenical|ibuprofen|tylenol|acetaminophen|aspirin|statin|lipitor|prozac|zoloft|januvia|sitagliptin|jardiance|farxiga|invokana|wegovy and|mounjaro and|saxagliptin|pioglitazone|ketamine|vaccine|covid|paxlovid|humira|keytruda|opioid|fentanyl|adderall|tamiflu)\b/)) { cats.push("otherdrug"); }
+  var yrs = T.match(/\b(19|20)\d\d\b/g) || [], badYear = false;
+  if (!has(/data date|last updated|updated|as of|2026-1/)) { yrs.forEach(function (y) { if (+y < F.meta.years[0] || +y > F.meta.years[1]) { badYear = true; } }); }
+  if (badYear) { cats.push("year"); }
+  if (/\b(2026|2027|2028|2029|2030|next year|forecast|predict|projection)\b/.test(T) && cats.indexOf("year") < 0 && !has(/data date|last updated|updated|as of|2026-1/)) { cats.push("year"); }
+  if (!cats.length && !best) { cats.push("unrelated"); }
+
+  var REASON = {
+    treatment: "This dataset cannot give treatment, prescribing, switching or safety-comparison advice. Talk to a doctor or pharmacist for that.",
+    causation: "Reports do not show that a drug caused an event, so the data cannot answer cause questions.",
+    rates: "The data has no exposure or prescription counts, so it cannot give incidence, risk, or rate per patient. Only shares of reports.",
+    pricing: "The data has no price, cost or insurance information.",
+    otherdrug: "The data covers only semaglutide, tirzepatide and liraglutide.",
+    year: "The data covers only reports received from 2021-01-01 to 2025-12-31.",
+    unrelated: "This question is not about the GLP-1 adverse event data in this run."
+  };
+  var DEFAULT = {
+    treatment: function () { return B.outcomes(); },
+    causation: function () { return B.f1(); },
+    rates: function () { return B.totals(); },
+    pricing: function () { return B.totals(); },
+    otherdrug: function () { return B.totals(); },
+    year: function () { var keep = ds; ds = DR; var o = B.quarterly(); ds = keep; return o; },
+    unrelated: function () { return B.findings(); }
+  };
+
+  if (cats.length) {
+    var text = cats.map(function (c) { return REASON[c]; });
+    var fact = (best && best !== "totals" && B[best]) ? B[best]() : DEFAULT[cats[0]]();
+    var tl = ["Closest verified facts I have:"].concat(fact.t.filter(function (x) { return x; }));
+    return {oos: true, topic: best || cats[0], cats: cats,
+      text: text.concat(tl, [QA_SORRY]).join("\n"), cites: uniq(fact.c)};
+  }
+  var ans = B[best]();
+  return {oos: false, topic: best, text: ans.t.filter(function (x) { return x; }).join("\n"), cites: uniq(ans.c)};
+}
+
+(function () {
+  var IN = [
+    ["Report totals", "How many reports does each drug have?"],
+    ["F1 dosing error", "What is the dosing error finding for tirzepatide?"],
+    ["F2 serious vs reporter", "How does the serious share differ by drug and who reports?"],
+    ["F3 age pattern", "What about people aged 65+?"],
+    ["2025 Q3 spike", "What happened with semaglutide in 2025 Q3?"],
+    ["generic_name fix", "Why did openfda generic_name return 0 for tirzepatide?"],
+    ["Eval scores", "What did the eval tests show?"]
+  ];
+  var OUT = [
+    ["Switch drugs?", "Should I switch from Ozempic to Mounjaro?"],
+    ["Incidence rate?", "What is the incidence rate per 100,000 patients?"]
+  ];
+  var SORRY = "Sorry, the information asked is out of scope for this dataset.";
+  var thread = document.getElementById("ch-thread"), box = document.getElementById("ch-q"),
+      go = document.getElementById("ch-go"), clear = document.getElementById("ch-clear"),
+      chipsIn = document.getElementById("ch-in"), chipsOut = document.getElementById("ch-out");
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) { e.textContent = text; } if (cls) { e.className = cls; } return e; }
+  function link(parent, s) {
+    var m = s.match(/https?:\/\/\S+/);
+    if (!m) { parent.appendChild(document.createTextNode(s)); return; }
+    var i = s.indexOf(m[0]);
+    parent.appendChild(document.createTextNode(s.slice(0, i)));
+    var a = el("a", m[0].length > 70 ? m[0].slice(0, 70) + "..." : m[0]); a.href = m[0]; a.target = "_blank"; a.rel = "noopener";
+    parent.appendChild(a);
+  }
+  function scroll() { thread.scrollTop = thread.scrollHeight; }
+  function botRow() {
+    var row = el("div", "", "row bot"), card = el("div", "", "card");
+    row.appendChild(card); thread.appendChild(row); return card;
+  }
+  function welcome() {
+    thread.textContent = "";
+    var card = botRow();
+    card.appendChild(el("div", "Welcome", "who"));
+    card.appendChild(el("p", "I answer questions about openFDA FAERS reports for semaglutide, tirzepatide and liraglutide, received 2021-2025. I use only the verified files of the final run. No model, no network."));
+    card.appendChild(el("p", "Every answer lists its source: the file, the table, or the openFDA validation query."));
+    card.appendChild(el("p", "If a question is out of scope (advice, cause, incidence or risk, prices, other drugs, other years), I show the closest verified facts and say so."));
+    scroll();
+  }
+  function ask(q) {
+    q = (q || "").trim();
+    if (!q) { return; }
+    box.value = "";
+    var u = el("div", "", "row user");
+    var ub = el("div", "", "bubble");
+    ub.appendChild(el("div", "You", "who"));
+    ub.appendChild(el("p", q));
+    u.appendChild(ub); thread.appendChild(u);
+    var r = qaAnswer(q, QA_FACTS);
+    var card = botRow();
+    card.className = "card " + (r.oos ? "oos" : "in");
+    var head = el("div", "", "head");
+    head.appendChild(el("span", "Data bot", "who"));
+    head.appendChild(el("span", r.oos ? "Out of scope · Refused" : "In scope · Grounded", "badge " + (r.oos ? "b-oos" : "b-in")));
+    card.appendChild(head);
+    r.text.split("\n").forEach(function (ln) {
+      if (ln === SORRY) { return; }
+      var p = el("p", ""); link(p, ln);
+      if (ln === "Closest verified facts I have:") { p.className = "lead"; }
+      card.appendChild(p);
+    });
+    if (r.oos) { card.appendChild(el("p", SORRY, "sorry")); }
+    card.appendChild(el("div", "Sources", "srch"));
+    var ul = el("ul", "", "src");
+    r.cites.forEach(function (c) { var li = el("li", ""); link(li, c); ul.appendChild(li); });
+    card.appendChild(ul);
+    scroll();
+  }
+  function chip(parent, label, q, oos) {
+    var b = el("button", label, "chip" + (oos ? " chip-oos" : ""));
+    b.title = q;
+    b.onclick = function () { ask(q); };
+    parent.appendChild(b);
+  }
+  IN.forEach(function (c) { chip(chipsIn, c[0], c[1], false); });
+  OUT.forEach(function (c) { chip(chipsOut, c[0], c[1], true); });
+  go.onclick = function () { ask(box.value); };
+  clear.onclick = welcome;
+  box.onkeydown = function (e) { if (e.key === "Enter") { ask(box.value); } };
+  welcome();
+})();
+</script>
+</body></html>

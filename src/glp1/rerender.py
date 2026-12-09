@@ -13,6 +13,7 @@ import pandas as pd
 
 from .dashboard import render_dashboard
 from .models import Finding
+from .chat import render_chat
 from .qa import build_facts
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,10 +32,12 @@ def main(argv: list[str] | None = None) -> None:
                   limits=fj["limits"], data_date=fj["data_date"], run_id=fj["run_id"],
                   api_live=end["api_live"], api_cache=end["api_cache"])
     facts = build_facts(ROOT, run_dir)
-    (run_dir / "dashboard.html").write_text(render_dashboard(**common, qa_facts=facts))
     rel = run_dir.relative_to(ROOT).as_posix() + "/"
-    (ROOT / "dashboard.html").write_text(render_dashboard(**common, prefix=rel, qa_facts=facts))
-    print(f"re-rendered {run_dir / 'dashboard.html'} and {ROOT / 'dashboard.html'} (no API calls)")
+    (run_dir / "dashboard.html").write_text(render_dashboard(**common, qa_facts=facts))
+    (ROOT / "dashboard.html").write_text(render_dashboard(**common, prefix=rel, qa_facts=facts, chat_prefix=""))
+    (run_dir / "chat.html").write_text(render_chat(facts))
+    (ROOT / "chat.html").write_text(render_chat(facts, prefix=rel))
+    print(f"re-rendered dashboards and chat.html in {run_dir} and {ROOT} (no API calls)")
 
 
 if __name__ == "__main__":

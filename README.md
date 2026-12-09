@@ -144,7 +144,7 @@ Data: openFDA Drug Adverse Event API, receive dates 2021-01-01 to 2025-12-31, da
 
 ## Ask the data (Q&A bot)
 
-[dashboard.html](dashboard.html) has an "Ask the data" box with 10 quick questions.
+[dashboard.html](dashboard.html) has an "Ask the data" box with 10 quick questions. For a separate chat space, open the standalone chat: [chat.html](chat.html) (copy in [runs/final/chat.html](runs/final/chat.html)). It keeps a multi-turn thread, shows an in-scope or out-of-scope badge on each reply, and lists the sources.
 
 - The bot is rule-based. It uses no model, no key and no network.
 - Every answer lists its sources: the file, the table, or the openFDA validation query.
@@ -186,6 +186,7 @@ The LLM never makes a number. Code checks the rewrite for new numbers and guardr
 |---|---|
 | Full report with all images and details | [MASTER_REPORT.md](MASTER_REPORT.md) |
 | Dashboard (open offline) | [dashboard.html](dashboard.html) |
+| Standalone Q&A chat | [chat.html](chat.html) |
 | Final run outputs, tables, audit log | [runs/final/](runs/final/) |
 | Evals and agent action log | [evals/](evals/) |
 | Build decisions, diagrams, roadmap | [build-decisions/](build-decisions/README.md) |
