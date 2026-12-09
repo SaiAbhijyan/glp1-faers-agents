@@ -36,7 +36,18 @@ From 2021 to 2025, tirzepatide has the most FAERS reports (121,401). The share m
 
 ### 1.3 Key numbers
 
-| item | semaglutide | tirzepatide | liraglutide |
+**Drugs and brand names**
+
+| generic drug | brand names included |
+|---|---|
+| Semaglutide | Ozempic / Wegovy / Rybelsus |
+| Tirzepatide | Mounjaro / Zepbound |
+| Liraglutide | Victoza / Saxenda (plus the insulin degludec + liraglutide / Xultophy combo, tagged separately) |
+
+All brand names are rolled up into their 3 generic drug totals, so reports with a blank `openfda.generic_name` are not missed. The summary tables do not split counts by individual brand. Ask the Q&A bot "What brands are included?" for the cited breakdown.
+
+
+| item | Semaglutide (Ozempic / Wegovy / Rybelsus) | Tirzepatide (Mounjaro / Zepbound) | Liraglutide (Victoza / Saxenda) |
 |---|---:|---:|---:|
 | Reports, 2021-2025 | 72,291 | 121,401 | 10,710 |
 | Marked serious | 52.65% | 16.85% | 67.61% |

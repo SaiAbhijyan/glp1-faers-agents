@@ -4,6 +4,16 @@
 
 Data date (API meta last_updated): 2026-10-28. API calls: 83 live, 1 cache.
 
+## Drugs and brand names
+
+| generic drug | brand names included |
+|---|---|
+| Semaglutide | Ozempic / Wegovy / Rybelsus |
+| Tirzepatide | Mounjaro / Zepbound |
+| Liraglutide | Victoza / Saxenda (plus the insulin degludec + liraglutide / Xultophy combo, tagged separately) |
+
+All brand names are rolled up into their 3 generic drug totals, so reports with a blank openfda.generic_name are not missed. The tables do not split counts by individual brand.
+
 ## F1: Dosing-error reports stand out for tirzepatide [CONFIRMED]
 
 - **Claim:** 'incorrect dose administered' appears in 21.39% of tirzepatide reports (25,969 of 121,401); other drugs: not in the top 25 terms for the other two drugs.

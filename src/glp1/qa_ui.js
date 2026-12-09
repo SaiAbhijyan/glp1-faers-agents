@@ -1,6 +1,7 @@
 (function () {
   var CHIPS = [
     "How many reports does each drug have?",
+    "What brands are included?",
     "What are the three findings and are they confirmed?",
     "What happened with semaglutide in 2025 Q3?",
     "How many reports are serious, hospitalization or death?",

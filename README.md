@@ -12,6 +12,16 @@
 
 Data: openFDA Drug Adverse Event API, receive dates 2021-01-01 to 2025-12-31, data date 2026-10-28. FAERS counts reports, not patients.
 
+**Drugs and brand names in this dataset**
+
+| generic drug | brand names included |
+|---|---|
+| Semaglutide | Ozempic / Wegovy / Rybelsus |
+| Tirzepatide | Mounjaro / Zepbound |
+| Liraglutide | Victoza / Saxenda (plus the insulin degludec + liraglutide / Xultophy combo, tagged separately) |
+
+All brand names are rolled up into their 3 generic drug totals, so reports with a blank `openfda.generic_name` are not missed. The summary tables do not split counts by individual brand. Ask the Q&A bot "What brands are included?" for the cited breakdown.
+
 ---
 
 ## 1. Architecture

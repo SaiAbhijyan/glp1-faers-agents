@@ -1,6 +1,7 @@
 (function () {
   var IN = [
     ["Report totals", "How many reports does each drug have?"],
+    ["Brands included", "What brands are included?"],
     ["F1 dosing error", "What is the dosing error finding for tirzepatide?"],
     ["F2 serious vs reporter", "How does the serious share differ by drug and who reports?"],
     ["F3 age pattern", "What about people aged 65+?"],

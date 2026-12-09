@@ -179,8 +179,23 @@ function qaAnswer(question, F) {
       "Each finding's validation queries are in findings.json."], c: [C.find, C.audit, C.probe].concat(urls("F1").slice(0, 1))};
   };
 
+  B.brands = function () {
+    var M = {
+      semaglutide: {b: "Ozempic, Wegovy, Rybelsus", x: ""},
+      tirzepatide: {b: "Mounjaro, Zepbound", x: ""},
+      liraglutide: {b: "Victoza, Saxenda", x: "; plus the insulin degludec + liraglutide (Xultophy) combo, tagged separately: 850 reports in the API probe"}
+    };
+    var head = one ? "Brand names for " + nm(ds[0]) + ":" : "Brand names under each generic drug (3 generics):";
+    var L = ds.map(function (d) { return nm(d) + " (" + n(F.totals[d].reports) + " reports): " + M[d].b + M[d].x + "."; });
+    return {t: [head].concat(L,
+      ["All brand names are rolled up into their 3 generic drug totals in the query so reports with blank openfda.generic_name fields are not missed; the summary tables do not split counts by individual brand.",
+       "These count reports, not patients."]),
+      c: [C.probe, C.totals, C.find + " (limits)"]};
+  };
+
   /* ---------- topic scoring ---------- */
   var TOPICS = [
+    ["brands", 4, /\bbrands?\b|\bbrand names?\b|trade names?|commercial names?|\bproducts?\b|which drugs|what drugs|exact drugs/],
     ["spike", 4, /\bspikes?\b|2025 ?q3|q3 2025|\bpeak|\bjump|\bsurge/],
     ["f1", 3, /\bf1\b(?! score)|dosing|incorrect dose|dose error|wrong dose|medication error|injection site/],
     ["f2", 3, /\bf2\b|50\.76|serious (share|gap|differ)|gap between/],
