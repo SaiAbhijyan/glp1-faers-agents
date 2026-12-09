@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> Path:
     ap.add_argument("--sample-limit", type=int, default=999, help="records per drug per year (max 999)")
     ap.add_argument("--cache-dir", default=None,
                     help="cache folder (default data/raw; with --offline and no data/raw, data/cache_counts)")
+    ap.add_argument("--runs-dir", default=None, help="folder for run outputs (default: runs/)")
+    ap.add_argument("--no-root-dashboard", action="store_true",
+                    help="do not overwrite the root dashboard.html (used by evals and tests)")
     args = ap.parse_args(argv)
     if args.cache_dir is None:
         raw = ROOT / "data" / "raw"
@@ -35,7 +38,7 @@ def main(argv: list[str] | None = None) -> Path:
         args.cache_dir = str(small if args.offline and not (raw / "manifest.jsonl").exists() else raw)
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + ("-offline" if args.offline else "")
-    run_dir = ROOT / "runs" / run_id
+    run_dir = Path(args.runs_dir or ROOT / "runs") / run_id
     audit = Audit(run_dir / "audit.jsonl")
     audit.log("run_start", agent="supervisor", run_id=run_id, offline=args.offline,
               llm="enabled" if llm.enabled() else "disabled", llm_base_url=llm.BASE_URL,
@@ -67,7 +70,8 @@ def main(argv: list[str] | None = None) -> Path:
          "findings": [f.model_dump() for f in v.findings], "limits": v.limits}, indent=2))
     (run_dir / "report.md").write_text(render_report(missing=p.missing_fields, quality=p.sample_quality, **common))
     (run_dir / "dashboard.html").write_text(render_dashboard(**common))
-    (ROOT / "dashboard.html").write_text(render_dashboard(**common, prefix=f"runs/{run_id}/"))
+    if not args.no_root_dashboard:
+        (ROOT / "dashboard.html").write_text(render_dashboard(**common, prefix=f"runs/{run_id}/"))
     audit.log("run_end", agent="supervisor", **audit.counts)
     print(f"done: {run_dir}")
     for f in v.findings:

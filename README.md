@@ -14,7 +14,8 @@ Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/). No API key is n
 uv sync                                  # make the project venv (.venv)
 uv run python -m glp1.run                # live run: calls openFDA, caches every response
 uv run python -m glp1.run --offline      # replay the cache: 0 API calls, same numbers
-uv run pytest -q                         # unit tests (no network)
+uv run pytest -q                         # unit tests and eval tests (no network)
+uv run python -m glp1.evals              # 3 agent evals; rewrites the files in evals/
 open dashboard.html                      # latest dashboard (also in runs/<run_id>/)
 ```
 
@@ -108,6 +109,15 @@ Solid lines are plain code. Dotted lines are the optional LLM calls. All data pa
 - Fair drug-to-drug comparison: reporter mix (consumer vs health professional), marketing time, media attention and manufacturer programs all differ.
 - The full picture by sex and age: these fields are often missing.
 
+## Agent evals
+
+Three checks run with no network and no API key: an adversarial guardrail set (precision, recall, F1), a mocked-LLM numeric post-check and fallback test, and an end-to-end `--offline` golden replay. Run them with `uv run python -m glp1.evals`.
+
+- Summary and metrics: [evals/report.md](evals/report.md) (data in `evals/results.json`)
+- Agent action log: [evals/agent_actions_audit.jsonl](evals/agent_actions_audit.jsonl). It has the golden replay run's audit events plus each eval check action and verdict.
+
+The guardrail eval lists the phrasings the code rules still miss as known gaps. The golden replay runs in a temp folder. It does not change `runs/final/` or `dashboard.html`.
+
 ## Build decisions and README history
 
 - **Build decisions:** [build-decisions/README.md](build-decisions/README.md). It has the high-level architecture decisions, the agent-by-agent and function-by-function breakdowns, flow diagrams, action maps, and the V1 scope and future roadmap.
@@ -116,9 +126,10 @@ Solid lines are plain code. Dotted lines are the optional LLM calls. All data pa
 ## Layout
 
 ```
-src/glp1/  config.py  api.py  audit.py  models.py  guardrail.py  llm.py  dashboard.py  run.py
+src/glp1/  config.py  api.py  audit.py  models.py  guardrail.py  llm.py  evals.py  dashboard.py  run.py
 src/glp1/agents/  gather.py  process.py  analyze.py  validate.py
-tests/     test_pipeline.py
+tests/     test_pipeline.py  test_evals.py
+evals/     results.json  report.md  agent_actions_audit.jsonl (saved eval output)
 notes/     api-probe.md (API probe with exact URLs)
 build-decisions/  decision docs, diagrams and action maps
 readme-history/  earlier versions of this README
