@@ -108,6 +108,11 @@ Solid lines are plain code. Dotted lines are the optional LLM calls. All data pa
 - Fair drug-to-drug comparison: reporter mix (consumer vs health professional), marketing time, media attention and manufacturer programs all differ.
 - The full picture by sex and age: these fields are often missing.
 
+## Build decisions and README history
+
+- **Build decisions:** [build-decisions/README.md](build-decisions/README.md). It has the high-level architecture decisions, the agent-by-agent and function-by-function breakdowns, flow diagrams, action maps, and the V1 scope and future roadmap.
+- **README history:** [readme-history/README.md](readme-history/README.md). It keeps the earlier versions of this README. The latest README is this file at the repo root.
+
 ## Layout
 
 ```
@@ -115,5 +120,7 @@ src/glp1/  config.py  api.py  audit.py  models.py  guardrail.py  llm.py  dashboa
 src/glp1/agents/  gather.py  process.py  analyze.py  validate.py
 tests/     test_pipeline.py
 notes/     api-probe.md (API probe with exact URLs)
+build-decisions/  decision docs, diagrams and action maps
+readme-history/  earlier versions of this README
 runs/final/  committed outputs of the final run
 ```
