@@ -1,0 +1,11 @@
+flowchart TB
+  S["Supervisor after Validate"] --> RD["render_dashboard(headline, findings,<br/>tables, limits, data_date, run_id,<br/>api_live, api_cache, prefix)"]
+  RD --> CH["charts(tables)"]
+  CH --> C1["seriousness flags by drug"]
+  CH --> C2["serious share by age band"]
+  CH --> C3["reports per quarter"]
+  RD --> TT["totals + serious % by sex (pivot)"]
+  C1 & C2 & C3 & TT --> H["TPL.render -> HTML string"]
+  H --> O1[("runs/run_id/dashboard.html")]
+  H -- "prefix = runs/run_id/" --> O2[("dashboard.html (root)")]
+  S --> RR["render_report(+ missing, quality)"] --> O3[("runs/run_id/report.md")]

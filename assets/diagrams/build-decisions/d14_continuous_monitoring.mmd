@@ -1,0 +1,7 @@
+flowchart TB
+  T["schedule: quarterly refresh"] --> R1["new run<br/>(cache new responses)"]
+  R1 --> CMP["compare with previous run"]
+  CMP --> SP["spike detection per quarter<br/>(for example semaglutide 2025Q3 = 15,506<br/>vs about 3.8k in nearby quarters, probe)"]
+  CMP --> RG["regression checks on findings<br/>(status change, value change > tolerance)"]
+  CMP --> DD["data-date check<br/>(meta.last_updated changed?)"]
+  SP & RG & DD --> AL["alert / report to reviewer"]

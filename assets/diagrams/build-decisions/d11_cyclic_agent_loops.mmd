@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Analyze
+  Analyze --> Validate
+  Validate --> Report: CONFIRMED or ADJUSTED
+  Validate --> RetryCheck: REJECTED
+  RetryCheck --> Analyze: retries left (budget - 1), pass rejection reason + banned terms
+  RetryCheck --> HumanReview: budget = 0
+  HumanReview --> Report: reviewer approves or edits
+  HumanReview --> [*]: reviewer drops finding
+  Report --> [*]

@@ -1,0 +1,11 @@
+flowchart TB
+  SCH["scheduler / workflow engine<br/>(Temporal, Prefect, Airflow)"] --> Q["job queue: one job per drug"]
+  Q --> W1["worker: drug 1<br/>gather + process"]
+  Q --> W2["worker: drug 2<br/>gather + process"]
+  Q --> WN["worker: drug N<br/>gather + process"]
+  RL["rate-limit coordinator<br/>(shared token bucket<br/>240/min, 1,000/day unkeyed)"]
+  W1 & W2 & WN -.-> RL
+  W1 & W2 & WN --> CP[("checkpoints<br/>per drug + per step")]
+  CP --> J["join tables"] --> A2["analyze"] --> V2["validate"]
+  APIK["openFDA API key<br/>(higher daily limit)"] -.-> RL
+  ZIP["bulk quarterly FAERS ZIP/JSON"] -.-> W1 & W2 & WN

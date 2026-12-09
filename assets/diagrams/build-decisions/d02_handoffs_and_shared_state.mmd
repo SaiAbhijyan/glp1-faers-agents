@@ -1,0 +1,13 @@
+flowchart TB
+  G["GATHER"] -- "GatherOutput<br/>counts, sample_files (sha list),<br/>data_date, api_live, api_cache" --> S1(("Supervisor"))
+  S1 --> P["PROCESS"]
+  P -- "ProcessOutput<br/>tables_dir, tables,<br/>missing_fields, sample_quality" --> S2(("Supervisor"))
+  S2 --> A["ANALYZE"]
+  A -- "AnalyzeOutput<br/>findings: 3 x Finding (PENDING),<br/>headline" --> S3(("Supervisor"))
+  S3 --> V["VALIDATE"]
+  V -- "ValidateOutput<br/>findings with CONFIRMED / ADJUSTED / REJECTED,<br/>limits" --> S4(("Supervisor"))
+  S4 --> O[("runs/run_id/<br/>findings.json, report.md, dashboard.html")]
+
+  R[("data/raw/&lt;sha256&gt;.json.gz")] -. "sha list in sample_files" .-> P
+  T[("runs/run_id/tables/*.csv|parquet")] -. "tables_dir" .-> A
+  G & P & A & V -.-> AUD[("runs/run_id/audit.jsonl<br/>agent_start/end, api_call,<br/>sample_skipped, process_sample,<br/>tables_written, llm_step, finding")]

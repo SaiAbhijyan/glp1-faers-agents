@@ -1,0 +1,19 @@
+flowchart TD
+  V0["ValidateAgent.run(AnalyzeOutput)"] --> V1["for each finding: check_finding(f)"]
+  subgraph CF["check_finding"]
+    C0["text = claim + summary + next_step<br/>hits = guardrail.check(text)"] --> C1["for each key, query in evidence.checks"]
+    C1 --> C2{"api is None?"}
+    C2 -- yes --> C7
+    C2 -- no --> C3["num = api.total(numerator)<br/>den = api.total(denominator)<br/>api_val = 100*num/den"]
+    C3 --> C4["rel = |api_val - table_val| / |table_val|"]
+    C4 --> C5{"more keys?"}
+    C5 -- yes --> C1
+    C5 -- no --> C7["status_for(diffs, hits)"]
+    C7 -- "hits" --> C8["REJECTED<br/>note lists category + match"]
+    C7 -- "all diffs <= 0.02" --> C9["CONFIRMED"]
+    C7 -- "some diff > 0.02" --> C10["ADJUSTED<br/>parts = API values<br/>value = apply_value_rule(rule, parts)<br/>note: old -> new"]
+    C8 & C9 & C10 --> C11["opinion = llm.second_opinion(text)<br/>log llm_step guardrail_second_opinion"]
+    C11 --> C12["f.validation = checks, guardrail_hits,<br/>note, llm_second_opinion, llm_meta, tolerance"]
+  end
+  V1 --> CF
+  CF --> V2["ValidateOutput(findings, LIMITS)"]

@@ -1,0 +1,10 @@
+flowchart TB
+  V1["V1 now<br/>plain pipeline, counts + sample,<br/>3 findings, audit log"]
+  V2["V2<br/>cyclic loops +<br/>human review queue"]
+  V3["V3<br/>full-population records<br/>bulk FAERS files -> DuckDB/Parquet"]
+  V4["V4<br/>scale: per-drug fan-out,<br/>workflow engine, rate-limit coordinator"]
+  V5["V5<br/>PV statistics, monitoring,<br/>governance + observability"]
+  V1 --> V2 --> V3 --> V4 --> V5
+  V1 -. "if Validate starts to reject" .-> V2
+  V1 -. "if record-level checks needed for all reports" .-> V3
+  V1 -. "if 100+ drugs" .-> V4

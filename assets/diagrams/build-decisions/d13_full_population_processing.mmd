@@ -1,0 +1,9 @@
+flowchart TB
+  B[("FAERS bulk files<br/>JSON / ZIP")] --> S["stream + unzip<br/>(chunks)"]
+  S --> D[("DuckDB")]
+  API2[("openFDA search-after pull<br/>about 206 calls, about 6.3 GB")] --> S
+  D --> PQ[("Parquet tables<br/>reports, drug entries, reactions")]
+  PQ --> E1["exact per-entry suspect filter<br/>(drugcharacterization = 1 on matched entry)"]
+  PQ --> E2["combo-drug isolation<br/>(insulin degludec + liraglutide)"]
+  PQ --> E3["random sampling<br/>(seeded)"]
+  PQ --> E4["overlap split<br/>(reports with 2+ GLP-1 drugs)"]

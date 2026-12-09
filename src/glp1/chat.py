@@ -7,6 +7,7 @@ from pathlib import Path
 from .qa import ENGINE_JS
 
 UI_JS = Path(__file__).with_name("chat_ui.js")
+LIVE_URL = "https://glp-1-adverse-event-reports-semaglutide-o25g.pages.grok.bot/"
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,6 +22,7 @@ header h1{font-size:18px;margin:0}
 button{font:inherit;cursor:pointer}
 .clear{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;font-size:13px}
 .nav a{color:#2563eb;font-size:13px;margin-left:12px}
+.nav a.live{font-weight:600}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;max-width:1240px;margin:0 auto;padding:18px}
 .pane{background:#fff;border:1px solid #e2e8f0;border-radius:14px;display:flex;flex-direction:column;height:calc(100vh - 110px);min-height:520px}
 .thread{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -60,7 +62,7 @@ aside li{margin:3px 0;word-break:break-word}
 <span class="scope">openFDA FAERS 2021&ndash;2025 &middot; Data date __DATE__ &middot; __TOTAL__ reports &middot; Signal-only</span>
 <span class="spacer"></span>
 <button class="clear" id="ch-clear">Clear chat</button>
-<span class="nav"><a href="__DASH__">Dashboard</a><a href="__REPORT__">Full report</a></span>
+<span class="nav"><a class="live" href="__LIVE__" target="_blank" rel="noopener">Live Interactive Dashboard &amp; Q&amp;A Bot</a><a href="__DASH__">Dashboard</a><a href="__REPORT__">Full report</a></span>
 </header>
 <div class="main">
 <div class="pane">
@@ -95,6 +97,7 @@ def render_chat(facts: dict, prefix: str = "") -> str:
     return (PAGE.replace("__DATE__", facts["meta"]["data_date"])
             .replace("__RUN__", facts["meta"]["run_id"])
             .replace("__TOTAL__", f"{total:,}")
+            .replace("__LIVE__", LIVE_URL)
             .replace("__DASH__", "dashboard.html")
             .replace("__REPORT__", prefix + "report.md")
             .replace("__FACTS__", data)

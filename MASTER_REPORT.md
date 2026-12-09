@@ -2,7 +2,9 @@
 
 Multi-agent analysis of openFDA FAERS reports for **semaglutide, tirzepatide and liraglutide**, received 2021-01-01 to 2025-12-31 (API data date 2026-10-28, final run `20261209-135639`).
 
-This is the full report. The short version is the [README](README.md). Every number here comes from `runs/final/` or `evals/results.json`. The images are rendered from the same files by `uv run --extra report python -m glp1.figures`.
+**[Live Interactive Dashboard & Q&A Bot](https://glp-1-adverse-event-reports-semaglutide-o25g.pages.grok.bot/)** (public link, no account needed)
+
+This is the full report. The short version is the [README](README.md). Every number here comes from `runs/final/` or `evals/results.json`. The 8 data images are rendered from the same files by `uv run --extra report python -m glp1.figures`. The 14 architecture and decision diagrams are rendered from the Mermaid blocks in `build-decisions/` (22 visuals in total).
 
 > **Read this first.** FAERS counts *reports*, not patients. There is no exposure data. Every share below is a share of reports. It is a signal to review, not a risk rate, and it does not show cause. openFDA states that the data is not validated and must not guide medical care.
 
@@ -11,11 +13,14 @@ This is the full report. The short version is the [README](README.md). Every num
 1. [Executive summary and core research question](#1-executive-summary-and-core-research-question)
 2. [Data acquisition, API probe, rate limits and offline strategy](#2-data-acquisition-api-probe-rate-limits-and-offline-strategy)
 3. [Multi-agent architecture and deterministic vs LLM boundaries](#3-multi-agent-architecture-and-deterministic-vs-llm-boundaries)
+   - [3.3 Architecture and decision diagrams (D01 to D03)](#33-architecture-and-decision-diagrams)
+   - [3.4 Agent internals and function-level action maps (D04 to D09)](#34-agent-internals-and-function-level-action-maps)
 4. [Data coverage, volume and outcomes](#4-data-coverage-volume-and-outcomes)
 5. [Validated findings F1, F2, F3 and the validation audit](#5-validated-findings-f1-f2-f3-and-the-validation-audit)
 6. [Data quality, missingness and method fixes](#6-data-quality-missingness-and-method-fixes)
 7. [Grounded Q&A bot, guardrails and automated evaluations](#7-grounded-qa-bot-guardrails-and-automated-evaluations)
 8. [Limitations, non-claims and the road from V1 to production](#8-limitations-non-claims-and-the-road-from-v1-to-production)
+   - [8.4 Production roadmap diagrams (D10 to D14)](#84-production-roadmap-diagrams)
 
 ---
 
@@ -150,6 +155,263 @@ The final run used the LLM for 3 rewrites and 3 second opinions (6 `llm_step` ev
 - The LLM can only change words. It cannot change a number.
 - Every number has a source row in `audit.jsonl` (live or cache).
 - The pipeline is a fixed 4-step flow, not a free agent loop. This makes each run repeatable and testable. See [build-decisions/](build-decisions/README.md).
+
+### 3.3 Architecture and decision diagrams
+
+Three diagrams from [build-decisions/01](build-decisions/01-high-level-architecture.md) show the whole system. The Mermaid sources are in `assets/diagrams/build-decisions/` and the PNGs are in `assets/images/diagrams/`.
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d01_end_to_end_system_flow.png" alt="D01 end-to-end system flow" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D01. End-to-end system flow</b>
+<ul>
+<li>The <b>supervisor</b> (<code>glp1/run.py main()</code>) runs four agents in a fixed order: Gather, Process, Analyze, Validate. Then it writes <code>report.md</code>, <code>findings.json</code> and <code>dashboard.html</code>.</li>
+<li>Only <b>Gather</b> reads the openFDA drug/event API (live GET) and fills the sha256 cache. <b>Validate</b> re-derives the totals with separate API queries and can also read the cache.</li>
+<li>The <b>LLM</b> (Hugging Face router, Llama-3.3-70B-Instruct and gpt-oss-safeguard-20b) is optional. Analyze may use it for wording. Validate may use it for an advisory opinion.</li>
+<li>Every agent logs events to <code>runs/&lt;run_id&gt;/audit.jsonl</code>.</li>
+<li>Layout note: the source diagram is left-to-right. It is drawn top-to-bottom here so the text stays readable.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/01-high-level-architecture.md">01-high-level-architecture.md</a>, section 1, "End-to-end system flow".
+
+</td>
+</tr></table>
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d02_handoffs_and_shared_state.png" alt="D02 handoffs and shared state" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D02. Handoffs and shared state</b>
+<ul>
+<li>There is <b>no chat between agents</b>. Each agent returns a typed pydantic model. The supervisor passes it to the next agent.</li>
+<li><code>GatherOutput</code>: counts, <code>sample_files</code> (sha list), <code>data_date</code>, <code>api_live</code>, <code>api_cache</code>.</li>
+<li><code>ProcessOutput</code>: <code>tables_dir</code>, tables, <code>missing_fields</code>, <code>sample_quality</code>.</li>
+<li><code>AnalyzeOutput</code>: 3 findings (status PENDING) and a headline. <code>ValidateOutput</code>: findings marked CONFIRMED, ADJUSTED or REJECTED, and the limits list.</li>
+<li>Big data moves by file path (raw cache files by sha, tables in the run folder), not in the handoff. The run folder and the append-only <code>audit.jsonl</code> are the only shared state. There is no vector database and no chat history.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/01-high-level-architecture.md">01-high-level-architecture.md</a>, section 2.8.
+
+</td>
+</tr></table>
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d03_plain_pipeline_vs_workflow_engine.png" alt="D03 plain pipeline vs workflow engine" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D03. Plain pipeline vs graph / workflow engine</b>
+<ul>
+<li><b>What we built:</b> a deterministic 4-step plain Python pipeline. One process, one order, one run folder, one audit file. Cache replay with <code>--offline</code> gives the same numbers.</li>
+<li><b>When to switch</b> to a graph or durable engine (LangGraph, Temporal, Prefect, Airflow): cycles (Validate rejects, Analyze must pick a replacement), distributed fan-out, checkpoints and resume, or human-in-the-loop pauses.</li>
+<li>In the engine view, a REJECTED finding returns to Analyze with a reason and a retry budget. When the budget is used up, it goes to a human review queue.</li>
+<li>Why plain Python for V1: the flow is linear, there is no branch or tool choice for an LLM, and it needs no extra framework.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/01-high-level-architecture.md">01-high-level-architecture.md</a>, section 4 (and decision 2.1).
+
+</td>
+</tr></table>
+
+#### High-level action map
+
+This table is copied from [build-decisions/01, section 3](build-decisions/01-high-level-architecture.md). It lists trigger, inputs, actions, outputs and the failure path of each stage.
+
+| Stage | Trigger | Inputs | Actions | Outputs | Failure / Fallback Path |
+|---|---|---|---|---|---|
+| Start (Supervisor) | `uv run python -m glp1.run [--offline] [--sample-limit N] [--cache-dir PATH]` | CLI args, env (`HF_TOKEN`, `LLM_*`) | make `run_id` = time + `-offline` if offline; make `runs/<run_id>/`; choose cache dir; log `run_start` | run folder, `Audit`, `OpenFDA` | bad CLI arg: argparse stops the run |
+| 1 Gather | supervisor calls `GatherAgent.run()` | drug definitions, date filter, age bands, sex codes | count queries per drug (totals, serious, hosp, death, sex, daily, reactions, reporter, by sex, by age, missing); 15 sample pages | `GatherOutput` (counts + sample sha list) | 429/5xx: retry up to 5; 404 NOT_FOUND: 0; offline miss on count: `OfflineMiss` stops run; offline miss on sample: `sample_skipped` |
+| 2 Process | supervisor passes `GatherOutput` | `counts`, sample files in cache dir | build 7 tables from counts; load sample pages; clean, drop incomplete, dedupe; missing-field rows | `ProcessOutput`; `tables/*.csv|parquet`; `sample_reports.parquet` | missing sample file: empty list, empty quality row |
+| 3 Analyze | supervisor passes `ProcessOutput` | tables | compute F1, F2, F3 and headline in code; optional LLM rewrite of each summary | `AnalyzeOutput` (3 findings, `summary_source`) | LLM off, error, empty, new numbers or guardrail hit: keep template |
+| 4 Validate | supervisor passes `AnalyzeOutput` | findings with `evidence.checks` | guardrail rules on claim+summary+next step; re-derive each part with `limit=1` totals; status; advisory LLM opinion | `ValidateOutput` (status per finding, `LIMITS`) | guardrail hit: REJECTED; diff > 2%: ADJUSTED with API value; no API (`api=None`): skip number checks (tests) |
+| Outputs (Supervisor) | after validate | findings, tables, limits | log each `finding`; write `findings.json`, `report.md`, run `dashboard.html`, root `dashboard.html`; log `run_end` | final artifacts | none |
+
+### 3.4 Agent internals and function-level action maps
+
+One internal-flow diagram per agent, from [build-decisions/02](build-decisions/02-agents-and-functions.md). Each diagram is followed by its function-level action map (copied from the same file). Input, rule, output and edge case are listed for each function.
+
+#### 3.4.1 Supervisor
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d04_supervisor_internal_flow.png" alt="D04 supervisor internal flow" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D04. Supervisor internal flow</b> (<code>run.py</code>, <code>audit.py</code>, <code>models.py</code>, <code>config.py</code>)
+<ul>
+<li><code>main()</code> reads <code>--offline</code>, <code>--sample-limit</code>, <code>--cache-dir</code>. The cache folder is the given one; else <code>data/cache_counts</code> if offline and there is no <code>data/raw/manifest.jsonl</code>; else <code>data/raw</code>.</li>
+<li>It makes <code>run_id</code> (time stamp, plus <code>-offline</code>) and the run folder, then logs <code>run_start</code> with the LLM state.</li>
+<li>The <code>step()</code> helper runs each agent and logs <code>agent_start</code> and <code>agent_end</code> with seconds and API counts.</li>
+<li><b>Failure model:</b> no try/except around agents. An error stops the run. The last <code>agent_start</code> in <code>audit.jsonl</code> shows where. A partial report is worse than a clear error.</li>
+<li>Outputs: <code>findings.json</code>, <code>report.md</code>, the run <code>dashboard.html</code> and a root <code>dashboard.html</code>.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/02-agents-and-functions.md">02-agents-and-functions.md</a>, section 1.
+
+</td>
+</tr></table>
+
+**Function-level action map**
+
+| Function / Method | Inputs | Decision / Rule | Output / Side Effect | Edge Case Handling |
+|---|---|---|---|---|
+| `run.main` | CLI args | cache dir: given, else `data/cache_counts` if offline and no raw manifest, else `data/raw` | run folder; `findings.json`, `report.md`, 2 x `dashboard.html` | appends `-offline` to `run_id`; no catch of agent errors |
+| `run.step` (local) | agent name, callable, args | none | `agent_start` / `agent_end` events, console line with time and API counts | passes the previous agent's output as argument |
+| `Audit.log` | event name, data | none | one JSON line in `audit.jsonl` (append) | `default=str` so non-JSON values (paths) are written as text |
+| `config.drug_query` | drug key | always generic OR substance OR brands | search string | tirzepatide: generic alone gives 0 (probe), so substance and brands are included |
+| `config.base_search` | drug, extra filters | joins with ` AND ` | search string | empty extra list is fine |
+| `config.age_filter` | band | unit 801 only | search filter | non-year units are excluded at query level |
+| `config.age_band` | age, unit | `None` if no age or unit != "801"; `None` if age < 0 or > 130; else band where `lo <= a < hi + 1` | band label or `None` | unit 802 (months) -> `None`; "200" -> `None` (tested) |
+| `config.normalize_drug_entry` | one drug entry | joins medicinalproduct, active substance, openfda generic and brand names (upper case); first drug whose substance or brand is in the text | drug key or `None` | METFORMIN -> `None` (tested); empty `openfda: {}` still matches on brand |
+| `config.is_combo_entry` | one drug entry | "DEGLUDEC" and "LIRAGLUTIDE" both in text | bool | tags the insulin degludec + liraglutide combo |
+
+#### 3.4.2 Gather agent
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d05_gather_internal_flow.png" alt="D05 gather internal flow" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D05. Gather internal flow</b> (<code>agents/gather.py</code>, <code>api.py</code>)
+<ul>
+<li>A fixed query plan: for each drug, count and total queries; for each sex code and age band, serious counts and top reactions; missing-field counts; then one record sample page per drug per year. The final run used <b>72 live calls</b> (57 count/total calls plus 15 sample pages).</li>
+<li>Every call goes through <code>OpenFDA.get()</code> (right-hand box in the diagram): canonical URL with sorted params, sha256 key, cache check, optional offline miss, throttled live fetch with up to 5 retries on 429/5xx, then write the gzip file and a manifest line.</li>
+<li>HTTP 404 <code>NOT_FOUND</code> returns total 0. Any other non-200 status raises <code>RuntimeError</code>.</li>
+<li>A sample page missing in offline mode is logged as <code>sample_skipped</code> and the run continues. A missing count page raises <code>OfflineMiss</code>.</li>
+<li>Sample size is capped at 999 because <code>limit=1000</code> returns HTTP 403 without a key. Samples go to Process by sha, not as a payload.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/02-agents-and-functions.md">02-agents-and-functions.md</a>, section 2.
+
+</td>
+</tr></table>
+
+**Function-level action map**
+
+| Function / Method | Inputs | Decision / Rule | Output / Side Effect | Edge Case Handling |
+|---|---|---|---|---|
+| `GatherAgent.__init__` | api, sample_limit | `sample_limit = min(sample_limit, 999)` | configured agent | values above 999 are cut to 999 |
+| `GatherAgent.run` | DRUGS, YEARS, AGE_BANDS, SEX_CODES | fixed query plan (72 calls) | `GatherOutput` | offline miss on sample: `sample_skipped`; offline miss on counts: raises `OfflineMiss` |
+| `OpenFDA.url_for` | params | sort keys | canonical URL | same query in different param order -> same sha |
+| `OpenFDA._throttle` | last call time | keep gap >= 1/4 s | sleep if needed | only live calls are throttled |
+| `OpenFDA._fetch` | url | retry on `RetryableStatus` (429, 5xx) or `httpx.TransportError`, stop after 5, wait 2-30 s | status, JSON | after 5 failures re-raises |
+| `OpenFDA.get` | params, purpose, agent | cache first; offline miss raises | body; cache file; manifest line; audit `api_call` | 404 NOT_FOUND -> zero; other non-200 -> `RuntimeError`; updates `data_date` |
+| `OpenFDA.total` | search | `limit=1` | int total | 404 -> 0 |
+| `OpenFDA.count` | search, field, limit | optional limit | `{term: count}`; uses `time` key for date buckets | empty results -> `{}` |
+
+#### 3.4.3 Process agent
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d06_process_internal_flow.png" alt="D06 process internal flow" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D06. Process internal flow</b> (<code>agents/process.py</code>)
+<ul>
+<li>Process <b>never calls the API</b>. It reads only the cache. It builds tables from the counts: totals, quarters (from daily buckets), by sex, by age, reactions, reporter type and missing fields.</li>
+<li>Sex and age shares use the sum of the <code>serious</code> buckets as the denominator.</li>
+<li><code>clean_sample</code> flattens each sample report, drops incomplete rows (no matched drug entry, no reaction or no date), and de-duplicates on <code>safetyreportid</code> keeping the latest version. In the final run no record was dropped.</li>
+<li>The sample also gives <code>suspect_on_matched</code> (matched entry has <code>drugcharacterization</code> = 1) and a <code>combo_product</code> tag for insulin degludec + liraglutide.</li>
+<li>Output: CSV + parquet tables in <code>runs/&lt;run_id&gt;/tables/</code> and a <code>ProcessOutput</code>. Two missing-field sources are kept apart: "API, all matched reports" and "record sample".</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/02-agents-and-functions.md">02-agents-and-functions.md</a>, section 3.
+
+</td>
+</tr></table>
+
+**Function-level action map**
+
+| Function / Method | Inputs | Decision / Rule | Output / Side Effect | Edge Case Handling |
+|---|---|---|---|---|
+| `pct` | n, d | `round(100*n/d, 2)` | float | `d == 0` -> 0.0 |
+| `clean_sex` | value | `None`/"" -> "missing"; code 1/2 -> male/female; else "unknown" | label | code "0" -> "unknown" (tested) |
+| `_get` | record, dotted path | walk keys | value or `None` | non-dict on the way -> `None` |
+| `flatten_record` | record, drug | matched entries = entries where `normalize_drug_entry(e) == drug` | flat row dict | `suspect_on_matched` and `combo_product` only look at matched entries |
+| `missing_in_record` | record, drug | for `matched_drug.drugcharacterization`: missing if no matched entry has the field; else `None`, "", [], {} | `{field: bool}` | fields: sex, onset age, age group, reaction, receivedate, serious, occurcountry, reporter qualification, matched drug characterization |
+| `clean_sample` | records, drug | incomplete rule; dedupe by version | df, q dict, missing Counter | empty input -> empty df with `fetched: 0` |
+| `ProcessAgent._load` | sha | file exists? status 200? | list of records | missing file or non-200 -> `[]` |
+| `ProcessAgent.run` | `GatherOutput` | build 7 count tables + 2 quality tables | `ProcessOutput`; CSV + parquet files; audit `process_sample`, `tables_written` | offline without sample pages -> empty sample tables |
+
+#### 3.4.4 Analyze agent
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d07_analyze_internal_flow.png" alt="D07 analyze internal flow" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D07. Analyze internal flow</b> (<code>agents/analyze.py</code>, <code>llm.py</code>)
+<ul>
+<li>Code builds <b>exactly 3 findings</b>. F1: share of tirzepatide reports with "incorrect dose administered". F2: serious-share range across drugs plus the consumer reporter share. F3: serious share 65+ minus 18-44, for the drug with the largest gap.</li>
+<li>Analyze also stores the numerator and denominator searches in <code>evidence.checks</code>, so Validate runs stored queries and invents none.</li>
+<li>The wording step (<code>llm.rewrite_summary</code>) keeps the <b>template text</b> unless the LLM is on, answers with text, adds no new number, and passes the guardrail. Five fallback paths are shown: disabled, error, empty, added numbers, failed guardrail.</li>
+<li>The LLM can change words only. It cannot add a number. Final run: all 3 summaries came from Llama-3.3-70B-Instruct.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/02-agents-and-functions.md">02-agents-and-functions.md</a>, section 4.
+
+</td>
+</tr></table>
+
+**Function-level action map**
+
+| Function / Method | Inputs | Decision / Rule | Output / Side Effect | Edge Case Handling |
+|---|---|---|---|---|
+| `_check` | num filters, drug, den filters | denominator default `_exists_:safetyreportid` | `{"numerator": ..., "denominator": ...}` | F3 passes its own age-band denominator |
+| `_rows` | table, match | all keys equal | list of rows | no match -> `[]` |
+| `AnalyzeAgent._wording` | `Finding` | facts = claim + parts | `summary`, `summary_source`; audit `llm_step` | all LLM problems -> template |
+| `AnalyzeAgent.run` | `ProcessOutput` | F1/F2/F3 rules above | `AnalyzeOutput` + `findings_built` event | DOSE_TERM not in other drugs' top 25 -> text "not in the top 25 terms for the other two drugs" |
+| `llm.enabled` | env, `openai` import | `LLM_DISABLE`, package, key | bool | missing package -> disabled |
+| `llm._call` | model, messages, max_tokens | `temperature=0` | text; `LAST` metadata | content `None` -> "" |
+| `llm.numbers_in` | text | regex `\d+(?:[.,]\d+)?` | set of numbers | commas removed so `25,969` = `25969` |
+| `llm.rewrite_summary` | template, facts | 5 fallback checks | `(text, source)` | see diagram |
+| `llm.second_opinion` | text | policy in system message | reply (max 400 chars), `None`, or `error: ...` | exception -> `error: <type>` |
+
+#### 3.4.5 Validate agent
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d08_validate_internal_flow.png" alt="D08 validate internal flow" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D08. Validate internal flow</b> (<code>agents/validate.py</code>, <code>guardrail.py</code>)
+<ul>
+<li>For each finding, <code>check_finding</code> runs the regex guardrail on claim + summary + next step. Hits mean <b>REJECTED</b>.</li>
+<li>It then re-derives each part with separate <code>limit=1</code> totals (numerator and denominator) and compares with the table value. Tolerance is 2% relative.</li>
+<li>All diffs within 2%: <b>CONFIRMED</b>. Some diff above 2%: <b>ADJUSTED</b> (parts replaced with the API values, value recomputed, old and new value in the note).</li>
+<li>The LLM second opinion (<code>gpt-oss-safeguard-20b</code>) is advisory. The code guardrail is final.</li>
+<li>Final run: F1, F2 and F3 are all CONFIRMED. The output also carries the 10 data-limit statements (<code>LIMITS</code>).</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/02-agents-and-functions.md">02-agents-and-functions.md</a>, section 5.
+
+</td>
+</tr></table>
+
+**Function-level action map**
+
+| Function / Method | Inputs | Decision / Rule | Output / Side Effect | Edge Case Handling |
+|---|---|---|---|---|
+| `status_for` | relative diffs, guard hits | guard hits first, then tolerance 0.02 | status string | empty diffs -> CONFIRMED if no hits |
+| `apply_value_rule` | rule, parts | `part:`, `range`, `diff:a:b` | float value | unknown rule -> `ValueError` |
+| `ValidateAgent.check_finding` | `Finding` | see diagram | `Finding` with status + `validation`; audit `llm_step` | `api=None` -> no number checks; `table_val` 0 -> rel 0.0 if API 0 else 1.0; `den` 0 -> api_val 0.0 |
+| `ValidateAgent.run` | `AnalyzeOutput` | check each finding | `ValidateOutput` with `LIMITS` | none |
+| `guardrail.check` | text | lowercase; regex per category | list of hits | empty -> pass |
+
+#### 3.4.6 Dashboard renderer
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d09_dashboard_internal_flow.png" alt="D09 dashboard renderer internal flow" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D09. Dashboard renderer internal flow</b> (<code>dashboard.py</code>)
+<ul>
+<li>After Validate, the supervisor calls <code>render_dashboard</code>. It builds 3 fixed charts (seriousness flags by drug, serious share by age band, reports per quarter) and a totals table with serious % by sex.</li>
+<li>Output is one HTML file with Plotly inlined, so it opens offline with no server. It is written twice: the run copy (<code>runs/&lt;run_id&gt;/dashboard.html</code>) and the root copy with the <code>runs/&lt;run_id&gt;/</code> link prefix.</li>
+<li><code>render_report</code> writes <code>report.md</code> with claim, key number, summary, next step, validation table, missing fields, sample quality and limits.</li>
+<li>Caveat: a local <code>--offline</code> run overwrites the root <code>dashboard.html</code>.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/02-agents-and-functions.md">02-agents-and-functions.md</a>, section 6.
+
+</td>
+</tr></table>
+
+**Function-level action map**
+
+| Function / Method | Inputs | Decision / Rule | Output / Side Effect | Edge Case Handling |
+|---|---|---|---|---|
+| `charts` | tables dict | 3 fixed charts; Plotly JS inline only in first chart | 3 HTML fragments | age bands ordered `<18`, `18-44`, `45-64`, `65+` |
+| `render_dashboard` | headline, findings, tables, limits, data date, run id, API counts, prefix | join sex serious % into totals | HTML string | `prefix=""` for run copy |
+| `render_report` | + missing, quality | one section per finding + validation rows | markdown string | `_md()` false -> `to_string` table |
+| `_md` | `tabulate` import | installed? | bool | not in `pyproject.toml` dependencies |
+
 
 ---
 
@@ -414,6 +676,97 @@ Full list: [build-decisions/03-scope-and-future-features.md](build-decisions/03-
 | Validation | re-derive the key parts, 2% tolerance | re-derive every part; stronger second check |
 | Guardrail | regex rules, 3 known gaps | close the known gaps; add more adversarial cases |
 | Delivery | local dashboard, Canvas page, Q&A bot | scheduling, monitoring and tracing, hosted read-only page |
+
+### 8.4 Production roadmap diagrams
+
+Five diagrams from [build-decisions/03](build-decisions/03-scope-and-future-features.md). None of these are built in V1. Each has a design and a trigger (when it becomes worth building). The V1 scope and cut-item tables are in section 1 and 2 of that file.
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d10_roadmap_overview.png" alt="D10 roadmap overview" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D10. Roadmap overview, V1 to V5</b>
+<ul>
+<li><b>V1 (now):</b> plain pipeline, counts + sample, 3 findings, audit log.</li>
+<li><b>V2:</b> cyclic loops and a human review queue. Trigger: Validate starts to reject.</li>
+<li><b>V3:</b> full-population records from bulk FAERS files into DuckDB/Parquet. Trigger: record-level checks needed for all reports.</li>
+<li><b>V4:</b> scale with per-drug fan-out, a workflow engine and a rate-limit coordinator. Trigger: 100+ drugs.</li>
+<li><b>V5:</b> pharmacovigilance statistics, monitoring, governance and observability.</li>
+<li>Layout note: drawn top-to-bottom here for readability.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/03-scope-and-future-features.md">03-scope-and-future-features.md</a>, section 3, "Roadmap overview".
+
+</td>
+</tr></table>
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d11_cyclic_agent_loops.png" alt="D11 cyclic agent loops" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D11. Cyclic agent loops</b> (roadmap 3.1, not built)
+<ul>
+<li>When Validate marks a finding REJECTED, send it back to Analyze with the rejection reason and banned terms. Analyze picks a replacement from a candidate pool.</li>
+<li>A bounded retry budget (for example 2 attempts per finding). When the budget is 0, the finding goes to a human review queue. The reviewer approves, edits or drops it.</li>
+<li>Design: a candidate pool (next reaction term, sex split, hospitalization share, death share, reporter-type split); <code>rejection_reason</code> and <code>attempt</code> fields in the handoff; a <code>loop_retry</code> audit event.</li>
+<li><b>Trigger:</b> a guardrail hit or number mismatch on a real finding, or a need to search for findings automatically.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/03-scope-and-future-features.md">03-scope-and-future-features.md</a>, section 3.1.
+
+</td>
+</tr></table>
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d12_distributed_execution.png" alt="D12 durable distributed execution" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D12. Durable distributed execution</b> (roadmap 3.2, not built)
+<ul>
+<li>A scheduler or workflow engine (Temporal, Prefect, Airflow) puts one job per drug in a queue. One worker per drug runs gather and process.</li>
+<li>A shared <b>rate-limit coordinator</b> (one token bucket) keeps all workers under 240 requests per minute and 1,000 per day without a key. An openFDA API key raises the limit.</li>
+<li>Checkpoints per drug and per step let a restart continue from the last finished step. A join step then runs Analyze and Validate.</li>
+<li>For very large sets, use the bulk quarterly FAERS files instead of many API calls.</li>
+<li><b>Trigger:</b> more than a handful of drugs, or runs that pass the daily API budget.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/03-scope-and-future-features.md">03-scope-and-future-features.md</a>, section 3.2.
+
+</td>
+</tr></table>
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d13_full_population_processing.png" alt="D13 full-population record processing" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D13. Full-population record processing</b> (roadmap 3.3, not built)
+<ul>
+<li>Stream bulk FAERS JSON/ZIP files (or a full search-after pull, about 206 calls and about 6.3 GB) into DuckDB, then write Parquet tables: reports, drug entries, reactions.</li>
+<li>This unlocks what V1 cannot do: an exact per-entry suspect filter, combo-drug isolation, a seeded random sample and an overlap split for reports with 2 or more GLP-1 drugs.</li>
+<li>Keep the count-query path as a cross-check.</li>
+<li><b>Trigger:</b> a question that needs per-entry suspect status, combo isolation or a random sample.</li>
+<li>Layout note: drawn top-to-bottom here for readability.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/03-scope-and-future-features.md">03-scope-and-future-features.md</a>, section 3.3.
+
+</td>
+</tr></table>
+
+<table><tr>
+<td width="56%" valign="top"><img src="assets/images/diagrams/d14_continuous_monitoring.png" alt="D14 continuous monitoring and drift alerts" width="100%"/></td>
+<td width="44%" valign="top">
+
+<b>D14. Continuous monitoring and drift alerts</b> (roadmap 3.5, not built)
+<ul>
+<li>A quarterly schedule makes a new run, then compares it with the previous run.</li>
+<li>Three checks: spike detection per quarter (example: semaglutide 2025 Q3 = 15,506 vs about 3.8k in nearby quarters); regression checks on findings (status or value change above tolerance); and a data-date check on <code>meta.last_updated</code>.</li>
+<li>Any hit raises an alert to a reviewer. Rule: fail if a CONFIRMED finding becomes ADJUSTED or REJECTED.</li>
+<li><b>Trigger:</b> the pipeline is used more than once, or the openFDA data date moves.</li>
+<li>Layout note: drawn top-to-bottom here for readability.</li>
+</ul>
+<b>Source:</b> <a href="build-decisions/03-scope-and-future-features.md">03-scope-and-future-features.md</a>, section 3.5.
+
+</td>
+</tr></table>
+
+Two more roadmap items have no diagram. They are in [build-decisions/03](build-decisions/03-scope-and-future-features.md): 3.4 pharmacovigilance statistics (PRR, ROR, IC, EBGM) and 3.6 governance and observability (OpenTelemetry traces, prompt and model versioning, human sign-off queue, multi-source cross-checks).
 
 ---
 

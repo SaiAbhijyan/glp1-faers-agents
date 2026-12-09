@@ -1,0 +1,24 @@
+flowchart TB
+  API[("openFDA drug/event API<br/>receivedate 2021-01-01 to 2025-12-31")]
+  CACHE[("sha256 cache<br/>data/raw/*.json.gz<br/>or data/cache_counts/")]
+
+  subgraph SUP["SUPERVISOR: glp1/run.py main()"]
+    direction TB
+    G["1 GATHER<br/>GatherAgent.run"]
+    P["2 PROCESS<br/>ProcessAgent.run"]
+    A["3 ANALYZE<br/>AnalyzeAgent.run"]
+    V["4 VALIDATE<br/>ValidateAgent.run"]
+    OUT["outputs<br/>report.md, findings.json,<br/>dashboard.html"]
+  end
+
+  LLM[["optional LLM<br/>HF router<br/>Llama-3.3-70B-Instruct<br/>gpt-oss-safeguard-20b"]]
+  AUD[("runs/run_id/audit.jsonl")]
+
+  API -- "live GET" --> G
+  G <--> CACHE
+  G --> P --> A --> V --> OUT
+  API -. "separate re-derive totals" .-> V
+  V <--> CACHE
+  A -.-> LLM
+  V -.-> LLM
+  G & P & A & V -. "log events" .-> AUD

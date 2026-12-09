@@ -1,0 +1,15 @@
+flowchart TD
+  S0["main(): parse args<br/>--offline, --sample-limit, --cache-dir"] --> S1{"--cache-dir given?"}
+  S1 -- yes --> S3["use given cache dir"]
+  S1 -- no --> S2{"--offline AND no<br/>data/raw/manifest.jsonl?"}
+  S2 -- yes --> S2a["data/cache_counts"]
+  S2 -- no --> S2b["data/raw"]
+  S2a & S2b & S3 --> S4["run_id, run_dir<br/>Audit, log run_start<br/>OpenFDA(cache_dir, audit, offline)"]
+  S4 --> G["step gather -> GatherOutput"]
+  G --> P["step process(g) -> ProcessOutput"]
+  P --> A["step analyze(p) -> AnalyzeOutput"]
+  A --> V["step validate(a) -> ValidateOutput"]
+  V --> F["log finding x3 (id, status, value, note)"]
+  F --> W["write findings.json, report.md,<br/>runs/run_id/dashboard.html,<br/>root dashboard.html"]
+  W --> E["log run_end, print findings, return run_dir"]
+  G & P & A & V -- "unhandled error" --> X["run stops<br/>last agent_start in audit.jsonl"]

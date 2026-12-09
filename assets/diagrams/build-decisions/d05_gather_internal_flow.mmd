@@ -1,0 +1,22 @@
+flowchart TD
+  GS["GatherAgent.run()"] --> L1["for each drug in DRUGS:<br/>totals, serious, hosp, death, sex,<br/>daily, reactions, reporter"]
+  L1 --> L2["for each sex code: serious + top 10 reactions"]
+  L2 --> L3["for each age band: serious"]
+  L3 --> L4["missing counts: sex, onset age, age group"]
+  L4 --> L5["for each drug, for each year:<br/>api.get(record sample page)"]
+  L5 -- "ok" --> L6["append sha256(url) to sample_files[drug]"]
+  L5 -- "OfflineMiss" --> L7["log sample_skipped<br/>(reason: not in offline cache)"]
+  L6 & L7 --> OUT["GatherOutput(counts, sample_files,<br/>data_date, api_live, api_cache)"]
+
+  subgraph CLIENT["OpenFDA.get(params)"]
+    C0["url = url_for(sorted params)<br/>sha = sha256(url)"] --> C1{"cache file exists?"}
+    C1 -- yes --> C2["read gzip<br/>api_cache += 1<br/>log api_call source=cache"]
+    C1 -- no --> C3{"offline?"}
+    C3 -- yes --> C4["raise OfflineMiss"]
+    C3 -- no --> C5["fetch with throttle<br/>retry 429/5xx up to 5<br/>write &lt;sha&gt;.json.gz + manifest<br/>api_live += 1"]
+    C2 & C5 --> C6{"status 404 NOT_FOUND?"}
+    C6 -- yes --> C7["return total 0, empty results"]
+    C6 -- no --> C8{"status 200?"}
+    C8 -- no --> C9["raise RuntimeError"]
+    C8 -- yes --> C10["update data_date from meta.last_updated<br/>return body"]
+  end

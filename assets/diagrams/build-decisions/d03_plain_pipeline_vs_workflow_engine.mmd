@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph NOW["What we built: deterministic 4-step plain Python pipeline"]
+    direction LR
+    N1["Gather"] --> N2["Process"] --> N3["Analyze"] --> N4["Validate"] --> N5["Report + dashboard"]
+    NX["one process<br/>one run folder<br/>audit.jsonl<br/>cache replay (--offline)"]
+  end
+
+  subgraph ENGINE["When you would switch: graph / durable workflow engine<br/>(LangGraph, Temporal, Prefect, Airflow)"]
+    direction LR
+    E1["Gather"] --> E2["Process"] --> E3["Analyze"] --> E4["Validate"]
+    E4 -- "REJECTED: reason + retry budget" --> E3
+    E4 -- "retry budget used up" --> H["human review queue"]
+    H --> E5["Report + dashboard"]
+    E4 -- "OK" --> E5
+    EX["per-drug fan-out (100+ drugs)<br/>checkpoints + resume<br/>distributed rate-limit coordinator<br/>durable state store"]
+  end
+
+  NOW -- "need loops, parallelism, resume or human pauses" --> ENGINE
