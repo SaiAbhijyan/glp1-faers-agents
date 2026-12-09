@@ -1,0 +1,1740 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 3,
+      "total": 48996
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "18691592",
+      "primarysourcecountry": "FR",
+      "occurcountry": "FR",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20210419",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnesslifethreatening": "1",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20210101",
+      "receiptdateformat": "102",
+      "receiptdate": "20210101",
+      "fulfillexpeditecriteria": "1",
+      "authoritynumb": "FR-AFSSAPS-AM20201392",
+      "companynumb": "FR-GLAXOSMITHKLINE-FR2020256755",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "GLAXOSMITHKLINE",
+        "duplicatenumb": "FR-GLAXOSMITHKLINE-FR2020256755"
+      },
+      "primarysource": {
+        "reportercountry": "FR",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "39",
+        "patientonsetageunit": "801",
+        "patientweight": "86",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Syncope",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Circulatory collapse",
+            "reactionoutcome": "1"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PACLITAXEL KABI",
+            "drugstructuredosagenumb": "348",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "348 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "ENDOMETRIAL CANCER",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "PACLITAXEL"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OZEMPIC",
+            "drugstructuredosagenumb": "25",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugcumulativedosagenumb": "100",
+            "drugcumulativedosageunit": "003",
+            "drugdosagetext": "25 MG, QD",
+            "drugadministrationroute": "048",
+            "drugindication": "CONSTIPATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201123",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "OZEMPIC"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-1704",
+                "0169-1715",
+                "0169-1709",
+                "0169-4303",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "POLARAMINE",
+            "drugstructuredosagenumb": "5",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "5 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "DEXCHLORPHENIRAMINE MALEATE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "NEFOPAM HYDROCHLORIDE",
+            "drugstructuredosagenumb": "4",
+            "drugstructuredosageunit": "032",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugcumulativedosagenumb": "16",
+            "drugcumulativedosageunit": "032",
+            "drugdosagetext": "4 DF, QD (4 AMPOULES / DAY)",
+            "drugadministrationroute": "048",
+            "drugindication": "ANALGESIC THERAPY",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201123",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "NEFOPAM HYDROCHLORIDE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "CARBOPLATINE",
+            "drugbatchnumb": "PY07080",
+            "drugstructuredosagenumb": "820",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "820 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "ENDOMETRIAL CANCER",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "CARBOPLATIN"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "ONDANSETRON ACCORD",
+            "drugstructuredosagenumb": "8",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "8 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "ONDANSETRON"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "AZANTAC",
+            "drugauthorizationnumb": "018703",
+            "drugstructuredosagenumb": "50",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "50 MG, QD",
+            "drugdosageform": "SOLUTION FOR INJECTION",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "RANITIDINE HYDROCHLORIDE"
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20201127"
+        }
+      }
+    },
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "18691832",
+      "primarysourcecountry": "FR",
+      "occurcountry": "FR",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20210419",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnesslifethreatening": "1",
+      "receivedateformat": "102",
+      "receivedate": "20210102",
+      "receiptdateformat": "102",
+      "receiptdate": "20210102",
+      "fulfillexpeditecriteria": "1",
+      "authoritynumb": "FR-AFSSAPS-AM20201392",
+      "companynumb": "FR-ACCORD-213144",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "ACCORD",
+        "duplicatenumb": "FR-ACCORD-213144"
+      },
+      "primarysource": {
+        "reportercountry": "FR",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "39",
+        "patientonsetageunit": "801",
+        "patientweight": "86",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Off label use",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Circulatory collapse",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Syncope",
+            "reactionoutcome": "1"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "ONDANSETRON ACCORD",
+            "drugstructuredosagenumb": "8",
+            "drugstructuredosageunit": "003",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "ONDANSETRON"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "AZANTAC",
+            "drugstructuredosagenumb": "50",
+            "drugstructuredosageunit": "003",
+            "drugdosagetext": "STRENGTH: 50 MG / 2 ML",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "RANITIDINE HYDROCHLORIDE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "POLARAMINE",
+            "drugstructuredosagenumb": "5",
+            "drugstructuredosageunit": "003",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "DEXCHLORPHENIRAMINE MALEATE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "CARBOPLATIN ACCORD",
+            "drugbatchnumb": "PY07080",
+            "drugauthorizationnumb": "206775",
+            "drugstructuredosagenumb": "820",
+            "drugstructuredosageunit": "003",
+            "drugadministrationroute": "042",
+            "drugindication": "ENDOMETRIAL CANCER",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "CARBOPLATIN"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "NEFOPAM",
+            "drugstructuredosagenumb": "4",
+            "drugstructuredosageunit": "032",
+            "drugdosagetext": "4 AMPOULES / DAY",
+            "drugadministrationroute": "048",
+            "drugindication": "ANALGESIC THERAPY",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201123",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "NEFOPAM"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PACLITAXEL KABI",
+            "drugstructuredosagenumb": "348",
+            "drugstructuredosageunit": "003",
+            "drugadministrationroute": "042",
+            "drugindication": "ENDOMETRIAL CANCER",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "PACLITAXEL"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OZEMPIC",
+            "drugstructuredosagenumb": "25",
+            "drugstructuredosageunit": "003",
+            "drugadministrationroute": "048",
+            "drugindication": "CONSTIPATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201123",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "OZEMPIC"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-1704",
+                "0169-1715",
+                "0169-1709",
+                "0169-4303",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20201127"
+        }
+      }
+    },
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "18692305",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20210419",
+      "reporttype": "1",
+      "serious": "2",
+      "receivedateformat": "102",
+      "receivedate": "20210103",
+      "receiptdateformat": "102",
+      "receiptdate": "20210103",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-AMGEN-USA-20190804414",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "AMGEN",
+        "duplicatenumb": "US-AMGEN-USA-20190804414"
+      },
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "69",
+        "patientonsetageunit": "801",
+        "patientagegroup": "6",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Nausea",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Arthralgia",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Back pain",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Pain in extremity",
+            "reactionoutcome": "3"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "OZEMPIC",
+            "drugdosagetext": "UNK",
+            "drugadministrationroute": "065",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "OZEMPIC"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-1704",
+                "0169-1715",
+                "0169-1709",
+                "0169-4303",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "ASPIRIN [ACETYLSALICYLIC ACID]",
+            "drugstructuredosagenumb": "31",
+            "drugstructuredosageunit": "003",
+            "drugdosagetext": "31 MILLIGRAM",
+            "drugadministrationroute": "065",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "ASPIRIN"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OTEZLA",
+            "drugbatchnumb": "F2467A",
+            "drugauthorizationnumb": "761028",
+            "drugstructuredosagenumb": "30",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "2",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "30 MILLIGRAM, BID",
+            "drugdosageform": "TABLET",
+            "drugadministrationroute": "048",
+            "drugindication": "PSORIASIS",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20180924",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "APREMILAST"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA205437",
+                "NDA210745"
+              ],
+              "brand_name": [
+                "OTEZLA"
+              ],
+              "generic_name": [
+                "APREMILAST"
+              ],
+              "manufacturer_name": [
+                "Amgen, Inc"
+              ],
+              "product_ndc": [
+                "55513-137",
+                "55513-369",
+                "55513-485",
+                "55513-497",
+                "55513-508",
+                "55513-996",
+                "55513-519",
+                "55513-516"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "APREMILAST"
+              ],
+              "rxcui": [
+                "1492732",
+                "1492738",
+                "1492740",
+                "1492742",
+                "1492744",
+                "1492746",
+                "1492747",
+                "1492748",
+                "1605454",
+                "1605455",
+                "2682429",
+                "2682430",
+                "2682431",
+                "2682432",
+                "2723448",
+                "2723452",
+                "2724366",
+                "2724367"
+              ],
+              "spl_id": [
+                "8d1d49ca-6dc1-4580-b2d5-f69ccb4f1c8e"
+              ],
+              "spl_set_id": [
+                "f6b1f516-4972-4d82-bced-113e47b41cc5"
+              ],
+              "package_ndc": [
+                "55513-137-60",
+                "55513-137-95",
+                "55513-369-55",
+                "55513-485-95",
+                "55513-485-96",
+                "55513-497-60",
+                "55513-508-55",
+                "55513-518-04",
+                "55513-497-51",
+                "55513-996-96",
+                "55513-996-95",
+                "55513-497-23",
+                "55513-519-30",
+                "55513-516-41",
+                "55513-517-04",
+                "55513-523-04",
+                "55513-521-19",
+                "55513-522-14"
+              ],
+              "nui": [
+                "N0000182961",
+                "N0000182960"
+              ],
+              "pharm_class_epc": [
+                "Phosphodiesterase 4 Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Phosphodiesterase 4 Inhibitors [MoA]"
+              ],
+              "unii": [
+                "UP7QBP99PN"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "LOSARTAN POTASSIUM.",
+            "drugstructuredosagenumb": "100",
+            "drugstructuredosageunit": "003",
+            "drugdosagetext": "100 MILLIGRAM",
+            "drugadministrationroute": "048",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "LOSARTAN POTASSIUM"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA217396",
+                "ANDA078243",
+                "ANDA090428",
+                "ANDA203835",
+                "ANDA090083",
+                "NDA020386",
+                "ANDA090382",
+                "ANDA203030",
+                "ANDA215959",
+                "NDA218772",
+                "ANDA090544",
+                "ANDA078232",
+                "ANDA202230",
+                "ANDA091497",
+                "ANDA201170"
+              ],
+              "brand_name": [
+                "LOSARTAN POTASSIUM",
+                "COZAAR",
+                "LOSARTAN POTASSIUM 25 MG",
+                "LOSARTAN POTASSIUM 50 MG",
+                "LOSARTAN POTASSIUM 100 MG",
+                "ARBLI",
+                "LOSARTAN POTASSIUM TABLETS, 25 MG",
+                "LOSARTAN POTASSIUM TABLETS, 50 MG",
+                "LOSARTAN POTASSIUM TABLETS, 100 MG"
+              ],
+              "generic_name": [
+                "LOSARTAN POTASSIUM",
+                "LOSARTAN"
+              ],
+              "manufacturer_name": [
+                "Novadoz Pharmaceuticals LLC",
+                "Quallent Pharmaceuticals Health LLC",
+                "Alembic Pharmaceuticals Limited",
+                "Camber Pharmaceuticals, Inc.",
+                "Zydus Lifesciences Limited",
+                "NorthStar RxLLC",
+                "Aurobindo Pharma Limited",
+                "Organon LLC",
+                "Strides Pharma Science Limited",
+                "Unichem Pharmaceuticals (USA), Inc.",
+                "Granules Pharmaceuticals Inc.",
+                "Scienture LLC",
+                "Zydus Pharmaceuticals USA Inc.",
+                "Alembic Pharmaceuticals Inc.",
+                "AiPing Pharmaceutical, Inc.",
+                "Lupin Pharmaceuticals, Inc.",
+                "XLCare Pharmaceuticals, Inc.",
+                "Macleods Pharmaceuticals Limited",
+                "Granules India Ltd",
+                "Solco Healthcare US, LLC",
+                "Jubilant Cadista Pharmaceuticals Inc."
+              ],
+              "product_ndc": [
+                "72205-141",
+                "72205-142",
+                "72205-143",
+                "82009-042",
+                "82009-043",
+                "82009-044",
+                "46708-445",
+                "46708-446",
+                "46708-447",
+                "31722-700",
+                "31722-701",
+                "31722-702",
+                "65841-729",
+                "65841-730",
+                "65841-731",
+                "72603-340",
+                "72603-341",
+                "72603-342",
+                "65862-201",
+                "65862-202",
+                "65862-203",
+                "78206-121",
+                "78206-122",
+                "78206-123",
+                "64380-933",
+                "64380-934",
+                "64380-935",
+                "29300-144",
+                "29300-145",
+                "29300-146",
+                "70010-741",
+                "70010-742",
+                "70010-743",
+                "83245-053",
+                "68382-135",
+                "68382-136",
+                "68382-137",
+                "62332-027",
+                "62332-028",
+                "62332-029",
+                "11788-100",
+                "11788-101",
+                "11788-102",
+                "68180-210",
+                "68180-211",
+                "68180-212",
+                "68180-376",
+                "68180-377",
+                "68180-378",
+                "68180-307",
+                "68180-308",
+                "68180-309",
+                "72865-141",
+                "72865-142",
+                "72865-143",
+                "33342-044",
+                "33342-045",
+                "33342-046",
+                "62207-741",
+                "62207-742",
+                "62207-743",
+                "43547-360",
+                "43547-361",
+                "43547-362",
+                "59746-333",
+                "59746-334",
+                "59746-335"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "LOSARTAN POTASSIUM"
+              ],
+              "rxcui": [
+                "979480",
+                "979485",
+                "979492",
+                "979482",
+                "979487",
+                "979494",
+                "2709039",
+                "2709046"
+              ],
+              "spl_id": [
+                "73dd87db-76ba-4be6-9b10-2482ef87a785",
+                "55d92567-c635-4877-91cb-dd142c71c4fb",
+                "cedeb352-a540-4778-84e6-304f898fe17f",
+                "40b34aeb-20b5-4200-e063-6394a90a96e9",
+                "36fa833c-716f-4b69-9326-3c54753240dc",
+                "40ccc1d7-14c6-e682-e063-6394a90a1d37",
+                "1942e030-0f36-4f65-9f60-4898439afc61",
+                "998b309b-7dde-4d62-b902-010dd83108fe",
+                "de8fc110-fa21-4904-8309-fd3c28dfff44",
+                "271ec7b0-a9c0-462e-ae08-df677db65c1d",
+                "5d4f14d8-c2fc-8ec2-e063-6294a90af618",
+                "0d6183d3-e8e3-416e-a359-9348c61ac736",
+                "cfd7f3a9-7719-43af-b0b4-f655824cb19b",
+                "a12a7eb0-196c-4ddc-ba64-2909f65b6f19",
+                "0768a3af-f3b0-406b-bedb-c4c4bf11d1d4",
+                "eacc8fde-11ea-4ea7-bb84-85477311cc6d",
+                "f26f9307-2adc-692c-e053-2995a90a83a3",
+                "81824d1f-61f4-457c-8723-cd43d5429029",
+                "5d3e8077-9505-b597-e063-6294a90ad11d",
+                "098aef71-90f1-40ee-b574-03dcbbad51a4",
+                "cfcfa1c5-48d3-4370-aa10-e1d054c1844f"
+              ],
+              "spl_set_id": [
+                "5edb843a-66ed-4950-9ed0-393e6a5d7c99",
+                "1a9e1ffd-edf1-4e35-a7f5-ca351c507d7f",
+                "eeb77c84-38d3-432d-914a-54b312b374bd",
+                "cafd54e8-42a8-474c-8ea8-49ec74c2b0d3",
+                "9ccd6823-e813-472c-99cd-c6ef25e74bed",
+                "394398e1-119e-4943-b414-27261f5d4842",
+                "31366b4b-dfd6-4fda-babe-2cb3d2c14a2b",
+                "9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+                "a8817f22-8478-49b9-8354-ab27ca222c6b",
+                "92691768-b5e6-4527-98dc-d86c58f6f13e",
+                "ca012edc-923d-4ada-a261-db82b71b3c4f",
+                "afd2d1ba-e7af-4e4e-8b7e-a9f72612fc97",
+                "3233c707-70b6-4c29-8210-913eeb2a38ed",
+                "1dadbe02-289c-4312-9e65-40f3314dcc31",
+                "1ae817aa-5221-4387-a457-306785140741",
+                "e5886220-43b7-46e1-9034-5242ba245bd1",
+                "20421665-0401-4f6e-9e1d-232c654efb0f",
+                "85d69d02-c5ef-467e-94aa-903100218795",
+                "f9953f51-f30a-952d-e053-6394a90abf5f",
+                "fa0cf2c2-6238-4edd-94e2-b670b98a0da4",
+                "1bf520a2-a50e-a6ae-0fdf-9be4e69729c0"
+              ],
+              "package_ndc": [
+                "72205-141-90",
+                "72205-141-99",
+                "72205-142-30",
+                "72205-142-90",
+                "72205-142-99",
+                "72205-143-30",
+                "72205-143-90",
+                "72205-143-99",
+                "82009-042-10",
+                "82009-043-10",
+                "82009-044-10",
+                "46708-445-30",
+                "46708-445-90",
+                "46708-445-91",
+                "46708-445-31",
+                "46708-446-30",
+                "46708-446-90",
+                "46708-446-91",
+                "46708-446-31",
+                "46708-447-30",
+                "46708-447-90",
+                "46708-447-91",
+                "46708-447-31",
+                "31722-700-30",
+                "31722-700-60",
+                "31722-700-90",
+                "31722-700-05",
+                "31722-700-10",
+                "31722-701-30",
+                "31722-701-60",
+                "31722-701-90",
+                "31722-701-05",
+                "31722-701-10",
+                "31722-702-30",
+                "31722-702-60",
+                "31722-702-90",
+                "31722-702-05",
+                "31722-702-10",
+                "65841-729-16",
+                "65841-729-01",
+                "65841-729-10",
+                "65841-729-24",
+                "65841-729-06",
+                "65841-730-06",
+                "65841-730-16",
+                "65841-730-01",
+                "65841-730-10",
+                "65841-730-24",
+                "65841-731-06",
+                "65841-731-16",
+                "65841-731-01",
+                "65841-731-10",
+                "65841-731-30",
+                "65841-731-77",
+                "72603-340-01",
+                "72603-340-02",
+                "72603-341-01",
+                "72603-341-02",
+                "72603-342-01",
+                "72603-342-02",
+                "65862-201-30",
+                "65862-201-90",
+                "65862-201-05",
+                "65862-201-99",
+                "65862-202-30",
+                "65862-202-90",
+                "65862-202-99",
+                "65862-203-30",
+                "65862-203-90",
+                "65862-203-99",
+                "78206-121-01",
+                "78206-122-01",
+                "78206-122-02",
+                "78206-123-01",
+                "78206-123-02",
+                "64380-933-04",
+                "64380-933-05",
+                "64380-933-08",
+                "64380-934-04",
+                "64380-934-05",
+                "64380-934-08",
+                "64380-935-04",
+                "64380-935-05",
+                "64380-935-08",
+                "29300-144-13",
+                "29300-144-19",
+                "29300-144-01",
+                "29300-144-10",
+                "29300-145-13",
+                "29300-145-19",
+                "29300-145-01",
+                "29300-145-10",
+                "29300-146-13",
+                "29300-146-19",
+                "29300-146-01",
+                "29300-146-10",
+                "70010-741-03",
+                "70010-741-09",
+                "70010-741-10",
+                "70010-742-03",
+                "70010-742-09",
+                "70010-742-10",
+                "70010-743-03",
+                "70010-743-09",
+                "70010-743-10",
+                "83245-053-06",
+                "68382-135-16",
+                "68382-135-01",
+                "68382-135-10",
+                "68382-135-24",
+                "68382-135-06",
+                "68382-136-06",
+                "68382-136-16",
+                "68382-136-01",
+                "68382-136-10",
+                "68382-136-24",
+                "68382-137-06",
+                "68382-137-16",
+                "68382-137-01",
+                "68382-137-10",
+                "68382-137-30",
+                "68382-137-77",
+                "62332-027-30",
+                "62332-027-90",
+                "62332-027-91",
+                "62332-027-31",
+                "62332-028-30",
+                "62332-028-90",
+                "62332-028-91",
+                "62332-028-31",
+                "62332-029-30",
+                "62332-029-90",
+                "62332-029-91",
+                "62332-029-31",
+                "11788-100-30",
+                "11788-100-90",
+                "11788-100-10",
+                "11788-101-30",
+                "11788-101-90",
+                "11788-101-10",
+                "11788-102-30",
+                "11788-102-90",
+                "11788-102-10",
+                "68180-210-09",
+                "68180-210-03",
+                "68180-210-01",
+                "68180-210-06",
+                "68180-211-06",
+                "68180-211-09",
+                "68180-211-03",
+                "68180-211-01",
+                "68180-212-06",
+                "68180-212-03",
+                "68180-212-09",
+                "68180-212-01",
+                "68180-376-03",
+                "68180-376-06",
+                "68180-376-01",
+                "68180-376-09",
+                "68180-377-03",
+                "68180-377-01",
+                "68180-377-09",
+                "68180-377-06",
+                "68180-378-09",
+                "68180-378-03",
+                "68180-378-06",
+                "68180-378-01",
+                "68180-307-01",
+                "68180-307-02",
+                "68180-307-09",
+                "68180-307-06",
+                "68180-308-06",
+                "68180-308-09",
+                "68180-308-02",
+                "68180-308-01",
+                "68180-309-06",
+                "68180-309-09",
+                "68180-309-02",
+                "68180-309-01",
+                "72865-141-30",
+                "72865-141-90",
+                "72865-141-10",
+                "72865-142-30",
+                "72865-142-90",
+                "72865-142-10",
+                "72865-143-30",
+                "72865-143-90",
+                "72865-143-10",
+                "33342-044-10",
+                "33342-044-12",
+                "33342-044-07",
+                "33342-044-44",
+                "33342-045-10",
+                "33342-045-12",
+                "33342-045-07",
+                "33342-045-44",
+                "33342-046-10",
+                "33342-046-12",
+                "33342-046-07",
+                "33342-046-44",
+                "62207-741-54",
+                "62207-741-49",
+                "62207-742-54",
+                "62207-742-49",
+                "62207-743-54",
+                "62207-743-49",
+                "43547-360-09",
+                "43547-360-50",
+                "43547-360-11",
+                "43547-361-03",
+                "43547-361-09",
+                "43547-361-50",
+                "43547-361-11",
+                "43547-362-03",
+                "43547-362-09",
+                "43547-362-50",
+                "43547-362-11",
+                "59746-333-30",
+                "59746-333-90",
+                "59746-333-01",
+                "59746-333-10",
+                "59746-334-30",
+                "59746-334-90",
+                "59746-334-01",
+                "59746-334-10",
+                "59746-335-30",
+                "59746-335-90",
+                "59746-335-01",
+                "59746-335-10"
+              ],
+              "unii": [
+                "3ST302B24A"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "HYDROCHLOROTHIAZIDE WITH TRIAMTERENE",
+            "drugdosagetext": "3 UNK",
+            "drugadministrationroute": "048",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "HYDROCHLOROTHIAZIDE\\TRIAMTERENE"
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "ATORVASTATIN",
+            "drugstructuredosagenumb": "20",
+            "drugstructuredosageunit": "003",
+            "drugdosagetext": "20 MILLIGRAM",
+            "drugadministrationroute": "048",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "ATORVASTATIN"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OTEZLA",
+            "drugauthorizationnumb": "761028",
+            "drugstructuredosagenumb": "30",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "2",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "30 MILLIGRAM, BID",
+            "drugdosageform": "TABLET",
+            "drugadministrationroute": "048",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "APREMILAST"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA205437",
+                "NDA210745"
+              ],
+              "brand_name": [
+                "OTEZLA"
+              ],
+              "generic_name": [
+                "APREMILAST"
+              ],
+              "manufacturer_name": [
+                "Amgen, Inc"
+              ],
+              "product_ndc": [
+                "55513-137",
+                "55513-369",
+                "55513-485",
+                "55513-497",
+                "55513-508",
+                "55513-996",
+                "55513-519",
+                "55513-516"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "APREMILAST"
+              ],
+              "rxcui": [
+                "1492732",
+                "1492738",
+                "1492740",
+                "1492742",
+                "1492744",
+                "1492746",
+                "1492747",
+                "1492748",
+                "1605454",
+                "1605455",
+                "2682429",
+                "2682430",
+                "2682431",
+                "2682432",
+                "2723448",
+                "2723452",
+                "2724366",
+                "2724367"
+              ],
+              "spl_id": [
+                "8d1d49ca-6dc1-4580-b2d5-f69ccb4f1c8e"
+              ],
+              "spl_set_id": [
+                "f6b1f516-4972-4d82-bced-113e47b41cc5"
+              ],
+              "package_ndc": [
+                "55513-137-60",
+                "55513-137-95",
+                "55513-369-55",
+                "55513-485-95",
+                "55513-485-96",
+                "55513-497-60",
+                "55513-508-55",
+                "55513-518-04",
+                "55513-497-51",
+                "55513-996-96",
+                "55513-996-95",
+                "55513-497-23",
+                "55513-519-30",
+                "55513-516-41",
+                "55513-517-04",
+                "55513-523-04",
+                "55513-521-19",
+                "55513-522-14"
+              ],
+              "nui": [
+                "N0000182961",
+                "N0000182960"
+              ],
+              "pharm_class_epc": [
+                "Phosphodiesterase 4 Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Phosphodiesterase 4 Inhibitors [MoA]"
+              ],
+              "unii": [
+                "UP7QBP99PN"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "METOPROLOL.",
+            "drugstructuredosagenumb": "50",
+            "drugstructuredosageunit": "003",
+            "drugdosagetext": "50 MILLIGRAM",
+            "drugadministrationroute": "048",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "METOPROLOL"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA078950",
+                "ANDA091045",
+                "ANDA202871",
+                "ANDA090317"
+              ],
+              "brand_name": [
+                "METOPROLOL",
+                "METOPROLOL TARTRATE"
+              ],
+              "generic_name": [
+                "METOPROLOL TARTRATE",
+                "METOPROLOL",
+                "METOPROLOL TARTRATE INJECTION"
+              ],
+              "manufacturer_name": [
+                "Baxter Healthcare Corporation",
+                "Fresenius Kabi USA, LLC",
+                "Alembic Pharmaceuticals Inc.",
+                "Oneosource Specialty Pharma Limited",
+                "Alembic Pharmaceuticals Limited"
+              ],
+              "product_ndc": [
+                "36000-033",
+                "63323-660",
+                "62332-112",
+                "62332-113",
+                "62332-114",
+                "65219-665",
+                "83270-177",
+                "46708-290",
+                "46708-291",
+                "46708-292"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS",
+                "ORAL"
+              ],
+              "substance_name": [
+                "METOPROLOL TARTRATE"
+              ],
+              "rxcui": [
+                "866508",
+                "866511",
+                "866514",
+                "866924"
+              ],
+              "spl_id": [
+                "5cb18992-0d00-4b1f-b2a5-5ac74b679ed7",
+                "4066607a-15cb-42ac-999e-5254907dda5a",
+                "c7738f42-299e-4bea-af50-778e069352f0",
+                "ccb1a15e-c943-4042-ae46-550bdabfc96b",
+                "571d8a14-0118-d00c-e063-6394a90a2769",
+                "f31d2aef-f902-4984-803c-5bdb015e9253"
+              ],
+              "spl_set_id": [
+                "09566368-f91d-43a3-b683-30c844fb125a",
+                "be1c686e-37a5-4a53-945b-68a6ead35134",
+                "24837d82-0f3f-4482-9af0-31e5f675c30f",
+                "ccb1a15e-c943-4042-ae46-550bdabfc96b",
+                "05946833-9d66-4832-a0d8-b91b1ff01b8b",
+                "cb76a73f-549a-4170-b96a-f93ed7e09464"
+              ],
+              "package_ndc": [
+                "36000-033-10",
+                "63323-660-01",
+                "63323-660-05",
+                "62332-112-30",
+                "62332-112-31",
+                "62332-112-91",
+                "62332-113-30",
+                "62332-113-31",
+                "62332-113-91",
+                "62332-114-30",
+                "62332-114-31",
+                "62332-114-91",
+                "65219-665-01",
+                "65219-665-05",
+                "83270-177-01",
+                "83270-177-10",
+                "46708-290-30",
+                "46708-290-31",
+                "46708-290-91",
+                "46708-290-10",
+                "46708-290-71",
+                "46708-291-30",
+                "46708-291-31",
+                "46708-291-91",
+                "46708-291-10",
+                "46708-292-30",
+                "46708-292-31",
+                "46708-292-91",
+                "46708-292-10"
+              ],
+              "unii": [
+                "W5S57Y3A5L"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "NOVOLOG",
+            "drugstructuredosagenumb": "100",
+            "drugstructuredosageunit": "012",
+            "drugdosagetext": "100 MILLILITER",
+            "drugadministrationroute": "065",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "INSULIN ASPART"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA020986"
+              ],
+              "brand_name": [
+                "NOVOLOG"
+              ],
+              "generic_name": [
+                "INSULIN ASPART"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk"
+              ],
+              "product_ndc": [
+                "0169-2100",
+                "0169-7501",
+                "0169-3303",
+                "0169-6339",
+                "0169-6338",
+                "0169-2001",
+                "0169-2101"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS",
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "INSULIN ASPART"
+              ],
+              "rxcui": [
+                "311040",
+                "351926",
+                "1653196",
+                "1653198",
+                "1653202",
+                "1653204"
+              ],
+              "spl_id": [
+                "de82c22d-ea25-44ef-8bcd-c3cda9e84e59"
+              ],
+              "spl_set_id": [
+                "3a1e73a2-3009-40d0-876c-b4cb2be56fc5"
+              ],
+              "package_ndc": [
+                "0169-7501-11",
+                "0169-7501-90",
+                "0169-3303-12",
+                "0169-3303-91",
+                "0169-3303-90",
+                "0169-6339-10",
+                "0169-6339-90",
+                "0169-6339-97",
+                "0169-6339-98",
+                "0169-6338-10",
+                "0169-6338-90",
+                "0169-6338-97",
+                "0169-2001-90",
+                "0169-2100-11",
+                "0169-2101-12",
+                "0169-2101-25"
+              ],
+              "nui": [
+                "M0011417",
+                "N0000175453"
+              ],
+              "pharm_class_cs": [
+                "Insulin [CS]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]"
+              ],
+              "unii": [
+                "D933668QVX",
+                "059QF0KO0R"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "BASAGLAR",
+            "drugdosagetext": "100 UNIT",
+            "drugadministrationroute": "065",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "activesubstance": {
+              "activesubstancename": "INSULIN GLARGINE"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA205692"
+              ],
+              "brand_name": [
+                "BASAGLAR KWIKPEN"
+              ],
+              "generic_name": [
+                "INSULIN GLARGINE"
+              ],
+              "manufacturer_name": [
+                "Eli Lilly and Company"
+              ],
+              "product_ndc": [
+                "0002-7715",
+                "0002-8214"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "INSULIN GLARGINE"
+              ],
+              "rxcui": [
+                "847230",
+                "1736863",
+                "2268064",
+                "2268065"
+              ],
+              "spl_id": [
+                "32977bea-c837-4acc-b469-03a2fc765787"
+              ],
+              "spl_set_id": [
+                "0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae"
+              ],
+              "package_ndc": [
+                "0002-7715-01",
+                "0002-7715-59",
+                "0002-7715-63",
+                "0002-8214-01",
+                "0002-8214-05"
+              ],
+              "nui": [
+                "M0011417",
+                "N0000175453"
+              ],
+              "pharm_class_cs": [
+                "Insulin [CS]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]"
+              ],
+              "unii": [
+                "2ZM8CX04RZ"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

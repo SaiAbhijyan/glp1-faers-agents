@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28"
+  },
+  "results": [
+    {
+      "term": "NAUSEA",
+      "count": 1179
+    },
+    {
+      "term": "VOMITING",
+      "count": 830
+    },
+    {
+      "term": "DIARRHOEA",
+      "count": 726
+    },
+    {
+      "term": "OFF LABEL USE",
+      "count": 601
+    },
+    {
+      "term": "BLOOD GLUCOSE INCREASED",
+      "count": 498
+    },
+    {
+      "term": "CONSTIPATION",
+      "count": 432
+    },
+    {
+      "term": "DRUG INEFFECTIVE",
+      "count": 399
+    },
+    {
+      "term": "DYSPNOEA",
+      "count": 392
+    },
+    {
+      "term": "FATIGUE",
+      "count": 391
+    },
+    {
+      "term": "DECREASED APPETITE",
+      "count": 386
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 48996
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "18691592",
+      "primarysourcecountry": "FR",
+      "occurcountry": "FR",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20210419",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnesslifethreatening": "1",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20210101",
+      "receiptdateformat": "102",
+      "receiptdate": "20210101",
+      "fulfillexpeditecriteria": "1",
+      "authoritynumb": "FR-AFSSAPS-AM20201392",
+      "companynumb": "FR-GLAXOSMITHKLINE-FR2020256755",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "GLAXOSMITHKLINE",
+        "duplicatenumb": "FR-GLAXOSMITHKLINE-FR2020256755"
+      },
+      "primarysource": {
+        "reportercountry": "FR",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "39",
+        "patientonsetageunit": "801",
+        "patientweight": "86",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Syncope",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Circulatory collapse",
+            "reactionoutcome": "1"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PACLITAXEL KABI",
+            "drugstructuredosagenumb": "348",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "348 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "ENDOMETRIAL CANCER",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "PACLITAXEL"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OZEMPIC",
+            "drugstructuredosagenumb": "25",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugcumulativedosagenumb": "100",
+            "drugcumulativedosageunit": "003",
+            "drugdosagetext": "25 MG, QD",
+            "drugadministrationroute": "048",
+            "drugindication": "CONSTIPATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201123",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "OZEMPIC"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-1704",
+                "0169-1715",
+                "0169-1709",
+                "0169-4303",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "POLARAMINE",
+            "drugstructuredosagenumb": "5",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "5 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "DEXCHLORPHENIRAMINE MALEATE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "NEFOPAM HYDROCHLORIDE",
+            "drugstructuredosagenumb": "4",
+            "drugstructuredosageunit": "032",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugcumulativedosagenumb": "16",
+            "drugcumulativedosageunit": "032",
+            "drugdosagetext": "4 DF, QD (4 AMPOULES / DAY)",
+            "drugadministrationroute": "048",
+            "drugindication": "ANALGESIC THERAPY",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201123",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "NEFOPAM HYDROCHLORIDE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "CARBOPLATINE",
+            "drugbatchnumb": "PY07080",
+            "drugstructuredosagenumb": "820",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "820 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "ENDOMETRIAL CANCER",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "CARBOPLATIN"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "ONDANSETRON ACCORD",
+            "drugstructuredosagenumb": "8",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "8 MG, QD",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "ONDANSETRON"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "AZANTAC",
+            "drugauthorizationnumb": "018703",
+            "drugstructuredosagenumb": "50",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "50 MG, QD",
+            "drugdosageform": "SOLUTION FOR INJECTION",
+            "drugadministrationroute": "042",
+            "drugindication": "PREMEDICATION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20201127",
+            "drugenddateformat": "102",
+            "drugenddate": "20201127",
+            "actiondrug": "6",
+            "activesubstance": {
+              "activesubstancename": "RANITIDINE HYDROCHLORIDE"
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20201127"
+        }
+      }
+    }
+  ]
+}

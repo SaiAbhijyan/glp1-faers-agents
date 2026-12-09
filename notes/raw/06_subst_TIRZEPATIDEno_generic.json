@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 104633
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "20993678",
+      "primarysourcecountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20220721",
+      "reporttype": "1",
+      "serious": "2",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "2",
+      "receivedate": "20220621",
+      "receiptdate": "20220621",
+      "fulfillexpeditecriteria": "3",
+      "authoritynumb": "FDA-CDER-CTU-2022-48911",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "2"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "25.0",
+            "reactionmeddrapt": "Product name confusion"
+          },
+          {
+            "reactionmeddraversionpt": "25.0",
+            "reactionmeddrapt": "Product name confusion"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "MOUNJARO",
+            "drugdosageform": "Injection",
+            "drugadministrationroute": "058",
+            "activesubstance": {
+              "activesubstancename": "TIRZEPATIDE"
+            },
+            "openfda": {}
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "TERIPARATIDE ACETATE",
+            "drugdosageform": "Injection",
+            "drugadministrationroute": "058",
+            "activesubstance": {
+              "activesubstancename": "TERIPARATIDE ACETATE"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

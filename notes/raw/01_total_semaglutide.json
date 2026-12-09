@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 54721
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "18691088",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20210419",
+      "reporttype": "1",
+      "serious": "2",
+      "receivedateformat": "102",
+      "receivedate": "20210101",
+      "receiptdateformat": "102",
+      "receiptdate": "20210101",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-ASTRAZENECA-2020SF62918",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "ASTRAZENECA",
+        "duplicatenumb": "US-ASTRAZENECA-2020SF62918"
+      },
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "19708",
+        "patientonsetageunit": "804",
+        "patientsex": "1",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Diabetes mellitus inadequate control",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Dizziness",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Polydipsia",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Blood glucose increased",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Polyuria",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Malaise",
+            "reactionoutcome": "3"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "FARXIGA",
+            "drugbatchnumb": "MJ5124",
+            "drugauthorizationnumb": "202293",
+            "drugstructuredosagenumb": "10",
+            "drugstructuredosageunit": "003",
+            "drugdosagetext": "10.0MG UNKNOWN",
+            "drugdosageform": "TABLET",
+            "drugadministrationroute": "048",
+            "drugindication": "DIABETES MELLITUS",
+            "drugstartdateformat": "610",
+            "drugstartdate": "202011",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "DAPAGLIFLOZIN PROPANEDIOL"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA202293"
+              ],
+              "brand_name": [
+                "FARXIGA"
+              ],
+              "generic_name": [
+                "DAPAGLIFLOZIN"
+              ],
+              "manufacturer_name": [
+                "AstraZeneca Pharmaceuticals LP"
+              ],
+              "product_ndc": [
+                "0310-6205",
+                "0310-6210"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "DAPAGLIFLOZIN PROPANEDIOL"
+              ],
+              "rxcui": [
+                "1486977",
+                "1486981",
+                "1488569",
+                "1488574"
+              ],
+              "spl_id": [
+                "6ae68943-041a-4236-8f49-fb8f0edc38cf"
+              ],
+              "spl_set_id": [
+                "72ad22ae-efe6-4cd6-a302-98aaee423d69"
+              ],
+              "package_ndc": [
+                "0310-6205-30",
+                "0310-6205-95",
+                "0310-6205-90",
+                "0310-6210-30",
+                "0310-6210-95",
+                "0310-6210-39",
+                "0310-6210-90"
+              ],
+              "unii": [
+                "887K2391VH"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "RYBELSUS",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "RYBELSUS"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-4303",
+                "0169-1715",
+                "0169-1704",
+                "0169-1709",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20201126"
+        }
+      }
+    }
+  ]
+}

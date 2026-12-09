@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28"
+  },
+  "results": [
+    {
+      "term": "OZEMPIC",
+      "count": 48996
+    },
+    {
+      "term": "WEGOVY",
+      "count": 12715
+    },
+    {
+      "term": "METFORMIN",
+      "count": 6103
+    },
+    {
+      "term": "RYBELSUS",
+      "count": 6031
+    },
+    {
+      "term": "ATORVASTATIN",
+      "count": 3120
+    },
+    {
+      "term": "ASPIRIN",
+      "count": 2839
+    },
+    {
+      "term": "JARDIANCE",
+      "count": 2610
+    },
+    {
+      "term": "GABAPENTIN",
+      "count": 2252
+    },
+    {
+      "term": "OMEPRAZOLE",
+      "count": 2170
+    },
+    {
+      "term": "LISINOPRIL",
+      "count": 1870
+    },
+    {
+      "term": "METFORMIN HYDROCHLORIDE",
+      "count": 1738
+    },
+    {
+      "term": "ROSUVASTATIN",
+      "count": 1707
+    },
+    {
+      "term": "DUPIXENT",
+      "count": 1694
+    },
+    {
+      "term": "VITAMIN D3",
+      "count": 1693
+    },
+    {
+      "term": "TRULICITY",
+      "count": 1595
+    },
+    {
+      "term": "AMLODIPINE",
+      "count": 1563
+    },
+    {
+      "term": "LEVOTHYROXINE",
+      "count": 1542
+    },
+    {
+      "term": "TRESIBA",
+      "count": 1473
+    },
+    {
+      "term": "PANTOPRAZOLE",
+      "count": 1454
+    },
+    {
+      "term": "MOUNJARO",
+      "count": 1367
+    },
+    {
+      "term": "PREDNISONE",
+      "count": 1275
+    },
+    {
+      "term": "FUROSEMIDE",
+      "count": 1270
+    },
+    {
+      "term": "LOSARTAN",
+      "count": 1264
+    },
+    {
+      "term": "LANTUS",
+      "count": 1179
+    },
+    {
+      "term": "ALBUTEROL SULFATE",
+      "count": 1152
+    },
+    {
+      "term": "NOVOLOG",
+      "count": 1106
+    },
+    {
+      "term": "METOPROLOL",
+      "count": 1089
+    },
+    {
+      "term": "HUMALOG",
+      "count": 1074
+    },
+    {
+      "term": "HYDROCHLOROTHIAZIDE",
+      "count": 1005
+    },
+    {
+      "term": "SPIRONOLACTONE",
+      "count": 992
+    },
+    {
+      "term": "ELIQUIS",
+      "count": 965
+    },
+    {
+      "term": "FARXIGA",
+      "count": 892
+    },
+    {
+      "term": "ACETAMINOPHEN",
+      "count": 880
+    },
+    {
+      "term": "VITAMINS",
+      "count": 878
+    },
+    {
+      "term": "TYLENOL",
+      "count": 850
+    },
+    {
+      "term": "GLIPIZIDE",
+      "count": 825
+    },
+    {
+      "term": "ALLOPURINOL",
+      "count": 823
+    },
+    {
+      "term": "VITAMIN B12",
+      "count": 823
+    },
+    {
+      "term": "ATORVASTATIN CALCIUM",
+      "count": 799
+    },
+    {
+      "term": "FAMOTIDINE",
+      "count": 786
+    },
+    {
+      "term": "SYNTHROID",
+      "count": 743
+    },
+    {
+      "term": "METOPROLOL SUCCINATE",
+      "count": 720
+    },
+    {
+      "term": "ALBUTEROL",
+      "count": 715
+    },
+    {
+      "term": "CARVEDILOL",
+      "count": 692
+    },
+    {
+      "term": "MAGNESIUM",
+      "count": 687
+    },
+    {
+      "term": "DAPAGLIFLOZIN",
+      "count": 670
+    },
+    {
+      "term": "FOLIC ACID",
+      "count": 664
+    },
+    {
+      "term": "IBUPROFEN",
+      "count": 664
+    },
+    {
+      "term": "GLIMEPIRIDE",
+      "count": 659
+    },
+    {
+      "term": "ONDANSETRON",
+      "count": 654
+    },
+    {
+      "term": "LOSARTAN POTASSIUM",
+      "count": 651
+    },
+    {
+      "term": "EZETIMIBE",
+      "count": 645
+    },
+    {
+      "term": "PREGABALIN",
+      "count": 645
+    },
+    {
+      "term": "INSULIN NOS",
+      "count": 641
+    },
+    {
+      "term": "MONTELUKAST",
+      "count": 636
+    },
+    {
+      "term": "DULOXETINE",
+      "count": 611
+    },
+    {
+      "term": "CRESTOR",
+      "count": 609
+    },
+    {
+      "term": "POTASSIUM CHLORIDE",
+      "count": 605
+    },
+    {
+      "term": "VITAMIN D",
+      "count": 605
+    },
+    {
+      "term": "LIPITOR",
+      "count": 595
+    },
+    {
+      "term": "AMLODIPINE BESYLATE",
+      "count": 592
+    },
+    {
+      "term": "VITAMIN C",
+      "count": 585
+    },
+    {
+      "term": "SIMVASTATIN",
+      "count": 584
+    },
+    {
+      "term": "TRAZODONE",
+      "count": 583
+    },
+    {
+      "term": "LEVOTHYROXINE SODIUM",
+      "count": 574
+    },
+    {
+      "term": "TOUJEO",
+      "count": 560
+    },
+    {
+      "term": "REPATHA",
+      "count": 535
+    },
+    {
+      "term": "MELOXICAM",
+      "count": 528
+    },
+    {
+      "term": "VITAMIN D NOS",
+      "count": 527
+    },
+    {
+      "term": "SERTRALINE",
+      "count": 520
+    },
+    {
+      "term": "PANTOPRAZOLE SODIUM",
+      "count": 519
+    },
+    {
+      "term": "CALCIUM",
+      "count": 507
+    },
+    {
+      "term": "ZYRTEC",
+      "count": 505
+    },
+    {
+      "term": "GLICLAZIDE",
+      "count": 502
+    },
+    {
+      "term": "ROSUVASTATIN CALCIUM",
+      "count": 494
+    },
+    {
+      "term": "VICTOZA",
+      "count": 492
+    },
+    {
+      "term": "LANTUS SOLOSTAR",
+      "count": 486
+    },
+    {
+      "term": "RAMIPRIL",
+      "count": 484
+    },
+    {
+      "term": "BASAGLAR",
+      "count": 475
+    },
+    {
+      "term": "CYCLOBENZAPRINE",
+      "count": 470
+    },
+    {
+      "term": "OXYGEN",
+      "count": 467
+    },
+    {
+      "term": "JANUVIA",
+      "count": 462
+    },
+    {
+      "term": "CHOLECALCIFEROL",
+      "count": 460
+    },
+    {
+      "term": "CLOPIDOGREL",
+      "count": 457
+    },
+    {
+      "term": "FENOFIBRATE",
+      "count": 456
+    },
+    {
+      "term": "LASIX",
+      "count": 456
+    },
+    {
+      "term": "FISH OIL",
+      "count": 455
+    },
+    {
+      "term": "LEVEMIR",
+      "count": 445
+    },
+    {
+      "term": "SINGULAIR",
+      "count": 444
+    },
+    {
+      "term": "TRAMADOL",
+      "count": 430
+    },
+    {
+      "term": "ALPRAZOLAM",
+      "count": 426
+    },
+    {
+      "term": "BISOPROLOL",
+      "count": 425
+    },
+    {
+      "term": "BUPROPION",
+      "count": 418
+    },
+    {
+      "term": "TAMSULOSIN",
+      "count": 417
+    },
+    {
+      "term": "HUMIRA",
+      "count": 416
+    },
+    {
+      "term": "FERROUS SULFATE",
+      "count": 414
+    },
+    {
+      "term": "MELATONIN",
+      "count": 407
+    },
+    {
+      "term": "VALSARTAN",
+      "count": 404
+    },
+    {
+      "term": "VITAMIN D2",
+      "count": 404
+    },
+    {
+      "term": "SYMBICORT",
+      "count": 402
+    }
+  ]
+}

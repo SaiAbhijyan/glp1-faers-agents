@@ -1,0 +1,5 @@
+{
+ "semaglutide": "(patient.drug.openfda.generic_name:\"semaglutide\" OR patient.drug.activesubstance.activesubstancename.exact:\"SEMAGLUTIDE\")",
+ "tirzepatide": "patient.drug.activesubstance.activesubstancename.exact:\"TIRZEPATIDE\"",
+ "liraglutide": "patient.drug.openfda.generic_name:\"liraglutide\""
+}

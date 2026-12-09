@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28"
+  },
+  "results": [
+    {
+      "term": "TIRZEPATIDE",
+      "count": 2137
+    },
+    {
+      "term": "METFORMIN",
+      "count": 142
+    },
+    {
+      "term": "ATORVASTATIN",
+      "count": 125
+    },
+    {
+      "term": "ZEPBOUND",
+      "count": 100
+    },
+    {
+      "term": "MOUNJARO",
+      "count": 89
+    },
+    {
+      "term": "ASPIRIN",
+      "count": 79
+    },
+    {
+      "term": "SEMAGLUTIDE",
+      "count": 74
+    },
+    {
+      "term": "SPIRONOLACTONE",
+      "count": 72
+    },
+    {
+      "term": "OMEPRAZOLE",
+      "count": 69
+    },
+    {
+      "term": "AMLODIPINE",
+      "count": 60
+    },
+    {
+      "term": "ACETAMINOPHEN",
+      "count": 54
+    },
+    {
+      "term": "FUROSEMIDE",
+      "count": 51
+    },
+    {
+      "term": "VITAMINS",
+      "count": 51
+    },
+    {
+      "term": "DAPAGLIFLOZIN",
+      "count": 49
+    },
+    {
+      "term": "RAMIPRIL",
+      "count": 48
+    },
+    {
+      "term": "LEVOTHYROXINE",
+      "count": 45
+    },
+    {
+      "term": "VITAMIN D3",
+      "count": 44
+    },
+    {
+      "term": "EMPAGLIFLOZIN",
+      "count": 43
+    },
+    {
+      "term": "GABAPENTIN",
+      "count": 43
+    },
+    {
+      "term": "ROSUVASTATIN",
+      "count": 43
+    },
+    {
+      "term": "LISINOPRIL",
+      "count": 41
+    },
+    {
+      "term": "SACUBITRIL\\VALSARTAN",
+      "count": 38
+    },
+    {
+      "term": "JARDIANCE",
+      "count": 35
+    },
+    {
+      "term": "BISOPROLOL",
+      "count": 34
+    },
+    {
+      "term": "LANSOPRAZOLE",
+      "count": 33
+    },
+    {
+      "term": "SERTRALINE",
+      "count": 33
+    },
+    {
+      "term": "ALBUTEROL",
+      "count": 32
+    },
+    {
+      "term": "BUPROPION",
+      "count": 32
+    },
+    {
+      "term": "HYDROCHLOROTHIAZIDE",
+      "count": 32
+    },
+    {
+      "term": "LOSARTAN",
+      "count": 31
+    },
+    {
+      "term": "EZETIMIBE",
+      "count": 30
+    },
+    {
+      "term": "FLUOXETINE",
+      "count": 30
+    },
+    {
+      "term": "VALSARTAN",
+      "count": 30
+    },
+    {
+      "term": "EPLERENONE",
+      "count": 29
+    },
+    {
+      "term": "INSULIN NOS",
+      "count": 29
+    },
+    {
+      "term": "MAGNESIUM",
+      "count": 29
+    },
+    {
+      "term": "ZYRTEC",
+      "count": 29
+    },
+    {
+      "term": "CARVEDILOL",
+      "count": 28
+    },
+    {
+      "term": "METFORMIN HYDROCHLORIDE",
+      "count": 28
+    },
+    {
+      "term": "PROPRANOLOL",
+      "count": 28
+    },
+    {
+      "term": "APIXABAN",
+      "count": 26
+    },
+    {
+      "term": "DULOXETINE",
+      "count": 26
+    },
+    {
+      "term": "INSULIN GLARGINE",
+      "count": 26
+    },
+    {
+      "term": "PREDNISONE",
+      "count": 25
+    },
+    {
+      "term": "TYLENOL",
+      "count": 25
+    },
+    {
+      "term": "VITAMIN B12",
+      "count": 25
+    },
+    {
+      "term": "ALLOPURINOL",
+      "count": 24
+    },
+    {
+      "term": "IBUPROFEN",
+      "count": 24
+    },
+    {
+      "term": "MELATONIN",
+      "count": 24
+    },
+    {
+      "term": "METOPROLOL",
+      "count": 24
+    },
+    {
+      "term": "OXYGEN",
+      "count": 24
+    },
+    {
+      "term": "TELMISARTAN",
+      "count": 24
+    },
+    {
+      "term": "ALBUTEROL SULFATE",
+      "count": 23
+    },
+    {
+      "term": "FAMOTIDINE",
+      "count": 23
+    },
+    {
+      "term": "MIRTAZAPINE",
+      "count": 23
+    },
+    {
+      "term": "PREGABALIN",
+      "count": 23
+    },
+    {
+      "term": "TORSEMIDE",
+      "count": 23
+    },
+    {
+      "term": "ALPRAZOLAM",
+      "count": 22
+    },
+    {
+      "term": "DUPIXENT",
+      "count": 22
+    },
+    {
+      "term": "LEVOTHYROXINE SODIUM",
+      "count": 22
+    },
+    {
+      "term": "METOPROLOL SUCCINATE",
+      "count": 22
+    },
+    {
+      "term": "DICLOFENAC",
+      "count": 21
+    },
+    {
+      "term": "AMOXICILLIN",
+      "count": 19
+    },
+    {
+      "term": "CHOLECALCIFEROL",
+      "count": 19
+    },
+    {
+      "term": "CITALOPRAM",
+      "count": 19
+    },
+    {
+      "term": "FOLIC ACID",
+      "count": 19
+    },
+    {
+      "term": "KETOPROFEN",
+      "count": 19
+    },
+    {
+      "term": "OPSUMIT",
+      "count": 19
+    },
+    {
+      "term": "OZEMPIC",
+      "count": 19
+    },
+    {
+      "term": "SYNTHROID",
+      "count": 19
+    },
+    {
+      "term": "VITAMIN D",
+      "count": 19
+    },
+    {
+      "term": "ATENOLOL",
+      "count": 18
+    },
+    {
+      "term": "DULAGLUTIDE",
+      "count": 18
+    },
+    {
+      "term": "LORAZEPAM",
+      "count": 18
+    },
+    {
+      "term": "REMODULIN",
+      "count": 18
+    },
+    {
+      "term": "TAMSULOSIN HYDROCHLORIDE",
+      "count": 18
+    },
+    {
+      "term": "ZOLPIDEM",
+      "count": 18
+    },
+    {
+      "term": "BUMETANIDE",
+      "count": 17
+    },
+    {
+      "term": "LIDOCAINE HYDROCHLORIDE",
+      "count": 17
+    },
+    {
+      "term": "ONDANSETRON",
+      "count": 17
+    },
+    {
+      "term": "PANTOPRAZOLE",
+      "count": 17
+    },
+    {
+      "term": "POTASSIUM CHLORIDE",
+      "count": 17
+    },
+    {
+      "term": "TADALAFIL",
+      "count": 17
+    },
+    {
+      "term": "GLICLAZIDE",
+      "count": 16
+    },
+    {
+      "term": "IRON",
+      "count": 16
+    },
+    {
+      "term": "NAPROXEN",
+      "count": 16
+    },
+    {
+      "term": "ADDERALL",
+      "count": 15
+    },
+    {
+      "term": "COCODAMOL",
+      "count": 15
+    },
+    {
+      "term": "DEPO-PROVERA",
+      "count": 15
+    },
+    {
+      "term": "ESTRADIOL",
+      "count": 15
+    },
+    {
+      "term": "FERROUS SULFATE",
+      "count": 15
+    },
+    {
+      "term": "LIDOCAINE",
+      "count": 15
+    },
+    {
+      "term": "METAMIZOLE",
+      "count": 15
+    },
+    {
+      "term": "NALTREXONE",
+      "count": 15
+    },
+    {
+      "term": "SODIUM CHLORIDE",
+      "count": 15
+    },
+    {
+      "term": "ATORVASTATIN CALCIUM",
+      "count": 14
+    },
+    {
+      "term": "ELIQUIS",
+      "count": 14
+    },
+    {
+      "term": "MINERALS\\VITAMINS",
+      "count": 14
+    },
+    {
+      "term": "PROBIOTICS NOS",
+      "count": 14
+    },
+    {
+      "term": "PROZAC",
+      "count": 14
+    }
+  ]
+}

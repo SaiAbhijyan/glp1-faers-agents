@@ -1,0 +1,786 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 833
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "18709657",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20210419",
+      "reporttype": "1",
+      "serious": "2",
+      "receivedateformat": "102",
+      "receivedate": "20210107",
+      "receiptdateformat": "102",
+      "receiptdate": "20210107",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-ELI_LILLY_AND_COMPANY-US202012009619",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "ELI LILLY AND CO",
+        "duplicatenumb": "US-ELI_LILLY_AND_COMPANY-US202012009619"
+      },
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Injection site mass",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Fat tissue decreased",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Pain in extremity",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Blood glucose decreased",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Glycosylated haemoglobin increased",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "23.1",
+            "reactionmeddrapt": "Blood glucose increased",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "METFORMIN",
+            "drugindication": "DIABETES MELLITUS",
+            "activesubstance": {
+              "activesubstancename": "METFORMIN HYDROCHLORIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA200690",
+                "ANDA209674",
+                "ANDA209313"
+              ],
+              "brand_name": [
+                "METFORMIN HYDROCHLORIDE",
+                "METFORMIN"
+              ],
+              "generic_name": [
+                "METFORMIN",
+                "METFORMIN ER 500 MG",
+                "METFORMIN ER 750 MG"
+              ],
+              "manufacturer_name": [
+                "Mylan Pharmaceuticals Inc.",
+                "Ingenus Pharmaceuticals, LLC",
+                "Granules Pharmaceuticals Inc."
+              ],
+              "product_ndc": [
+                "0378-6001",
+                "0378-6002",
+                "50742-633",
+                "50742-634",
+                "70010-491",
+                "70010-492"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "METFORMIN HYDROCHLORIDE"
+              ],
+              "rxcui": [
+                "1807894",
+                "1807917",
+                "860975",
+                "860981"
+              ],
+              "spl_id": [
+                "88a13bb5-a5b6-46be-b935-a4e2e187ea93",
+                "3a97a225-ff03-4d81-a2fe-7f66611cc4c1",
+                "537f5fd2-89a1-d029-e063-6394a90a9d0e"
+              ],
+              "spl_set_id": [
+                "7e41818c-60e9-4bcf-9586-7bb8d33d5e89",
+                "49a0b5c2-ebaf-4c4c-905f-dfd1962ac647",
+                "6d6ee6f8-9650-ff4f-e053-2991aa0acf19"
+              ],
+              "package_ndc": [
+                "0378-6002-91",
+                "0378-6001-91",
+                "50742-633-60",
+                "50742-633-90",
+                "50742-633-10",
+                "50742-634-30",
+                "50742-634-60",
+                "50742-634-10",
+                "70010-491-01",
+                "70010-491-05",
+                "70010-491-10",
+                "70010-491-18",
+                "70010-491-19",
+                "70010-491-09",
+                "70010-492-01",
+                "70010-492-05",
+                "70010-492-20",
+                "70010-492-21"
+              ],
+              "unii": [
+                "786Z46389E"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "HUMALOG",
+            "drugauthorizationnumb": "020563",
+            "drugstructuredosagenumb": "26",
+            "drugstructuredosageunit": "025",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "26 U, DAILY",
+            "drugdosageform": "INJECTION",
+            "drugadministrationroute": "058",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "drugstartdateformat": "602",
+            "drugstartdate": "2014",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "INSULIN LISPRO"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA021017",
+                "BLA020563",
+                "BLA205747",
+                "BLA021018"
+              ],
+              "brand_name": [
+                "HUMALOG MIX75/25",
+                "HUMALOG MIX75/25 KWIKPEN",
+                "HUMALOG",
+                "HUMALOG KWIKPEN",
+                "HUMALOG JUNIOR KWIKPEN",
+                "HUMALOG TEMPO PEN",
+                "HUMALOG MIX50/50 KWIKPEN"
+              ],
+              "generic_name": [
+                "INSULIN LISPRO"
+              ],
+              "manufacturer_name": [
+                "Eli Lilly and Company"
+              ],
+              "product_ndc": [
+                "0002-7511",
+                "0002-8797",
+                "0002-7510",
+                "0002-7533",
+                "0002-8799",
+                "0002-7516",
+                "0002-7714",
+                "0002-8213",
+                "0002-0800",
+                "0002-7712",
+                "0002-8798"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS",
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "INSULIN LISPRO"
+              ],
+              "rxcui": [
+                "259111",
+                "752388",
+                "847252",
+                "847254",
+                "242120",
+                "865098",
+                "1652239",
+                "1652242",
+                "1652639",
+                "1652640",
+                "1652644",
+                "1652646",
+                "1926331",
+                "1926332",
+                "2621571",
+                "2621572",
+                "847211",
+                "847213"
+              ],
+              "spl_id": [
+                "272b1d09-c7ee-4ee3-abe1-ad200cb61df8",
+                "03be5386-187a-420f-9021-55778a73eba0",
+                "bb223066-95c4-45b5-9ef4-3a6bf5a1cffd"
+              ],
+              "spl_set_id": [
+                "c73da51a-1899-45ad-b6cf-9c52c36a25dd",
+                "c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f",
+                "b34cd3ff-d0af-4852-b4ef-2a8b4a93aeae"
+              ],
+              "package_ndc": [
+                "0002-7511-01",
+                "0002-8797-01",
+                "0002-8797-59",
+                "0002-8797-61",
+                "0002-7510-01",
+                "0002-7510-17",
+                "0002-7533-01",
+                "0002-8799-01",
+                "0002-8799-59",
+                "0002-7516-01",
+                "0002-7516-59",
+                "0002-7516-99",
+                "0002-7714-01",
+                "0002-7714-59",
+                "0002-7714-61",
+                "0002-8213-01",
+                "0002-8213-05",
+                "0002-0800-01",
+                "0002-7712-01",
+                "0002-7712-27",
+                "0002-7712-61",
+                "0002-8798-01",
+                "0002-8798-59",
+                "0002-8798-99"
+              ],
+              "nui": [
+                "N0000004931",
+                "N0000175453"
+              ],
+              "pharm_class_cs": [
+                "Insulin [Chemical/Ingredient]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]"
+              ],
+              "unii": [
+                "GFX7QIS1II",
+                "059QF0KO0R"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "HUMALOG",
+            "drugauthorizationnumb": "020563",
+            "drugstructuredosagenumb": "26",
+            "drugstructuredosageunit": "025",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "26 U, DAILY",
+            "drugdosageform": "INJECTION",
+            "drugadministrationroute": "058",
+            "drugindication": "PRODUCT USED FOR UNKNOWN INDICATION",
+            "drugstartdateformat": "602",
+            "drugstartdate": "2014",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "INSULIN LISPRO"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA021017",
+                "BLA020563",
+                "BLA205747",
+                "BLA021018"
+              ],
+              "brand_name": [
+                "HUMALOG MIX75/25",
+                "HUMALOG MIX75/25 KWIKPEN",
+                "HUMALOG",
+                "HUMALOG KWIKPEN",
+                "HUMALOG JUNIOR KWIKPEN",
+                "HUMALOG TEMPO PEN",
+                "HUMALOG MIX50/50 KWIKPEN"
+              ],
+              "generic_name": [
+                "INSULIN LISPRO"
+              ],
+              "manufacturer_name": [
+                "Eli Lilly and Company"
+              ],
+              "product_ndc": [
+                "0002-7511",
+                "0002-8797",
+                "0002-7510",
+                "0002-7533",
+                "0002-8799",
+                "0002-7516",
+                "0002-7714",
+                "0002-8213",
+                "0002-0800",
+                "0002-7712",
+                "0002-8798"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS",
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "INSULIN LISPRO"
+              ],
+              "rxcui": [
+                "259111",
+                "752388",
+                "847252",
+                "847254",
+                "242120",
+                "865098",
+                "1652239",
+                "1652242",
+                "1652639",
+                "1652640",
+                "1652644",
+                "1652646",
+                "1926331",
+                "1926332",
+                "2621571",
+                "2621572",
+                "847211",
+                "847213"
+              ],
+              "spl_id": [
+                "272b1d09-c7ee-4ee3-abe1-ad200cb61df8",
+                "03be5386-187a-420f-9021-55778a73eba0",
+                "bb223066-95c4-45b5-9ef4-3a6bf5a1cffd"
+              ],
+              "spl_set_id": [
+                "c73da51a-1899-45ad-b6cf-9c52c36a25dd",
+                "c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f",
+                "b34cd3ff-d0af-4852-b4ef-2a8b4a93aeae"
+              ],
+              "package_ndc": [
+                "0002-7511-01",
+                "0002-8797-01",
+                "0002-8797-59",
+                "0002-8797-61",
+                "0002-7510-01",
+                "0002-7510-17",
+                "0002-7533-01",
+                "0002-8799-01",
+                "0002-8799-59",
+                "0002-7516-01",
+                "0002-7516-59",
+                "0002-7516-99",
+                "0002-7714-01",
+                "0002-7714-59",
+                "0002-7714-61",
+                "0002-8213-01",
+                "0002-8213-05",
+                "0002-0800-01",
+                "0002-7712-01",
+                "0002-7712-27",
+                "0002-7712-61",
+                "0002-8798-01",
+                "0002-8798-59",
+                "0002-8798-99"
+              ],
+              "nui": [
+                "N0000004931",
+                "N0000175453"
+              ],
+              "pharm_class_cs": [
+                "Insulin [Chemical/Ingredient]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]"
+              ],
+              "unii": [
+                "GFX7QIS1II",
+                "059QF0KO0R"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "HUMALOG",
+            "drugbatchnumb": "D225582C",
+            "drugauthorizationnumb": "020563",
+            "drugstructuredosagenumb": "26",
+            "drugstructuredosageunit": "025",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "26 U, DAILY",
+            "drugdosageform": "INJECTION",
+            "drugadministrationroute": "058",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "INSULIN LISPRO"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA021017",
+                "BLA020563",
+                "BLA205747",
+                "BLA021018"
+              ],
+              "brand_name": [
+                "HUMALOG MIX75/25",
+                "HUMALOG MIX75/25 KWIKPEN",
+                "HUMALOG",
+                "HUMALOG KWIKPEN",
+                "HUMALOG JUNIOR KWIKPEN",
+                "HUMALOG TEMPO PEN",
+                "HUMALOG MIX50/50 KWIKPEN"
+              ],
+              "generic_name": [
+                "INSULIN LISPRO"
+              ],
+              "manufacturer_name": [
+                "Eli Lilly and Company"
+              ],
+              "product_ndc": [
+                "0002-7511",
+                "0002-8797",
+                "0002-7510",
+                "0002-7533",
+                "0002-8799",
+                "0002-7516",
+                "0002-7714",
+                "0002-8213",
+                "0002-0800",
+                "0002-7712",
+                "0002-8798"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS",
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "INSULIN LISPRO"
+              ],
+              "rxcui": [
+                "259111",
+                "752388",
+                "847252",
+                "847254",
+                "242120",
+                "865098",
+                "1652239",
+                "1652242",
+                "1652639",
+                "1652640",
+                "1652644",
+                "1652646",
+                "1926331",
+                "1926332",
+                "2621571",
+                "2621572",
+                "847211",
+                "847213"
+              ],
+              "spl_id": [
+                "272b1d09-c7ee-4ee3-abe1-ad200cb61df8",
+                "03be5386-187a-420f-9021-55778a73eba0",
+                "bb223066-95c4-45b5-9ef4-3a6bf5a1cffd"
+              ],
+              "spl_set_id": [
+                "c73da51a-1899-45ad-b6cf-9c52c36a25dd",
+                "c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f",
+                "b34cd3ff-d0af-4852-b4ef-2a8b4a93aeae"
+              ],
+              "package_ndc": [
+                "0002-7511-01",
+                "0002-8797-01",
+                "0002-8797-59",
+                "0002-8797-61",
+                "0002-7510-01",
+                "0002-7510-17",
+                "0002-7533-01",
+                "0002-8799-01",
+                "0002-8799-59",
+                "0002-7516-01",
+                "0002-7516-59",
+                "0002-7516-99",
+                "0002-7714-01",
+                "0002-7714-59",
+                "0002-7714-61",
+                "0002-8213-01",
+                "0002-8213-05",
+                "0002-0800-01",
+                "0002-7712-01",
+                "0002-7712-27",
+                "0002-7712-61",
+                "0002-8798-01",
+                "0002-8798-59",
+                "0002-8798-99"
+              ],
+              "nui": [
+                "N0000004931",
+                "N0000175453"
+              ],
+              "pharm_class_cs": [
+                "Insulin [Chemical/Ingredient]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]"
+              ],
+              "unii": [
+                "GFX7QIS1II",
+                "059QF0KO0R"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "XULTOPHY 100/3.6",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "UNK, DAILY",
+            "drugindication": "DIABETES MELLITUS",
+            "activesubstance": {
+              "activesubstancename": "INSULIN DEGLUDEC\\LIRAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA208583"
+              ],
+              "brand_name": [
+                "XULTOPHY 100/3.6"
+              ],
+              "generic_name": [
+                "INSULIN DEGLUDEC AND LIRAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk"
+              ],
+              "product_ndc": [
+                "0169-2911"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "INSULIN DEGLUDEC",
+                "LIRAGLUTIDE"
+              ],
+              "rxcui": [
+                "1860167",
+                "1860172"
+              ],
+              "spl_id": [
+                "7ade72ef-d354-430d-afad-3b63b95f5b39"
+              ],
+              "spl_set_id": [
+                "21335fe4-d395-4501-ac2a-2f20d7520da9"
+              ],
+              "package_ndc": [
+                "0169-2911-15",
+                "0169-2911-90",
+                "0169-2911-97"
+              ],
+              "nui": [
+                "M0011417",
+                "N0000175453",
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_cs": [
+                "Insulin [CS]",
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]",
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "54Q18076QB",
+                "839I73S42A"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "HUMALOG",
+            "drugbatchnumb": "D225582C",
+            "drugauthorizationnumb": "020563",
+            "drugstructuredosagenumb": "26",
+            "drugstructuredosageunit": "025",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "26 U, DAILY",
+            "drugdosageform": "INJECTION",
+            "drugadministrationroute": "058",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "INSULIN LISPRO"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA021017",
+                "BLA020563",
+                "BLA205747",
+                "BLA021018"
+              ],
+              "brand_name": [
+                "HUMALOG MIX75/25",
+                "HUMALOG MIX75/25 KWIKPEN",
+                "HUMALOG",
+                "HUMALOG KWIKPEN",
+                "HUMALOG JUNIOR KWIKPEN",
+                "HUMALOG TEMPO PEN",
+                "HUMALOG MIX50/50 KWIKPEN"
+              ],
+              "generic_name": [
+                "INSULIN LISPRO"
+              ],
+              "manufacturer_name": [
+                "Eli Lilly and Company"
+              ],
+              "product_ndc": [
+                "0002-7511",
+                "0002-8797",
+                "0002-7510",
+                "0002-7533",
+                "0002-8799",
+                "0002-7516",
+                "0002-7714",
+                "0002-8213",
+                "0002-0800",
+                "0002-7712",
+                "0002-8798"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS",
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "INSULIN LISPRO"
+              ],
+              "rxcui": [
+                "259111",
+                "752388",
+                "847252",
+                "847254",
+                "242120",
+                "865098",
+                "1652239",
+                "1652242",
+                "1652639",
+                "1652640",
+                "1652644",
+                "1652646",
+                "1926331",
+                "1926332",
+                "2621571",
+                "2621572",
+                "847211",
+                "847213"
+              ],
+              "spl_id": [
+                "272b1d09-c7ee-4ee3-abe1-ad200cb61df8",
+                "03be5386-187a-420f-9021-55778a73eba0",
+                "bb223066-95c4-45b5-9ef4-3a6bf5a1cffd"
+              ],
+              "spl_set_id": [
+                "c73da51a-1899-45ad-b6cf-9c52c36a25dd",
+                "c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f",
+                "b34cd3ff-d0af-4852-b4ef-2a8b4a93aeae"
+              ],
+              "package_ndc": [
+                "0002-7511-01",
+                "0002-8797-01",
+                "0002-8797-59",
+                "0002-8797-61",
+                "0002-7510-01",
+                "0002-7510-17",
+                "0002-7533-01",
+                "0002-8799-01",
+                "0002-8799-59",
+                "0002-7516-01",
+                "0002-7516-59",
+                "0002-7516-99",
+                "0002-7714-01",
+                "0002-7714-59",
+                "0002-7714-61",
+                "0002-8213-01",
+                "0002-8213-05",
+                "0002-0800-01",
+                "0002-7712-01",
+                "0002-7712-27",
+                "0002-7712-61",
+                "0002-8798-01",
+                "0002-8798-59",
+                "0002-8798-99"
+              ],
+              "nui": [
+                "N0000004931",
+                "N0000175453"
+              ],
+              "pharm_class_cs": [
+                "Insulin [Chemical/Ingredient]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]"
+              ],
+              "unii": [
+                "GFX7QIS1II",
+                "059QF0KO0R"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

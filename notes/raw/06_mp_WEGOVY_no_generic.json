@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 9811
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "19455753",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20210717",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnesshospitalization": "1",
+      "receivedateformat": "102",
+      "receivedate": "20210624",
+      "receiptdateformat": "102",
+      "receiptdate": "20210624",
+      "fulfillexpeditecriteria": "3",
+      "reportduplicate": {
+        "duplicatesource": "FDA-CTU"
+      },
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "35",
+        "patientonsetageunit": "801",
+        "patientweight": "81",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Vomiting"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "WEGOVY",
+            "drugauthorizationnumb": "99",
+            "drugindication": "OBESITY",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20210621",
+            "drugenddateformat": "102",
+            "drugenddate": "20210621",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {}
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20210621"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28"
+  },
+  "results": [
+    {
+      "term": "SEMAGLUTIDE",
+      "count": 72005
+    },
+    {
+      "term": "METFORMIN HYDROCHLORIDE",
+      "count": 9589
+    },
+    {
+      "term": "ATORVASTATIN",
+      "count": 3529
+    },
+    {
+      "term": "ASPIRIN",
+      "count": 3508
+    },
+    {
+      "term": "INSULIN GLARGINE",
+      "count": 3362
+    },
+    {
+      "term": "EMPAGLIFLOZIN",
+      "count": 3249
+    },
+    {
+      "term": "AMLODIPINE BESYLATE",
+      "count": 2718
+    },
+    {
+      "term": "GABAPENTIN",
+      "count": 2661
+    },
+    {
+      "term": "ACETAMINOPHEN",
+      "count": 2464
+    },
+    {
+      "term": "CHOLECALCIFEROL",
+      "count": 2448
+    },
+    {
+      "term": "OMEPRAZOLE",
+      "count": 2425
+    },
+    {
+      "term": "FUROSEMIDE",
+      "count": 2122
+    },
+    {
+      "term": "LISINOPRIL",
+      "count": 2090
+    },
+    {
+      "term": "ROSUVASTATIN",
+      "count": 2082
+    },
+    {
+      "term": "INSULIN ASPART",
+      "count": 1822
+    },
+    {
+      "term": "DUPILUMAB",
+      "count": 1797
+    },
+    {
+      "term": "ALBUTEROL SULFATE",
+      "count": 1772
+    },
+    {
+      "term": "PANTOPRAZOLE",
+      "count": 1759
+    },
+    {
+      "term": "INSULIN DEGLUDEC",
+      "count": 1738
+    },
+    {
+      "term": "DULAGLUTIDE",
+      "count": 1643
+    },
+    {
+      "term": "PREDNISONE",
+      "count": 1643
+    },
+    {
+      "term": "ATORVASTATIN CALCIUM",
+      "count": 1614
+    },
+    {
+      "term": "TIRZEPATIDE",
+      "count": 1610
+    },
+    {
+      "term": "LEVOTHYROXINE",
+      "count": 1588
+    },
+    {
+      "term": "LEVOTHYROXINE SODIUM",
+      "count": 1575
+    },
+    {
+      "term": "INSULIN LISPRO",
+      "count": 1541
+    },
+    {
+      "term": "CYANOCOBALAMIN",
+      "count": 1380
+    },
+    {
+      "term": "LOSARTAN",
+      "count": 1366
+    },
+    {
+      "term": "VITAMINS",
+      "count": 1313
+    },
+    {
+      "term": "METOPROLOL",
+      "count": 1273
+    },
+    {
+      "term": "SPIRONOLACTONE",
+      "count": 1273
+    },
+    {
+      "term": "PREGABALIN",
+      "count": 1249
+    },
+    {
+      "term": "ROSUVASTATIN CALCIUM",
+      "count": 1247
+    },
+    {
+      "term": "HYDROCHLOROTHIAZIDE",
+      "count": 1211
+    },
+    {
+      "term": "APIXABAN",
+      "count": 1194
+    },
+    {
+      "term": "MONTELUKAST SODIUM",
+      "count": 1151
+    },
+    {
+      "term": "SERTRALINE HYDROCHLORIDE",
+      "count": 1122
+    },
+    {
+      "term": "FAMOTIDINE",
+      "count": 1104
+    },
+    {
+      "term": "CETIRIZINE HYDROCHLORIDE",
+      "count": 1096
+    },
+    {
+      "term": "TRAZODONE HYDROCHLORIDE",
+      "count": 1063
+    },
+    {
+      "term": "ALLOPURINOL",
+      "count": 1055
+    },
+    {
+      "term": "ALBUTEROL",
+      "count": 1004
+    },
+    {
+      "term": "EZETIMIBE",
+      "count": 987
+    },
+    {
+      "term": "GLIPIZIDE",
+      "count": 984
+    },
+    {
+      "term": "ESCITALOPRAM OXALATE",
+      "count": 980
+    },
+    {
+      "term": "DAPAGLIFLOZIN PROPANEDIOL",
+      "count": 948
+    },
+    {
+      "term": "DAPAGLIFLOZIN",
+      "count": 945
+    },
+    {
+      "term": "VITAMIN D NOS",
+      "count": 937
+    },
+    {
+      "term": "IBUPROFEN",
+      "count": 934
+    },
+    {
+      "term": "CARVEDILOL",
+      "count": 920
+    },
+    {
+      "term": "FLUTICASONE PROPIONATE",
+      "count": 916
+    },
+    {
+      "term": "CLOPIDOGREL BISULFATE",
+      "count": 910
+    },
+    {
+      "term": "PANTOPRAZOLE SODIUM",
+      "count": 899
+    },
+    {
+      "term": "METOPROLOL SUCCINATE",
+      "count": 890
+    },
+    {
+      "term": "FOLIC ACID",
+      "count": 863
+    },
+    {
+      "term": "INSULIN NOS",
+      "count": 824
+    },
+    {
+      "term": "GLIMEPIRIDE",
+      "count": 813
+    },
+    {
+      "term": "LOSARTAN POTASSIUM",
+      "count": 809
+    },
+    {
+      "term": "POTASSIUM CHLORIDE",
+      "count": 797
+    },
+    {
+      "term": "GLICLAZIDE",
+      "count": 796
+    },
+    {
+      "term": "MAGNESIUM",
+      "count": 775
+    },
+    {
+      "term": "DULOXETINE",
+      "count": 760
+    },
+    {
+      "term": "ONDANSETRON",
+      "count": 760
+    },
+    {
+      "term": "DULOXETINE HYDROCHLORIDE",
+      "count": 754
+    },
+    {
+      "term": "SIMVASTATIN",
+      "count": 751
+    },
+    {
+      "term": "RAMIPRIL",
+      "count": 749
+    },
+    {
+      "term": "ALPRAZOLAM",
+      "count": 714
+    },
+    {
+      "term": "ASCORBIC ACID",
+      "count": 709
+    },
+    {
+      "term": "VENLAFAXINE HYDROCHLORIDE",
+      "count": 689
+    },
+    {
+      "term": "BUPROPION HYDROCHLORIDE",
+      "count": 687
+    },
+    {
+      "term": "LIRAGLUTIDE",
+      "count": 664
+    },
+    {
+      "term": "FLUOXETINE HYDROCHLORIDE",
+      "count": 660
+    },
+    {
+      "term": "MELOXICAM",
+      "count": 653
+    },
+    {
+      "term": "ERGOCALCIFEROL",
+      "count": 636
+    },
+    {
+      "term": "ONDANSETRON HYDROCHLORIDE",
+      "count": 627
+    },
+    {
+      "term": "CLONAZEPAM",
+      "count": 614
+    },
+    {
+      "term": "INSULIN HUMAN",
+      "count": 607
+    },
+    {
+      "term": "HYDROXYZINE HYDROCHLORIDE",
+      "count": 599
+    },
+    {
+      "term": "FENOFIBRATE",
+      "count": 587
+    },
+    {
+      "term": "CALCIUM",
+      "count": 583
+    },
+    {
+      "term": "LORATADINE",
+      "count": 571
+    },
+    {
+      "term": "EVOLOCUMAB",
+      "count": 561
+    },
+    {
+      "term": "METHOTREXATE",
+      "count": 554
+    },
+    {
+      "term": "VALSARTAN",
+      "count": 545
+    },
+    {
+      "term": "BUSPIRONE HYDROCHLORIDE",
+      "count": 536
+    },
+    {
+      "term": "ESTRADIOL",
+      "count": 532
+    },
+    {
+      "term": "AMITRIPTYLINE",
+      "count": 530
+    },
+    {
+      "term": "EPINEPHRINE",
+      "count": 528
+    },
+    {
+      "term": "SITAGLIPTIN PHOSPHATE",
+      "count": 525
+    },
+    {
+      "term": "TREPROSTINIL",
+      "count": 525
+    },
+    {
+      "term": "TOPIRAMATE",
+      "count": 518
+    },
+    {
+      "term": "CYCLOBENZAPRINE",
+      "count": 512
+    },
+    {
+      "term": "DIPHENHYDRAMINE HYDROCHLORIDE",
+      "count": 507
+    },
+    {
+      "term": "BUPROPION",
+      "count": 506
+    },
+    {
+      "term": "RIVAROXABAN",
+      "count": 500
+    },
+    {
+      "term": "NITROGLYCERIN",
+      "count": 494
+    },
+    {
+      "term": "TAMSULOSIN",
+      "count": 494
+    },
+    {
+      "term": "ADALIMUMAB",
+      "count": 489
+    },
+    {
+      "term": "FISH OIL",
+      "count": 483
+    },
+    {
+      "term": "INSULIN DETEMIR",
+      "count": 481
+    }
+  ]
+}

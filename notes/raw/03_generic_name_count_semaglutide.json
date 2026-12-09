@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28"
+  },
+  "results": [
+    {
+      "term": "ORAL SEMAGLUTIDE",
+      "count": 54721
+    },
+    {
+      "term": "METFORMIN",
+      "count": 7615
+    },
+    {
+      "term": "METFORMIN ER 500 MG",
+      "count": 5958
+    },
+    {
+      "term": "METFORMIN ER 750 MG",
+      "count": 5958
+    },
+    {
+      "term": "INSULIN GLARGINE",
+      "count": 3002
+    },
+    {
+      "term": "EMPAGLIFLOZIN",
+      "count": 2795
+    },
+    {
+      "term": "ASPIRIN",
+      "count": 2717
+    },
+    {
+      "term": "ASPIRIN 325 MG",
+      "count": 2682
+    },
+    {
+      "term": "ASPIRIN 81 MG",
+      "count": 2682
+    },
+    {
+      "term": "ERGOCALCIFEROL",
+      "count": 2419
+    },
+    {
+      "term": "GABAPENTIN",
+      "count": 2266
+    },
+    {
+      "term": "ROSUVASTATIN",
+      "count": 2217
+    },
+    {
+      "term": "OMEPRAZOLE MAGNESIUM",
+      "count": 2149
+    },
+    {
+      "term": "OMEPRAZOLE",
+      "count": 1993
+    },
+    {
+      "term": "ALBUTEROL SULFATE",
+      "count": 1908
+    },
+    {
+      "term": "LISINOPRIL",
+      "count": 1844
+    },
+    {
+      "term": "PANTOPRAZOLE",
+      "count": 1819
+    },
+    {
+      "term": "LOSARTAN",
+      "count": 1786
+    },
+    {
+      "term": "METFORMIN HYDROCHLORIDE",
+      "count": 1747
+    },
+    {
+      "term": "METFORMIN HYDROCHLORIDE EXTENDED-RELEASE TABLETS",
+      "count": 1714
+    },
+    {
+      "term": "METFORMIN HYDROCHLORIDE TABLET",
+      "count": 1714
+    },
+    {
+      "term": "METFORMIN HYDROCHLORIDE TABLETS",
+      "count": 1714
+    },
+    {
+      "term": "ACETAMINOPHEN",
+      "count": 1626
+    },
+    {
+      "term": "FUROSEMIDE",
+      "count": 1611
+    },
+    {
+      "term": "DAPAGLIFLOZIN",
+      "count": 1531
+    },
+    {
+      "term": "INSULIN DEGLUDEC",
+      "count": 1496
+    },
+    {
+      "term": "DUPILUMAB",
+      "count": 1490
+    },
+    {
+      "term": "METOPROLOL TARTRATE",
+      "count": 1454
+    },
+    {
+      "term": "AMLODIPINE",
+      "count": 1441
+    },
+    {
+      "term": "METOPROLOL",
+      "count": 1422
+    },
+    {
+      "term": "INSULIN LISPRO",
+      "count": 1407
+    },
+    {
+      "term": "INSULIN ASPART",
+      "count": 1406
+    },
+    {
+      "term": "ATORVASTATIN CALCIUM",
+      "count": 1291
+    },
+    {
+      "term": "LEVOTHYROXINE SODIUM",
+      "count": 1199
+    },
+    {
+      "term": "PREDNISONE",
+      "count": 1187
+    },
+    {
+      "term": "METOPROLOL TARTRATE INJECTION",
+      "count": 1063
+    },
+    {
+      "term": "APIXABAN",
+      "count": 989
+    },
+    {
+      "term": "SPIRONOLACTONE",
+      "count": 935
+    },
+    {
+      "term": "FLUTICASONE PROPIONATE",
+      "count": 934
+    },
+    {
+      "term": "HYDROCHLOROTHIAZIDE",
+      "count": 931
+    },
+    {
+      "term": "PREGABALIN",
+      "count": 929
+    },
+    {
+      "term": "GLIPIZIDE",
+      "count": 900
+    },
+    {
+      "term": "FAMOTIDINE",
+      "count": 896
+    },
+    {
+      "term": "MONTELUKAST",
+      "count": 877
+    },
+    {
+      "term": "DULOXETINE",
+      "count": 810
+    },
+    {
+      "term": "DULOXETINE HYDROCHLORIDE",
+      "count": 810
+    },
+    {
+      "term": "EZETIMIBE",
+      "count": 800
+    },
+    {
+      "term": "ONDANSETRON HYDROCHLORIDE",
+      "count": 784
+    },
+    {
+      "term": "ACETAMINOPHEN 500MG",
+      "count": 779
+    },
+    {
+      "term": "ACETAMINOPHEN TABLET EXTENDED RELEASE",
+      "count": 779
+    },
+    {
+      "term": "PAIN RELIEVER",
+      "count": 779
+    },
+    {
+      "term": "ALLOPURINOL",
+      "count": 776
+    },
+    {
+      "term": "CARVEDILOL",
+      "count": 773
+    },
+    {
+      "term": "ACETAMINOPHEN, GUAIFENESIN, AND PHENYLEPHRINE HYDROCHLORIDE",
+      "count": 763
+    },
+    {
+      "term": "ATORVASTATIN CALCIUM, FILM COATED",
+      "count": 759
+    },
+    {
+      "term": "METOPROLOL SUCCINATE",
+      "count": 737
+    },
+    {
+      "term": "CETIRIZINE HYDROCHLORIDE",
+      "count": 731
+    },
+    {
+      "term": "AMLODIPINE BESYLATE",
+      "count": 723
+    },
+    {
+      "term": "CLOPIDOGREL",
+      "count": 717
+    },
+    {
+      "term": "IBUPROFEN",
+      "count": 713
+    },
+    {
+      "term": "GLIMEPIRIDE",
+      "count": 708
+    },
+    {
+      "term": "LOSARTAN POTASSIUM",
+      "count": 699
+    },
+    {
+      "term": "MONTELUKAST SODIUM",
+      "count": 668
+    },
+    {
+      "term": "PANTOPRAZOLE SODIUM",
+      "count": 666
+    },
+    {
+      "term": "ALBUTEROL",
+      "count": 651
+    },
+    {
+      "term": "METOPROLOL SUCCINATE ER TABLETS",
+      "count": 650
+    },
+    {
+      "term": "POTASSIUM CHLORIDE",
+      "count": 649
+    },
+    {
+      "term": "FOLIC ACID",
+      "count": 621
+    },
+    {
+      "term": "MAGNESIUM",
+      "count": 618
+    },
+    {
+      "term": "SIMVASTATIN",
+      "count": 614
+    },
+    {
+      "term": "CYCLOBENZAPRINE",
+      "count": 598
+    },
+    {
+      "term": "ONDANSETRON",
+      "count": 597
+    },
+    {
+      "term": "ALPRAZOLAM",
+      "count": 594
+    },
+    {
+      "term": "BISOPROLOL FUMARATE",
+      "count": 591
+    },
+    {
+      "term": "IBUPFROFEN",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN 200 MG",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN 200MG",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN CAPSULE",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN CAPSULES 200 MG",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN ORAL",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN TABLET, FILM COATED",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN TABLET, FILM-COATED",
+      "count": 580
+    },
+    {
+      "term": "IBUPROFEN TABLETS USP, 200MG",
+      "count": 580
+    },
+    {
+      "term": "LIRAGLUTIDE",
+      "count": 559
+    },
+    {
+      "term": "POTASSIUM CHLORIDE EXTENDED-RELEASE",
+      "count": 559
+    },
+    {
+      "term": "POTASSIUM CHLORIDE ORAL",
+      "count": 559
+    },
+    {
+      "term": "POTASSIUM CHLORIDE, DEXTROSE MONOHYDRATE",
+      "count": 559
+    },
+    {
+      "term": "SITAGLIPTIN",
+      "count": 529
+    },
+    {
+      "term": "VITAMIN C",
+      "count": 512
+    },
+    {
+      "term": "LEVOTHYROXINE SODIUM ANHYDROUS",
+      "count": 503
+    },
+    {
+      "term": "DIPHENHYDRAMINE HYDROCHLORIDE",
+      "count": 498
+    },
+    {
+      "term": "BUPROPION HYDROCHLORIDE",
+      "count": 495
+    },
+    {
+      "term": "EVOLOCUMAB",
+      "count": 494
+    },
+    {
+      "term": "OXYCODONE",
+      "count": 490
+    },
+    {
+      "term": "MELOXICAM",
+      "count": 488
+    },
+    {
+      "term": "CLOPIDOGREL BISULFATE",
+      "count": 485
+    },
+    {
+      "term": "ESOMEPRAZOLE MAGNESIUM",
+      "count": 476
+    },
+    {
+      "term": "ROSUVASTATIN CALCIUM",
+      "count": 470
+    },
+    {
+      "term": "PANTOPRAZOLE SODIUM IN 0.9% SODIUM CHLORIDE",
+      "count": 466
+    },
+    {
+      "term": "PANTOPRAZOLE SODIUM INJECTION",
+      "count": 466
+    }
+  ]
+}
