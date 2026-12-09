@@ -103,4 +103,4 @@ class OpenFDA:
         if limit:
             params["limit"] = limit
         body = self.get(params, purpose, agent)
-        return {str(x["term"]): int(x["count"]) for x in body.get("results", [])}
+        return {str(x.get("term", x.get("time"))): int(x["count"]) for x in body.get("results", [])}
